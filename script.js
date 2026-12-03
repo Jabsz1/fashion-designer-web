@@ -80,10 +80,8 @@
     const first = bucket?.items?.[0];
     const cover = p.id === "visual-communication" ? "assets/images/visual-communication/pure-xpressions-always-with-you.png" : p.cover || first?.src || "assets/ashira-mark.svg";
     const coverAlt = p.id === "visual-communication" ? "Pure Xpressions ‘Always with you, honey’ campaign poster" : p.coverAlt;
-    const visual = p.id === "visual-communication"
-      ? `<span class="practice-visual practice-visual--typographic" aria-hidden="true"><span class="visual-cover-top">VISUAL SYSTEMS <span>01 / 04</span></span><span class="visual-cover-title">Visual<br>Language</span><span class="visual-cover-bottom"><span>IDENTITY</span><span>CAMPAIGN</span><span>DIGITAL</span></span><span class="visual-cover-shapes"><i></i><i></i><i></i></span></span>`
-      : `<span class="practice-visual"><img src="${esc(cover)}" alt="${esc(coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span>`;
-    return `<button class="practice-card ${p.id === "visual-communication" ? "practice-card--visual-communication" : ""} ${p.id === "technical-development" ? "practice-card--technical-development" : ""}" type="button" data-professional="${esc(p.id)}" data-reveal style="--reveal-index:${index}">${visual}<span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.cardDescription || p.description)}</p></button>`;
+    const visual = `<span class="practice-visual"><img src="${esc(cover)}" alt="${esc(coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span>`;
+    return `<button class="practice-card ${p.id === "visual-communication" ? "practice-card--visual-communication" : ""} ${p.id === "technical-development" ? "practice-card--technical-development" : ""}" type="button" data-professional="${esc(p.id)}" data-reveal style="--reveal-index:${index}">${visual}<h3>${esc(p.title)}</h3><p>${esc(p.cardDescription || p.description)}</p></button>`;
   }).join("");
 
   researchTotal.textContent = String(data.reports.length).padStart(2, "0");
