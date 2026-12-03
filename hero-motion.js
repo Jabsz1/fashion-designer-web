@@ -3,14 +3,21 @@
 
   const hero = document.querySelector(".hero");
   const media = hero?.querySelector(".hero-media");
+  const siteHeader = document.querySelector(".site-header");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
   if (hero && media) {
     hero.classList.add("is-motion-ready");
 
+    hero.querySelectorAll(".hero-name > span, .hero-surname > span").forEach((letter, index) => {
+      letter.style.setProperty("--letter-index", index);
+    });
+
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry) hero.classList.toggle("is-motion-ready", entry.isIntersecting);
+      if (!entry) return;
+      hero.classList.toggle("is-motion-ready", entry.isIntersecting);
+      siteHeader?.classList.toggle("is-over-hero", entry.isIntersecting);
     }, { threshold: 0.15 });
     observer.observe(hero);
 

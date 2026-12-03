@@ -48,13 +48,20 @@
         <div class="hero-photo-shade"></div>
       </div>
       <div class="hero-copy">
+        <p class="hero-role">Fashion Designer</p>
         <h1 id="heroTitle" aria-label="Ashira Fernando"><span class="hero-name" aria-hidden="true"><span>A</span><span>S</span><span>H</span><span>I</span><span>R</span><span>A</span></span><span class="hero-surname" aria-hidden="true"><span>F</span><span>E</span><span>R</span><span>N</span><span>A</span><span>N</span><span>D</span><span>O</span></span></h1>
         <div class="hero-intro">
-          <p class="hero-role">Fashion Designer</p>
           <p class="hero-tagline">Designing Dreams,<br>Stitching Stories.</p>
-          <a class="hero-link" href="#work"><span class="hero-link-label">EXPLORE MY WORK</span><span class="hero-link-arrow" aria-hidden="true">→</span></a>
+          <div class="hero-actions">
+            <a class="hero-link" href="#work"><span class="hero-link-label">Explore My Work</span><span class="hero-link-arrow" aria-hidden="true">→</span></a>
+            <a class="hero-watch" href="https://heyzine.com/flip-book/e895ae4bf4.html" target="_blank" rel="noopener">
+              <span class="hero-watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.75v10.5L17 12z" fill="currentColor"/></svg></span>
+              <span>Watch Portfolio</span>
+            </a>
+          </div>
         </div>
       </div>
+      <a class="hero-scroll" href="#work"><span class="hero-scroll-mouse" aria-hidden="true"><span></span></span><span>Scroll to explore</span></a>
     </section>
 
     <section class="quick-read" aria-label="Professional overview">
@@ -87,11 +94,18 @@
     </section>
 
     <section class="research-section" id="research" aria-labelledby="researchTitle">
-      <div class="section research-inner">
-        <div class="section-heading">
-          <div><span class="section-kicker">ACADEMIC / WRITTEN WORK</span><h2 id="researchTitle">Research, made visible</h2></div>
-          <p>Studies in fashion psychology, textile practice, art history, brand identity and digital marketing.</p>
-        </div>
+      <div class="section research-inner research-layout">
+        <aside class="research-focus-panel">
+          <span class="section-kicker">ACADEMIC / WRITTEN WORK</span>
+          <h2 id="researchTitle">Research, made visible</h2>
+          <p class="research-focus-intro">Studies in fashion psychology, textile practice, art history, brand identity and digital marketing.</p>
+          <div class="research-current" aria-live="polite" aria-atomic="true">
+            <span class="research-current-category" id="researchCurrentCategory">Fashion &amp; design research</span>
+            <h3 id="researchCurrentTitle">The Nodes of Emotion and Fashion</h3>
+            <p id="researchCurrentSubtitle">Psychological Influences of Clothing Choices</p>
+          </div>
+          <span class="research-current-count"><span id="researchCurrentNumber">01</span><span aria-hidden="true"> / </span><span id="researchTotal">06</span></span>
+        </aside>
         <div class="research-list" id="researchList"></div>
       </div>
     </section>

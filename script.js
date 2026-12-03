@@ -8,6 +8,11 @@
   const featured = $("#featuredProjects");
   const professional = $("#professionalProjects");
   const research = $("#researchList");
+  const researchCurrentCategory = $("#researchCurrentCategory");
+  const researchCurrentTitle = $("#researchCurrentTitle");
+  const researchCurrentSubtitle = $("#researchCurrentSubtitle");
+  const researchCurrentNumber = $("#researchCurrentNumber");
+  const researchTotal = $("#researchTotal");
   const projectDialog = $("#projectDialog");
   const projectContent = $("#projectContent");
   const lightbox = $("#lightbox");
@@ -50,11 +55,44 @@
     return `<button class="practice-card ${p.id === "visual-communication" ? "practice-card--visual-communication" : ""}" type="button" data-professional="${esc(p.id)}" data-reveal style="--reveal-index:${index}"><span class="practice-visual"><img src="${esc(cover)}" alt="${esc(coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></button>`;
   }).join("");
 
-  const reportCategories = [...new Set(data.reports.map((report) => report.category))];
-  research.innerHTML = reportCategories.map((category) => {
-    const reports = data.reports.filter((report) => report.category === category);
-    return `<section class="research-category" data-reveal><header class="research-category-head"><span>${String(reportCategories.indexOf(category) + 1).padStart(2, "0")}</span><h3>${esc(category)}</h3></header><div class="research-category-grid">${reports.map((r) => `<article class="research-item"><a class="research-cover" href="${esc(r.pdf)}" target="_blank" rel="noopener" aria-label="View ${esc(r.title)}"><img src="${esc(r.cover)}" alt="Cover of ${esc(r.title)}" loading="lazy"></a><div class="research-copy"><span class="research-type">${esc(r.type)}</span><h3>${esc(r.title)}</h3><span class="research-subtitle">${esc(r.subtitle)}</span><p>${esc(r.description)}</p><div class="research-actions"><a href="${esc(r.pdf)}" target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a><a href="${esc(r.pdf)}" download>Download PDF <span aria-hidden="true">↓</span></a></div></div></article>`).join("")}</div></section>`;
-  }).join("");
+  researchTotal.textContent = String(data.reports.length).padStart(2, "0");
+  research.innerHTML = data.reports.map((report, index) => `<article class="research-item" data-reveal data-research-index="${index}" data-research-title="${esc(report.title)}" data-research-category="${esc(report.category)}" data-research-subtitle="${esc(report.subtitle)}" style="--reveal-index:${index % 6}"><a class="research-cover" href="${esc(report.pdf)}" target="_blank" rel="noopener" aria-label="View ${esc(report.title)}"><img src="${esc(report.cover)}" alt="Cover of ${esc(report.title)}" loading="lazy" decoding="async"></a><div class="research-copy"><span class="research-type">${esc(report.type)}</span><h3>${esc(report.title)}</h3><span class="research-subtitle">${esc(report.subtitle)}</span><p>${esc(report.description)}</p><div class="research-actions"><a href="${esc(report.pdf)}" target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a><a href="${esc(report.pdf)}" download>Download PDF <span aria-hidden="true">↓</span></a></div></div></article>`).join("");
+  const researchItems = [...research.querySelectorAll(".research-item")];
+  let activeResearch = null;
+  let researchFrame = 0;
+  const updateResearchFocus = () => {
+    researchFrame = 0;
+    const section = $("#research");
+    const sectionBounds = section.getBoundingClientRect();
+    const center = window.innerHeight / 2;
+    if (sectionBounds.top > center || sectionBounds.bottom < center) return;
+    let closestItem = null;
+    let closestDistance = Infinity;
+    researchItems.forEach((item) => {
+      const imageBounds = $(".research-cover", item).getBoundingClientRect();
+      const distance = Math.abs((imageBounds.top + imageBounds.bottom) / 2 - center);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestItem = item;
+      }
+    });
+    if (!closestItem || closestItem === activeResearch) return;
+    activeResearch = closestItem;
+    researchCurrentTitle.classList.remove("is-changing");
+    researchCurrentCategory.textContent = closestItem.dataset.researchCategory;
+    researchCurrentTitle.textContent = closestItem.dataset.researchTitle;
+    researchCurrentSubtitle.textContent = closestItem.dataset.researchSubtitle;
+    researchCurrentNumber.textContent = String(Number(closestItem.dataset.researchIndex) + 1).padStart(2, "0");
+    researchItems.forEach((item) => item.classList.toggle("is-active", item === activeResearch));
+    void researchCurrentTitle.offsetWidth;
+    researchCurrentTitle.classList.add("is-changing");
+  };
+  const scheduleResearchFocus = () => {
+    if (!researchFrame) researchFrame = requestAnimationFrame(updateResearchFocus);
+  };
+  window.addEventListener("scroll", scheduleResearchFocus, { passive: true });
+  window.addEventListener("resize", scheduleResearchFocus, { passive: true });
+  scheduleResearchFocus();
   window.initPortfolioReveals?.();
 
   function openProject(project, trigger, fromHistory = false) {
