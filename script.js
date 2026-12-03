@@ -50,9 +50,9 @@
   professional.innerHTML = data.professional.map((p, index) => {
     const bucket = media.find((entry) => entry.id === p.id) || media.find((entry) => Array.isArray(entry.items) && entry.items[0]?.src.includes(`/work/${p.id}/`));
     const first = bucket?.items?.[0];
-    const cover = p.id === "visual-communication" ? "assets/images/visual-communication/pure-xpressions-always-with-you.png" : first?.src || "assets/ashira-mark.svg";
+    const cover = p.id === "visual-communication" ? "assets/images/visual-communication/pure-xpressions-always-with-you.png" : p.cover || first?.src || "assets/ashira-mark.svg";
     const coverAlt = p.id === "visual-communication" ? "Pure Xpressions ‘Always with you, honey’ campaign poster" : p.coverAlt;
-    return `<button class="practice-card ${p.id === "visual-communication" ? "practice-card--visual-communication" : ""}" type="button" data-professional="${esc(p.id)}" data-reveal style="--reveal-index:${index}"><span class="practice-visual"><img src="${esc(cover)}" alt="${esc(coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></button>`;
+    return `<button class="practice-card ${p.id === "visual-communication" ? "practice-card--visual-communication" : ""} ${p.id === "technical-development" ? "practice-card--technical-development" : ""}" type="button" data-professional="${esc(p.id)}" data-reveal style="--reveal-index:${index}"><span class="practice-visual"><img src="${esc(cover)}" alt="${esc(coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></button>`;
   }).join("");
 
   researchTotal.textContent = String(data.reports.length).padStart(2, "0");
@@ -249,3 +249,4 @@
     window.location.href = `mailto:omashee68@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 })();
+
