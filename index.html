@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Manrope:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=portfolio-layout-audit-v2">
-  <script src="hero-motion.js?v=portfolio-layout-audit-v2" defer></script>
-  <script src="work-media.js?v=portfolio-layout-audit-v2" defer></script>
-  <script src="catalog.js?v=portfolio-layout-audit-v2" defer></script>
-  <script src="script.js?v=portfolio-layout-audit-v2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=portfolio-final-check-v3">
+  <script src="hero-motion.js?v=portfolio-final-check-v3" defer></script>
+  <script src="work-media.js?v=portfolio-final-check-v3" defer></script>
+  <script src="catalog.js?v=portfolio-final-check-v3" defer></script>
+  <script src="script.js?v=portfolio-final-check-v3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,7 +52,7 @@
         <div class="hero-intro">
           <p class="hero-tagline">Designing Dreams,<br>Stitching Stories.</p>
           <div class="hero-actions">
-            <a class="hero-link" href="#work"><span class="hero-link-label">Explore My Work</span><span class="hero-link-arrow" aria-hidden="true">→</span></a>
+            <a class="hero-link" id="heroWorkLink" href="#practice" aria-label="Explore academic and professional work"><span class="hero-link-label" aria-hidden="true">Explore Professional Work</span><span class="hero-link-arrow" aria-hidden="true">→</span></a>
             <a class="hero-watch" href="https://heyzine.com/flip-book/e895ae4bf4.html" target="_blank" rel="noopener">
               <span class="hero-watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.75v10.5L17 12z" fill="currentColor"/></svg></span>
               <span>Watch Portfolio</span>
@@ -60,14 +60,24 @@
           </div>
         </div>
       </div>
+      <a class="hero-availability" href="#contact"><span class="availability-dot" aria-hidden="true"></span><span class="availability-copy"><strong>Open to opportunities</strong><small>Remote · International · Relocation</small></span><span aria-hidden="true">↗</span></a>
       <a class="hero-scroll" href="#work"><span class="hero-scroll-mouse" aria-hidden="true"><span></span></span><span>Scroll to explore</span></a>
     </section>
 
     <section class="quick-read" aria-label="Professional overview">
-      <div class="quick-lead"><span class="section-kicker">A 30-SECOND INTRODUCTION</span><p>Fashion designer, apparel CAD artist, and graphic and textile designer.</p></div>
+      <div class="quick-lead"><p>Fashion designer, apparel CAD artist, and graphic and textile designer.</p></div>
       <div class="quick-fact"><span>NOW</span><strong>Apparel CAD Artist</strong><small>Private Icon Inc. · Remote</small></div>
       <div class="quick-fact"><span>STUDY</span><strong>BA (Hons) Fashion Design</strong><small>Falmouth University via AMDT</small></div>
       <div class="quick-fact"><span>BASED</span><strong>Sri Lanka</strong><small>Available internationally</small></div>
+    </section>
+
+    <section class="section practice-section" id="practice" aria-labelledby="practiceTitle">
+      <div class="section-heading">
+        <div><span class="section-kicker">PROFESSIONAL / COMMERCIAL</span><h2 id="practiceTitle">Design in practice</h2></div>
+        <p>From garment concepts and production-ready artwork to textile surfaces and brand communication.</p>
+      </div>
+      <div class="practice-grid" id="professionalProjects" aria-live="polite"></div>
+      <div class="practice-note"><span>WORKING ACROSS</span><p>Collection development · Apparel CAD · Technical packs · Surface design · Graphic systems · Digital content</p></div>
     </section>
 
     <section class="section work-section" id="work" aria-labelledby="workTitle">
@@ -81,15 +91,6 @@
         <span class="lookbook-copy"><span class="section-kicker">A CLOSER LOOK / INTERACTIVE EDITION</span><h3 class="letter-heading">Fragaligence Lookbook</h3><span class="lookbook-description">Step inside the collection through its silhouettes, materials, emotions and final looks.</span><span class="lookbook-action">Open the interactive book <span aria-hidden="true">↗</span></span></span>
         <span class="lookbook-qr"><img src="assets/images/fragaligence/lookbook-qr.png" alt="QR code to open the Fragaligence interactive lookbook"><span>Scan to explore</span></span>
       </a>
-    </section>
-
-    <section class="section practice-section" id="practice" aria-labelledby="practiceTitle">
-      <div class="section-heading">
-        <div><span class="section-kicker">PROFESSIONAL / COMMERCIAL</span><h2 id="practiceTitle">Design in practice</h2></div>
-        <p>From garment concepts and production-ready artwork to textile surfaces and brand communication.</p>
-      </div>
-      <div class="practice-grid" id="professionalProjects" aria-live="polite"></div>
-      <div class="practice-note"><span>WORKING ACROSS</span><p>Collection development · Apparel CAD · Technical packs · Surface design · Graphic systems · Digital content</p></div>
     </section>
 
     <section class="research-section" id="research" aria-labelledby="researchTitle">

@@ -64,8 +64,8 @@
       },
       {
         id: "neuromagination", title: "Neuromagination", category: "Concept collection / Cultural research",
-        cover: "assets/images/neuromagination/photoshoot-10.jpg",
-        alt: "Neuromagination fashion shoot in a sculptural Makara-inspired look",
+        cover: "assets/images/neuromagination/01-concept-board.jpg",
+        alt: "Opening concept board for Neuromagination, exploring the Makara motif and collection direction",
         summary: "A conceptual collection reinterpreting the traditional Sri Lankan Makara motif for the avant-garde label Eclipse. Cultural heritage, contemporary luxury, batik and experimental textile manipulation shape the silhouettes and surface work.",
         images: [...neuroSequence, ...neuroPhotos]
       }
@@ -74,24 +74,28 @@
       {
         id: "garment-design", title: "Commercial apparel design", category: "Garment concepts / Collection development",
         description: "Commercial garment concepts for fashion brands, spanning denims and hypertwills, modest wear and streetwear. The work develops silhouettes, embellishment, fabric detail and product presentation from client direction.",
+        cardDescription: "Womenswear concepts across denim, modest wear and contemporary streetwear.",
         cover: "assets/images/commercial-apparel-design.png",
         coverAlt: "Selected commercial apparel design from Ashira’s client work"
       },
       {
         id: "technical-development", title: "Apparel CAD & technical development", category: "Technical drawings / Tech packs",
         description: "Technical garment drawings, colourways and product-development pages prepared for review and production. The archive includes denim, sportswear, casualwear, cycling and sample work.",
+        cardDescription: "Apparel drawings, colourways and technical packs for product development.",
         cover: "assets/images/apparel-cad-range-plan.png",
         coverAlt: "Technical apparel CAD and development sheet"
       },
       {
         id: "textile-surface", title: "Textile & surface design", category: "Appliqué / Embroidery / Print",
         description: "Surface ideas developed across appliqué placement, embroidery, repeat patterns and garment graphics. The collection view keeps style groups together so details can be compared at a useful scale.",
+        cardDescription: "Surface work across embroidery, print, repeat patterns and appliqué.",
         cover: "assets/images/textile-surface-design.png",
         coverAlt: "Appliqué and textile surface design sample"
       },
       {
         id: "visual-communication", title: "Graphic & visual communication", category: "Branding / Digital content",
         description: "Visual systems and campaign material for brand communication, including skincare branding, digital layouts, business-profile work and product graphics.",
+        cardDescription: "Brand identities, campaign systems and digital communication across print and screen.",
         coverAlt: "Pure Xpressions skincare brand communication sample",
         links: [{ label: "View Fiberglass business profile", href: "assets/work/pdf/fiberglass-business-profile.pdf", external: true }]
       }

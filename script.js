@@ -45,14 +45,17 @@
 
   const groupSlug = (value) => String(value || "work").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-  featured.innerHTML = data.projects.map((p, index) => `<button class="work-card ${["fragaligence", "geometry"].includes(p.id) ? "work-card--reference-cover" : ""}" type="button" data-project="${esc(p.id)}" data-reveal style="--reveal-index:${index}" aria-label="Explore ${esc(p.title)}"><span class="work-card-visual"><img src="${esc(p.cover)}" alt="${esc(p.alt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></button>`).join("");
+  featured.innerHTML = data.projects.map((p, index) => `<button class="work-card work-card--reference-cover" type="button" data-project="${esc(p.id)}" data-reveal style="--reveal-index:${index}" aria-label="Explore ${esc(p.title)}"><span class="work-card-visual"><img src="${esc(p.cover)}" alt="${esc(p.alt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></button>`).join("");
 
   professional.innerHTML = data.professional.map((p, index) => {
     const bucket = media.find((entry) => entry.id === p.id) || media.find((entry) => Array.isArray(entry.items) && entry.items[0]?.src.includes(`/work/${p.id}/`));
     const first = bucket?.items?.[0];
     const cover = p.id === "visual-communication" ? "assets/images/visual-communication/pure-xpressions-always-with-you.png" : p.cover || first?.src || "assets/ashira-mark.svg";
     const coverAlt = p.id === "visual-communication" ? "Pure Xpressions ‘Always with you, honey’ campaign poster" : p.coverAlt;
-    return `<button class="practice-card ${p.id === "visual-communication" ? "practice-card--visual-communication" : ""} ${p.id === "technical-development" ? "practice-card--technical-development" : ""}" type="button" data-professional="${esc(p.id)}" data-reveal style="--reveal-index:${index}"><span class="practice-visual"><img src="${esc(cover)}" alt="${esc(coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></button>`;
+    const visual = p.id === "visual-communication"
+      ? `<span class="practice-visual practice-visual--typographic" aria-hidden="true"><span class="visual-cover-top">VISUAL SYSTEMS <span>01 / 04</span></span><span class="visual-cover-title">Visual<br>Language</span><span class="visual-cover-bottom"><span>IDENTITY</span><span>CAMPAIGN</span><span>DIGITAL</span></span><span class="visual-cover-shapes"><i></i><i></i><i></i></span></span>`
+      : `<span class="practice-visual"><img src="${esc(cover)}" alt="${esc(coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span>`;
+    return `<button class="practice-card ${p.id === "visual-communication" ? "practice-card--visual-communication" : ""} ${p.id === "technical-development" ? "practice-card--technical-development" : ""}" type="button" data-professional="${esc(p.id)}" data-reveal style="--reveal-index:${index}">${visual}<span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.cardDescription || p.description)}</p></button>`;
   }).join("");
 
   researchTotal.textContent = String(data.reports.length).padStart(2, "0");
@@ -238,6 +241,25 @@
   lightbox.addEventListener("keydown", (event) => { if (event.key === "ArrowRight") showImage(activeIndex + 1); if (event.key === "ArrowLeft") showImage(activeIndex - 1); });
   const menuButton = $(".menu-toggle");
   const nav = $("#siteNav");
+  const navLinks = [...nav.querySelectorAll("a[href^='#']")];
+  const navSections = [
+    ["top", "#top"], ["practice", "#practice"], ["work", "#work"],
+    ["research", "#work"], ["about", "#about"], ["contact", "#contact"]
+  ].map(([sectionId, href]) => ({ section: document.getElementById(sectionId), link: navLinks.find((item) => item.getAttribute("href") === href) })).filter((item) => item.section && item.link);
+  let navFrame = 0;
+  const updateActiveNav = () => {
+    navFrame = 0;
+    const threshold = window.innerHeight * 0.4;
+    const active = navSections.filter(({ section }) => section.getBoundingClientRect().top <= threshold).at(-1)?.link || navLinks[0];
+    navLinks.forEach((link) => {
+      if (link === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  const scheduleActiveNav = () => { if (!navFrame) navFrame = requestAnimationFrame(updateActiveNav); };
+  window.addEventListener("scroll", scheduleActiveNav, { passive: true });
+  window.addEventListener("resize", scheduleActiveNav, { passive: true });
+  scheduleActiveNav();
   menuButton.addEventListener("click", () => { const open = menuButton.getAttribute("aria-expanded") !== "true"; menuButton.setAttribute("aria-expanded", String(open)); menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation"); nav.classList.toggle("is-open", open); });
   nav.addEventListener("click", (event) => { if (event.target.closest("a")) { menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "Open navigation"); nav.classList.remove("is-open"); } });
   $("#contactForm").addEventListener("submit", (event) => {

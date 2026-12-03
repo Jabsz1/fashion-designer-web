@@ -7,6 +7,56 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
+  const workLink = document.querySelector("#heroWorkLink");
+  const workLabel = workLink?.querySelector(".hero-link-label");
+  if (workLink && workLabel) {
+    const destinations = [
+      { href: "#work", label: "Explore Academic Work" },
+      { href: "#practice", label: "Explore Professional Work" }
+    ];
+    let destinationIndex = 0;
+    let switchTimer = 0;
+    const renderDestination = (index, animate = true) => {
+      destinationIndex = index;
+      if (animate) workLabel.classList.add("is-changing");
+      window.setTimeout(() => {
+        workLabel.textContent = destinations[destinationIndex].label;
+        workLink.href = destinations[destinationIndex].href;
+        workLabel.classList.remove("is-changing");
+      }, animate ? 220 : 0);
+    };
+    const scheduleDestination = () => {
+      window.clearTimeout(switchTimer);
+      if (reduceMotion.matches || document.hidden || workLink.matches(":hover, :focus")) return;
+      switchTimer = window.setTimeout(() => {
+        renderDestination((destinationIndex + 1) % destinations.length);
+        scheduleDestination();
+      }, 3000);
+    };
+    if (reduceMotion.matches) {
+      workLabel.textContent = "Explore Academic + Professional Work";
+      workLink.href = "#work";
+    } else {
+      workLink.addEventListener("pointerenter", () => window.clearTimeout(switchTimer));
+      workLink.addEventListener("pointerleave", scheduleDestination);
+      workLink.addEventListener("focus", () => window.clearTimeout(switchTimer));
+      workLink.addEventListener("blur", scheduleDestination);
+      document.addEventListener("visibilitychange", scheduleDestination);
+      scheduleDestination();
+    }
+    reduceMotion.addEventListener?.("change", (event) => {
+      if (event.matches) {
+        window.clearTimeout(switchTimer);
+        workLabel.textContent = "Explore Academic + Professional Work";
+        workLink.href = "#work";
+      } else {
+        renderDestination(destinationIndex, false);
+        scheduleDestination();
+      }
+    });
+    window.addEventListener("pagehide", () => window.clearTimeout(switchTimer), { once: true });
+  }
+
   if (hero && media) {
     hero.classList.add("is-motion-ready");
 
