@@ -2729,3 +2729,75 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
   .research-section .research-cover img{transition-duration:.55s}
   .research-current h3.is-changing{animation-duration:.32s}
 }
+
+/* Give experience and education details their own glass-like surfaces. */
+.timeline{
+  gap:clamp(12px,1.6vw,18px);
+}
+.timeline-block{
+  grid-template-columns:minmax(112px,150px) minmax(0,1fr);
+  align-items:start;
+  gap:clamp(14px,2vw,24px);
+  padding:clamp(18px,2.2vw,26px);
+  border:1px solid rgba(255,255,255,.58);
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.28));
+  box-shadow:0 14px 36px rgba(35,43,45,.07),inset 0 1px 0 rgba(255,255,255,.68);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;
+}
+.timeline-date{
+  display:inline-flex;
+  width:max-content;
+  max-width:100%;
+  padding:7px 9px;
+  border:1px solid rgba(109,119,119,.18);
+  border-radius:999px;
+  background:rgba(255,255,255,.4);
+  line-height:1.35;
+}
+.timeline-block h3{
+  margin:0 0 7px;
+  color:var(--ink);
+  font-size:clamp(19px,1.8vw,25px);
+  line-height:1.12;
+}
+.timeline-block p{
+  margin:0 0 9px;
+  color:var(--body-text);
+  font-size:13px;
+  line-height:1.5;
+}
+.timeline-block small{
+  font-size:12px;
+  line-height:1.65;
+}
+.timeline-block.education-block{
+  border-top:1px solid rgba(255,255,255,.58);
+  padding:clamp(18px,2.2vw,26px);
+}
+@media(hover:hover) and (pointer:fine){
+  .timeline-block:hover{
+    transform:translateY(-3px);
+    border-color:rgba(113,126,124,.34);
+    box-shadow:0 20px 42px rgba(35,43,45,.1),inset 0 1px 0 rgba(255,255,255,.78);
+  }
+}
+@media(max-width:700px){
+  .about-section{gap:clamp(28px,7vw,42px)}
+  .timeline{gap:12px}
+  .timeline-block,
+  .timeline-block.education-block{
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    padding:17px 16px;
+    border-radius:16px;
+  }
+  .timeline-block h3{font-size:21px}
+  .timeline-block p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .timeline-block{transition:none}
+  .timeline-block:hover{transform:none}
+}
