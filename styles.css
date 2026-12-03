@@ -2950,3 +2950,34 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 }
 .practice-card--technical-development .practice-visual img{object-fit:contain;background:#f8f7f4}
 .practice-card[data-professional="garment-design"] .practice-visual img{object-position:center 18%}
+
+/* A low-contrast botanical paper layer follows the scroll only on light sections. */
+.scroll-wallpaper{
+  position:relative;
+  isolation:isolate;
+}
+.scroll-wallpaper::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("assets/images/quiet-botanical-wallpaper.svg");
+  background-repeat:no-repeat;
+  background-position:center calc(50% + var(--wallpaper-shift,0px));
+  background-size:cover;
+  opacity:.48;
+}
+.scroll-wallpaper>*{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:640px){
+  .scroll-wallpaper::before{
+    background-size:auto 115%;
+    opacity:.36;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-wallpaper::before{background-position:center 50%}
+}

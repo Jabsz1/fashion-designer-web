@@ -43,6 +43,34 @@
     "Fiberglass Brand": "Brand communication developed for a fiberglass business."
   };
 
+  const wallpaperSections = [...document.querySelectorAll(".scroll-wallpaper")];
+  if (wallpaperSections.length) {
+    const wallpaperMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let wallpaperFrame = 0;
+    const updateWallpaperPositions = () => {
+      wallpaperFrame = 0;
+      const viewportCenter = window.innerHeight / 2;
+      wallpaperSections.forEach((section) => {
+        if (wallpaperMotion.matches) {
+          section.style.setProperty("--wallpaper-shift", "0px");
+          return;
+        }
+        const bounds = section.getBoundingClientRect();
+        if (bounds.bottom < -160 || bounds.top > window.innerHeight + 160) return;
+        const distance = viewportCenter - (bounds.top + bounds.height / 2);
+        const shift = Math.max(-30, Math.min(30, distance * 0.035));
+        section.style.setProperty("--wallpaper-shift", `${shift.toFixed(1)}px`);
+      });
+    };
+    const scheduleWallpaperPositions = () => {
+      if (!wallpaperFrame) wallpaperFrame = requestAnimationFrame(updateWallpaperPositions);
+    };
+    window.addEventListener("scroll", scheduleWallpaperPositions, { passive: true });
+    window.addEventListener("resize", scheduleWallpaperPositions, { passive: true });
+    wallpaperMotion.addEventListener?.("change", scheduleWallpaperPositions);
+    scheduleWallpaperPositions();
+  }
+
   const groupSlug = (value) => String(value || "work").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   featured.innerHTML = data.projects.map((p, index) => `<button class="work-card work-card--reference-cover" type="button" data-project="${esc(p.id)}" data-reveal style="--reveal-index:${index}" aria-label="Explore ${esc(p.title)}"><span class="work-card-visual"><img src="${esc(p.cover)}" alt="${esc(p.alt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></button>`).join("");
