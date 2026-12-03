@@ -2291,3 +2291,58 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 .gallery-tile[data-reveal]{filter:none;transition:opacity .75s var(--ease),transform .75s var(--ease),filter .75s var(--ease)}
 .gallery-tile[data-reveal].is-visible{filter:blur(0)}
 @media(prefers-reduced-motion:reduce){.gallery-tile[data-reveal]{filter:none;transition:opacity .3s ease}}
+
+/* Keep the project viewer itself scrollable across mobile browsers. Scrolling
+   the modal element avoids nested-scroll dead zones on long image galleries. */
+.project-dialog[open]{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  display:block;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  scrollbar-gutter:stable;
+}
+.dialog-frame{
+  min-height:100%;
+  height:auto;
+  overflow:visible;
+}
+.dialog-toolbar{
+  position:sticky;
+  top:0;
+  z-index:5;
+  flex:none;
+  backdrop-filter:blur(16px);
+}
+.dialog-body{
+  flex:1 0 auto;
+  min-height:0;
+  overflow:visible;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.gallery-section-grid,.gallery-style-grid{
+  align-items:start;
+}
+.gallery-tile{
+  align-content:start;
+}
+.gallery-image{
+  width:100%;
+}
+@media(max-width:520px){
+  .dialog-toolbar{gap:10px;padding:12px 14px}
+  .dialog-close{max-width:calc(100vw - 92px);line-height:1.35;text-align:left}
+  .dialog-body{padding:22px 16px 42px}
+  .gallery-section{min-width:0}
+}

@@ -14,6 +14,9 @@
   let gallery = [];
   let activeIndex = 0;
   let lastTrigger = null;
+  let projectHistoryEntry = false;
+  let lightboxHistoryEntry = false;
+  let contactAfterProjectClose = false;
   const groupDescriptions = {
     "Portfolio pages": "The collection narrative, research and development presented as complete, readable pages.",
     "Collection development": "A focused sequence of concept, research and collection development boards.",
@@ -54,7 +57,7 @@
   }).join("");
   window.initPortfolioReveals?.();
 
-  function openProject(project, trigger) {
+  function openProject(project, trigger, fromHistory = false) {
     lastTrigger = trigger;
     const professionalItem = data.professional.find((p) => p.id === project);
     const item = professionalItem ? { ...professionalItem, images: media.find((m) => m.id === project)?.items || media.find((m) => m.items?.[0]?.src.includes(`/work/${project}/`))?.items || [] } : data.projects.find((p) => p.id === project);
@@ -94,7 +97,8 @@
           if (project === "neuromagination" && image.index < 13) modifiers.push("gallery-tile--development");
           if (project === "neuromagination" && image.index >= 13) modifiers.push("gallery-tile--look");
           if (project === "fragaligence" && group === "Portfolio pages") modifiers.push("gallery-tile--portfolio-page");
-          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="--reveal-index:${image.index % 12}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(label)}" loading="lazy"></span><span class="gallery-caption">${esc(caption)}</span></button>`;
+          const loading = image.index < 4 ? "eager" : "lazy";
+          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="--reveal-index:${image.index % 12}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span><span class="gallery-caption">${esc(caption)}</span></button>`;
         };
         const styles = [...new Set(items.map(styleKey))];
         if (project === "textile-surface" && group === "Appliques") {
@@ -112,14 +116,27 @@
       }).join("");
     }
     renderGallery();
-    window.initPortfolioReveals?.();
+    projectDialog.dataset.project = project;
     projectDialog.showModal();
     document.body.classList.add("dialog-open");
+    window.initPortfolioReveals?.();
+    projectHistoryEntry = true;
+    if (!fromHistory) history.pushState({ ...history.state, portfolioOverlay: "project", project }, "", location.href);
   }
   function closeDialog(dialog) {
     if (dialog.open) dialog.close();
   }
-  function showImage(index) {
+  function dismissProject() {
+    if (!projectDialog.open) return;
+    if (projectHistoryEntry) history.back();
+    else closeDialog(projectDialog);
+  }
+  function dismissLightbox() {
+    if (!lightbox.open) return;
+    if (lightboxHistoryEntry) history.back();
+    else closeDialog(lightbox);
+  }
+  function showImage(index, fromHistory = false) {
     if (!gallery.length) return;
     activeIndex = (index + gallery.length) % gallery.length;
     const image = gallery[activeIndex];
@@ -128,20 +145,57 @@
     $("#lightboxImage").classList.remove("is-zoomed");
     $("#lightboxCaption").textContent = image.label;
     $("#lightboxCount").textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}`;
-    if (!lightbox.open) lightbox.showModal();
+    if (!lightbox.open) {
+      lightbox.showModal();
+      lightboxHistoryEntry = true;
+      if (!fromHistory) history.pushState({ ...history.state, portfolioOverlay: "lightbox", project: projectDialog.open ? projectDialog.dataset.project : undefined, imageIndex: activeIndex }, "", location.href);
+    } else if (lightboxHistoryEntry && history.state?.portfolioOverlay === "lightbox") {
+      history.replaceState({ ...history.state, imageIndex: activeIndex }, "", location.href);
+    }
   }
   featured.addEventListener("click", (event) => { const card = event.target.closest("[data-project]"); if (card) openProject(card.dataset.project, card); });
   professional.addEventListener("click", (event) => { const card = event.target.closest("[data-professional]"); if (card) openProject(card.dataset.professional, card); });
   projectContent.addEventListener("click", (event) => { const tile = event.target.closest("[data-image-index]"); if (tile) showImage(Number(tile.dataset.imageIndex)); });
-  projectContent.addEventListener("click", (event) => { if (event.target.closest("[data-close-project-contact]")) { event.preventDefault(); closeDialog(projectDialog); history.replaceState(null, "", "#contact"); document.querySelector("#contact").scrollIntoView({ behavior: "smooth" }); } });
-  $("[data-close-project]").addEventListener("click", () => closeDialog(projectDialog));
-  projectDialog.addEventListener("click", (event) => { if (event.target === projectDialog) closeDialog(projectDialog); });
-  projectDialog.addEventListener("close", () => { document.body.classList.remove("dialog-open"); lastTrigger?.focus(); });
-  $("[data-close-lightbox]").addEventListener("click", () => closeDialog(lightbox));
+  projectContent.addEventListener("click", (event) => { if (event.target.closest("[data-close-project-contact]")) { event.preventDefault(); contactAfterProjectClose = true; dismissProject(); } });
+  $("[data-close-project]").addEventListener("click", dismissProject);
+  projectDialog.addEventListener("cancel", (event) => { event.preventDefault(); dismissProject(); });
+  projectDialog.addEventListener("click", (event) => { if (event.target === projectDialog) dismissProject(); });
+  projectDialog.addEventListener("close", () => {
+    projectHistoryEntry = false;
+    document.body.classList.remove("dialog-open");
+    if (contactAfterProjectClose) {
+      contactAfterProjectClose = false;
+      history.replaceState(history.state, "", `${location.pathname}${location.search}#contact`);
+      document.querySelector("#contact").scrollIntoView({ behavior: "smooth" });
+    } else lastTrigger?.focus();
+  });
+  $("[data-close-lightbox]").addEventListener("click", dismissLightbox);
+  lightbox.addEventListener("cancel", (event) => { event.preventDefault(); dismissLightbox(); });
   $(".lightbox-prev").addEventListener("click", () => showImage(activeIndex - 1));
   $(".lightbox-next").addEventListener("click", () => showImage(activeIndex + 1));
   $("#lightboxImage").addEventListener("click", (event) => event.currentTarget.classList.toggle("is-zoomed"));
-  lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeDialog(lightbox); });
+  lightbox.addEventListener("click", (event) => { if (event.target === lightbox) dismissLightbox(); });
+  lightbox.addEventListener("close", () => { lightboxHistoryEntry = false; });
+  window.addEventListener("popstate", (event) => {
+    const overlay = event.state?.portfolioOverlay;
+    if (lightbox.open && overlay !== "lightbox") {
+      lightboxHistoryEntry = false;
+      closeDialog(lightbox);
+    }
+    if (projectDialog.open && overlay !== "project" && overlay !== "lightbox") {
+      projectHistoryEntry = false;
+      closeDialog(projectDialog);
+      return;
+    }
+    if (!projectDialog.open && overlay === "project") {
+      const trigger = document.querySelector(`[data-project="${CSS.escape(event.state.project)}"], [data-professional="${CSS.escape(event.state.project)}"]`);
+      if (trigger) openProject(event.state.project, trigger, true);
+    }
+    if (projectDialog.open && !lightbox.open && overlay === "lightbox") {
+      lightboxHistoryEntry = false;
+      showImage(Number(event.state.imageIndex) || 0, true);
+    }
+  });
   lightbox.addEventListener("keydown", (event) => { if (event.key === "ArrowRight") showImage(activeIndex + 1); if (event.key === "ArrowLeft") showImage(activeIndex - 1); });
   const menuButton = $(".menu-toggle");
   const nav = $("#siteNav");

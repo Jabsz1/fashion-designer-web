@@ -57,7 +57,7 @@
     }, { once: true });
   }
 
-  let revealObserver;
+  const revealObservers = new Map();
   window.initPortfolioReveals = () => {
     const nodes = [...document.querySelectorAll("[data-reveal]:not(.is-visible)")];
     if (!nodes.length) return;
@@ -66,15 +66,26 @@
       return;
     }
     document.documentElement.classList.add("reveal-ready");
-    revealObserver?.disconnect();
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    nodes.forEach((node) => revealObserver.observe(node));
+    const groups = new Map();
+    nodes.forEach((node) => {
+      const root = node.closest(".project-dialog[open]");
+      if (!groups.has(root)) groups.set(root, []);
+      groups.get(root).push(node);
+    });
+    groups.forEach((groupNodes, root) => {
+      let observer = revealObservers.get(root);
+      if (!observer) {
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        }, { root, threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+        revealObservers.set(root, observer);
+      }
+      groupNodes.forEach((node) => observer.observe(node));
+    });
   };
 
   document.querySelectorAll(".section-heading, .quick-lead, .quick-fact, .practice-note, .contact-copy, .contact-form, .about-copy, .timeline-block, .lookbook-glass").forEach((node) => node.setAttribute("data-reveal", ""));
