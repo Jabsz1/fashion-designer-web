@@ -74,16 +74,19 @@
       {
         id: "garment-design", title: "Commercial apparel design", category: "Garment concepts / Collection development",
         description: "Commercial garment concepts for fashion brands, spanning denims and hypertwills, modest wear and streetwear. The work develops silhouettes, embellishment, fabric detail and product presentation from client direction.",
+        cover: "assets/images/commercial-apparel-design.png",
         coverAlt: "Selected commercial apparel design from Ashira’s client work"
       },
       {
         id: "technical-development", title: "Apparel CAD & technical development", category: "Technical drawings / Tech packs",
         description: "Technical garment drawings, colourways and product-development pages prepared for review and production. The archive includes denim, sportswear, casualwear, cycling and sample work.",
+        cover: "assets/images/apparel-cad-range-plan.png",
         coverAlt: "Technical apparel CAD and development sheet"
       },
       {
         id: "textile-surface", title: "Textile & surface design", category: "Appliqué / Embroidery / Print",
         description: "Surface ideas developed across appliqué placement, embroidery, repeat patterns and garment graphics. The collection view keeps style groups together so details can be compared at a useful scale.",
+        cover: "assets/images/textile-surface-design.png",
         coverAlt: "Appliqué and textile surface design sample"
       },
       {
@@ -139,5 +142,6 @@
     ]
   };
 })();
+
 
 
