@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Manrope:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=hero-research-20261203">
-  <script src="hero-motion.js?v=hero-research-20261203" defer></script>
-  <script src="work-media.js?v=hero-research-20261203" defer></script>
-  <script src="catalog.js?v=hero-research-20261203" defer></script>
-  <script src="script.js?v=hero-research-20261203" defer></script>
+  <link rel="stylesheet" href="styles.css?v=research-layout-v2">
+  <script src="hero-motion.js?v=research-layout-v2" defer></script>
+  <script src="work-media.js?v=research-layout-v2" defer></script>
+  <script src="catalog.js?v=research-layout-v2" defer></script>
+  <script src="script.js?v=research-layout-v2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -93,19 +93,23 @@
     </section>
 
     <section class="research-section" id="research" aria-labelledby="researchTitle">
-      <div class="section research-inner research-layout">
-        <aside class="research-focus-panel">
+      <div class="section research-inner">
+        <header class="research-heading" data-reveal>
           <span class="section-kicker">ACADEMIC / WRITTEN WORK</span>
           <h2 id="researchTitle">Research, made visible</h2>
-          <p class="research-focus-intro">Studies in fashion psychology, textile practice, art history, brand identity and digital marketing.</p>
-          <div class="research-current" aria-live="polite" aria-atomic="true">
-            <span class="research-current-category" id="researchCurrentCategory">Fashion &amp; design research</span>
-            <h3 id="researchCurrentTitle">The Nodes of Emotion and Fashion</h3>
-            <p id="researchCurrentSubtitle">Psychological Influences of Clothing Choices</p>
-          </div>
-          <span class="research-current-count"><span id="researchCurrentNumber">01</span><span aria-hidden="true"> / </span><span id="researchTotal">06</span></span>
-        </aside>
-        <div class="research-list" id="researchList"></div>
+          <p>Studies in fashion psychology, textile practice, art history, brand identity and digital marketing.</p>
+        </header>
+        <div class="research-layout">
+          <aside class="research-focus-panel">
+            <div class="research-current" aria-live="polite" aria-atomic="true">
+              <span class="research-current-category" id="researchCurrentCategory">Fashion &amp; design research</span>
+              <h3 id="researchCurrentTitle">The Nodes of Emotion and Fashion</h3>
+              <p id="researchCurrentSubtitle">Psychological Influences of Clothing Choices</p>
+            </div>
+            <span class="research-current-count"><span id="researchCurrentNumber">01</span><span aria-hidden="true"> / </span><span id="researchTotal">06</span></span>
+          </aside>
+          <div class="research-list" id="researchList"></div>
+        </div>
       </div>
     </section>
 
