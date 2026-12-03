@@ -10,6 +10,9 @@
   <meta property="og:type" content="website">
   <title>Ashira Fernando — Multidisciplinary Designer</title>
   <link rel="icon" href="assets/ashira-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Manrope:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="hero-motion.js" defer></script>
   <script src="work-media.js" defer></script>
@@ -37,25 +40,21 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="heroTitle">
-      <div class="hero-light" aria-hidden="true"></div>
       <div class="hero-media" aria-hidden="true">
-        <img class="hero-photo" src="assets/images/hero/ashira-acceptance.jpg" alt="">
+        <picture class="hero-picture">
+          <source media="(max-width: 768px), (orientation: portrait) and (max-width: 1024px)" srcset="__l5e/assets-v1/071ba914-3db2-41e4-918a-483ad19f8a66/hero-portrait.jpg">
+          <img class="hero-photo" src="__l5e/assets-v1/d66d5deb-981c-46f0-8eaf-566f21886c85/hero-landscape.jpg" alt="" fetchpriority="high">
+        </picture>
         <div class="hero-photo-shade"></div>
-        <div class="hero-trails"><span class="hero-trail"><img src="assets/images/fragaligence/looks/acceptance-02.jpg" alt=""></span><span class="hero-trail"><img src="assets/images/fragaligence/looks/acceptance-02.jpg" alt=""></span><span class="hero-trail"><img src="assets/images/fragaligence/looks/acceptance-02.jpg" alt=""></span></div>
-        <div class="hero-lens"><img src="assets/images/fragaligence/looks/acceptance-02.jpg" alt=""><span class="hero-lens-glass"></span></div>
       </div>
-      <svg class="hero-waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 640 C 180 560 260 720 470 650 S 790 520 980 630 S 1260 740 1480 580"/><path d="M-40 700 C 190 620 300 770 500 700 S 790 590 1000 700 S 1270 790 1480 650"/></svg>
-      <div class="hero-corner hero-corner-left"><span>ASHIRA FERNANDO</span><span>SRI LANKA / AVAILABLE INTERNATIONALLY</span></div>
-      <div class="hero-corner hero-corner-right"><span>FASHION</span><span>APPAREL</span><span>VISUAL COMMUNICATION</span></div>
-      <h1 id="heroTitle" aria-label="Ashira Fernando"><span class="hero-name" aria-hidden="true"><span>A</span><span>S</span><span>H</span><span>I</span><span>R</span><span>A</span></span><span class="hero-surname" aria-hidden="true"><span>F</span><span>E</span><span>R</span><span>N</span><span>A</span><span>N</span><span>D</span><span>O</span></span></h1>
-      <div class="hero-intro">
-        <p>A multidisciplinary design practice across fashion, apparel, textiles and visual communication.</p>
-        <a class="hero-link" href="#work">Explore academic works <span aria-hidden="true">↘</span></a>
-        <nav class="hero-socials" aria-label="Social profiles"><a href="https://www.linkedin.com/in/ashirafernando/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><span class="social-monogram" aria-hidden="true">in</span></a><span class="social-profile" aria-label="Behance profile link to be added"><span class="social-monogram social-behance" aria-hidden="true">Bē</span></span><span class="social-profile" aria-label="Instagram profile link to be added"><span class="social-monogram social-instagram" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.5" cy="6.8" r=".8"/></svg></span></span></nav>
+      <div class="hero-copy">
+        <h1 id="heroTitle" aria-label="Ashira Fernando"><span class="hero-name" aria-hidden="true"><span>A</span><span>S</span><span>H</span><span>I</span><span>R</span><span>A</span></span><span class="hero-surname" aria-hidden="true"><span>F</span><span>E</span><span>R</span><span>N</span><span>A</span><span>N</span><span>D</span><span>O</span></span></h1>
+        <div class="hero-intro">
+          <p class="hero-role">Fashion Designer</p>
+          <p class="hero-tagline">Designing Dreams,<br>Stitching Stories.</p>
+          <a class="hero-link" href="#work"><span class="hero-link-label">EXPLORE MY WORK</span><span class="hero-link-arrow" aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="hero-bottom-note"><span>OPEN TO OPPORTUNITIES</span><span>REMOTE / INTERNATIONAL / RELOCATION</span></div>
-      <svg class="hero-journey" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M24 48 C 255 48 286 20 510 26 S 868 64 1080 45 S 1280 28 1416 34"/></svg>
-      <div class="hero-rule" aria-hidden="true"></div>
     </section>
 
     <section class="quick-read" aria-label="Professional overview">
@@ -122,34 +121,54 @@
 
     <section class="tools-section" id="tools" aria-labelledby="toolsTitle">
       <div class="section tools-inner">
-        <div class="section-heading tools-heading">
+        <div class="section-heading tools-heading" data-reveal>
           <div><span class="section-kicker">SOFTWARE / PLATFORMS</span><h2 id="toolsTitle">Tools I use</h2></div>
-          <p>A stationary reference to the design, research and delivery tools used across my practice.</p>
+          <p>Design, research and delivery tools used across my practice.</p>
         </div>
-        <div class="tools-group"><h3>Office &amp; design</h3><div class="tool-grid">
-          <div class="tool-card tool-microsoftword"><img src="https://cdn.simpleicons.org/microsoftword" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">W</span><span>Microsoft Word</span></div>
-          <div class="tool-card tool-microsoftexcel"><img src="https://cdn.simpleicons.org/microsoftexcel" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">X</span><span>Microsoft Excel</span></div>
-          <div class="tool-card tool-microsoftpowerpoint"><img src="https://cdn.simpleicons.org/microsoftpowerpoint" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">P</span><span>Microsoft PowerPoint</span></div>
-          <div class="tool-card tool-adobeindesign"><img src="https://cdn.simpleicons.org/adobeindesign" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">Id</span><span>Adobe InDesign</span></div>
-          <div class="tool-card tool-adobephotoshop"><img src="https://cdn.simpleicons.org/adobephotoshop" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">Ps</span><span>Adobe Photoshop</span></div>
-          <div class="tool-card tool-adobeillustrator"><img src="https://cdn.simpleicons.org/adobeillustrator" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">Ai</span><span>Adobe Illustrator</span></div>
-          <div class="tool-card tool-coreldraw"><img src="https://cdn.simpleicons.org/coreldraw" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">C</span><span>CorelDRAW</span></div>
-          <div class="tool-card tool-clo"><img src="https://cdn.simpleicons.org/clo" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">CLO</span><span>CLO3D</span></div>
-          <div class="tool-card tool-canva"><img src="https://cdn.simpleicons.org/canva" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">C</span><span>Canva</span></div>
-        </div></div>
-        <div class="tools-group"><h3>AI &amp; visualisation</h3><div class="tool-grid">
-          <div class="tool-card tool-openai"><img src="https://cdn.simpleicons.org/openai" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">AI</span><span>ChatGPT</span></div>
-          <div class="tool-card tool-googlegemini"><img src="https://cdn.simpleicons.org/googlegemini" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">G</span><span>Gemini</span></div>
-          <div class="tool-card tool-midjourney"><img src="https://cdn.simpleicons.org/midjourney" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">MJ</span><span>Midjourney</span></div>
-          <div class="tool-card tool-adobefirefly"><img src="https://cdn.simpleicons.org/adobefirefly" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">Ff</span><span>Adobe Firefly</span></div>
-          <div class="tool-card tool-leonardoai"><img src="https://cdn.simpleicons.org/leonardoai" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">L</span><span>Leonardo.ai</span></div>
-        </div></div>
-        <div class="tools-group"><h3>Commerce &amp; operations</h3><div class="tool-grid">
-          <div class="tool-card tool-shopify"><img src="https://cdn.simpleicons.org/shopify" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">S</span><span>Shopify</span></div>
-          <div class="tool-card tool-amazon"><img src="https://cdn.simpleicons.org/amazon" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">a</span><span>Amazon</span></div>
-          <div class="tool-card tool-mirakl"><img src="https://cdn.simpleicons.org/mirakl" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">M</span><span>Mirakl</span></div>
-          <div class="tool-card tool-shipstation"><img src="https://cdn.simpleicons.org/shipstation" alt="" loading="lazy"><span class="tool-icon-fallback" aria-hidden="true">SS</span><span>ShipStation</span></div>
-        </div></div>
+        <div class="tools-marquee" role="region" aria-label="Tools I use" data-reveal>
+          <div class="tools-marquee-track">
+            <div class="tools-marquee-row">
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/0be3bf15-0153-4e12-844e-87c91cc7f5ea/microsoftword.svg" alt="Microsoft Word logo"><span>Microsoft Word</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/a014962d-14b2-41b4-bfe9-908b6fedb301/microsoftexcel.svg" alt="Microsoft Excel logo"><span>Microsoft Excel</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/b75a3af3-bb4d-4806-a168-29695c3d9304/microsoftpowerpoint.svg" alt="Microsoft PowerPoint logo"><span>Microsoft PowerPoint</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/d1184b27-cdc3-4431-b967-904708dad265/adobeindesign.svg" alt="Adobe InDesign logo"><span>Adobe InDesign</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/f4c440ec-ac92-4661-8db0-88f4d8d8bcd5/adobephotoshop.svg" alt="Adobe Photoshop logo"><span>Adobe Photoshop</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/8708d881-ab92-484c-86b4-751638530322/adobeillustrator.svg" alt="Adobe Illustrator logo"><span>Adobe Illustrator</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/be1eb1df-4da8-46ca-91ee-8bede762ddf0/coreldraw.png" alt="CorelDRAW logo"><span>CorelDRAW</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/bf008097-8547-4697-a9cb-c96105dd3a6a/clo.png" alt="CLO3D logo"><span>CLO3D</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/fbc38b36-fdc9-4262-b347-3b5de60a08d2/canva.svg" alt="Canva logo"><span>Canva</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/b0e3190b-6b24-4590-a81d-8fe1528ef86f/openai.svg" alt="ChatGPT logo"><span>ChatGPT</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/354ca666-006c-4aa0-8d34-fe81394e0dec/googlegemini.svg" alt="Gemini logo"><span>Gemini</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/305046c1-f172-4340-a356-b9c98f3f3f9a/midjourney.svg" alt="Midjourney logo"><span>Midjourney</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/a754b1de-f77f-4cb1-bec4-c75e54283ff7/adobefirefly.png" alt="Adobe Firefly logo"><span>Adobe Firefly</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/964a5bf8-2c73-492b-a749-8cd70c38ad3f/leonardoai.png" alt="Leonardo.ai logo"><span>Leonardo.ai</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/3b6d5cdc-5e77-4c8d-b8cc-605bb3ebbd40/shopify.svg" alt="Shopify logo"><span>Shopify</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/53967644-e01b-470d-a7a9-52ef9b9a8219/amazon.svg" alt="Amazon logo"><span>Amazon</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/71895b64-6536-481e-95a4-e3e6bf438617/mirakl.png" alt="Mirakl logo"><span>Mirakl</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/79dfe19d-2a45-4f01-bf76-2ed03054f395/shipstation.png" alt="ShipStation logo"><span>ShipStation</span></div>
+            </div>
+            <div class="tools-marquee-row" aria-hidden="true">
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/0be3bf15-0153-4e12-844e-87c91cc7f5ea/microsoftword.svg" alt=""><span>Microsoft Word</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/a014962d-14b2-41b4-bfe9-908b6fedb301/microsoftexcel.svg" alt=""><span>Microsoft Excel</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/b75a3af3-bb4d-4806-a168-29695c3d9304/microsoftpowerpoint.svg" alt=""><span>Microsoft PowerPoint</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/d1184b27-cdc3-4431-b967-904708dad265/adobeindesign.svg" alt=""><span>Adobe InDesign</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/f4c440ec-ac92-4661-8db0-88f4d8d8bcd5/adobephotoshop.svg" alt=""><span>Adobe Photoshop</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/8708d881-ab92-484c-86b4-751638530322/adobeillustrator.svg" alt=""><span>Adobe Illustrator</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/be1eb1df-4da8-46ca-91ee-8bede762ddf0/coreldraw.png" alt=""><span>CorelDRAW</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/bf008097-8547-4697-a9cb-c96105dd3a6a/clo.png" alt=""><span>CLO3D</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/fbc38b36-fdc9-4262-b347-3b5de60a08d2/canva.svg" alt=""><span>Canva</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/b0e3190b-6b24-4590-a81d-8fe1528ef86f/openai.svg" alt=""><span>ChatGPT</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/354ca666-006c-4aa0-8d34-fe81394e0dec/googlegemini.svg" alt=""><span>Gemini</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/305046c1-f172-4340-a356-b9c98f3f3f9a/midjourney.svg" alt=""><span>Midjourney</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/a754b1de-f77f-4cb1-bec4-c75e54283ff7/adobefirefly.png" alt=""><span>Adobe Firefly</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/964a5bf8-2c73-492b-a749-8cd70c38ad3f/leonardoai.png" alt=""><span>Leonardo.ai</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/3b6d5cdc-5e77-4c8d-b8cc-605bb3ebbd40/shopify.svg" alt=""><span>Shopify</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/53967644-e01b-470d-a7a9-52ef9b9a8219/amazon.svg" alt=""><span>Amazon</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/71895b64-6536-481e-95a4-e3e6bf438617/mirakl.png" alt=""><span>Mirakl</span></div>
+              <div class="tool-card tool-pill"><img src="__l5e/assets-v1/79dfe19d-2a45-4f01-bf76-2ed03054f395/shipstation.png" alt=""><span>ShipStation</span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -176,6 +195,21 @@
         </form>
       </div>
     </section>
+    <section class="research-section science-feature" id="science" aria-labelledby="scienceTitle">
+      <div class="section research-inner">
+        <aside class="project-research-note" data-reveal>
+          <div>
+            <span class="section-kicker">FRAGALIGENCE / THE RESEARCH</span>
+            <h3 id="scienceTitle">The science behind my designs</h3>
+          </div>
+          <p>Fragaligence explores the beauty found within emotional imperfection, drawing from the philosophy of Kintsugi, where brokenness is not concealed, but transformed into something meaningful. This concept is supported by my dissertation, <em>The Nodes of Emotion and Fashion: Psychological Influences of Clothing Choices</em>, which investigates the psychological relationship between what we wear and how we feel. Through research into enclothed cognition, colour, fit, style, self-perception and emotional states, the study examines clothing as both an expression of the self and an influence on our psychological experience. Together, the research and collection investigate a central idea: clothing is not simply worn on the body, it becomes part of how we experience, communicate and perceive ourselves.</p>
+          <div class="science-actions">
+            <a class="text-action" href="assets/reports/nodes-of-emotion.pdf" target="_blank" rel="noopener">View Report <span aria-hidden="true">↗</span></a>
+            <a class="text-action" href="assets/reports/nodes-of-emotion.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -192,7 +226,7 @@
   <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
     <div class="dialog-frame">
       <div class="dialog-toolbar"><span class="dialog-mark">AF / WORK</span><button class="dialog-close" type="button" data-close-project aria-label="Back to academic works"><span aria-hidden="true">←</span> Back to academic works</button></div>
-      <div id="projectContent"></div>
+      <div id="projectContent" class="dialog-body"></div>
     </div>
   </dialog>
   <dialog class="lightbox" id="lightbox" aria-label="Image viewer">

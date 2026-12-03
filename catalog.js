@@ -6,16 +6,20 @@
     group: "Portfolio pages"
   }));
 
-  const lookDetails = [
-    ["vulnerability", "Vulnerability"], ["anxiety", "Anxiety"], ["insecurity", "Insecurity"],
-    ["resilience", "Resilience"], ["healing", "Healing"], ["acceptance", "Acceptance"]
-  ];
-  const fragaLooks = lookDetails.flatMap(([key, title]) => [1, 2].map((number) => ({
-    src: `assets/images/fragaligence/looks/${key}-0${number}.jpg`,
-    label: `${title} — lookbook photograph ${number}`,
+  const fragaShoot = [
+    ["vulnerability", "Vulnerability", 7], ["anxiety", "Anxiety", 11],
+    ["insecurity", "Insecurity", 9], ["resilience", "Resilience", 9],
+    ["healing", "Healing", 10], ["acceptance", "Acceptance", 11]
+  ].flatMap(([key, title, count]) => Array.from({ length: count }, (_, index) => ({
+    src: `assets/images/fragaligence/looks/${key}/photo-${String(index + 1).padStart(2, "0")}.jpg`,
+    label: `${title} — photoshoot ${String(index + 1).padStart(2, "0")}`,
     group: `Lookbook / ${title}`
   })));
-
+  const fragaSketches = Array.from({ length: 5 }, (_, index) => ({
+    src: `assets/images/fragaligence/sketches/sketch-${String(index + 1).padStart(2, "0")}.png`,
+    label: `Fragaligence sketch ${String(index + 1).padStart(2, "0")}`,
+    group: "Sketchbook"
+  }));
   const geometrySequence = [
     ["01-front.jpg", "Front"], ["02-concept-board.jpg", "Concept board"],
     ["03-brand-board.jpg", "Brand board"], ["04-consumer-board.jpg", "Consumer board"],
@@ -45,7 +49,7 @@
         cover: "assets/images/fragaligence/looks/acceptance-01.jpg",
         alt: "Black Kintsugi-inspired look from the Fragaligence photoshoot",
         summary: "A conceptual womenswear collection exploring emotional imperfection through Kintsugi. Vulnerability, anxiety, insecurity, resilience, healing and acceptance become experimental silhouettes, distressed surfaces and expressive fabric details.",
-        images: [...fragaPages, ...fragaLooks],
+        images: [...fragaPages, ...fragaShoot, ...fragaSketches],
         links: [
           { label: "View the interactive lookbook", href: "https://heyzine.com/flip-book/e895ae4bf4.html", external: true },
           { label: "Download the lookbook PDF", href: "assets/reports/fragaligence-lookbook.pdf", download: true }
@@ -135,3 +139,5 @@
     ]
   };
 })();
+
+

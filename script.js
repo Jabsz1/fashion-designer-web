@@ -14,17 +14,45 @@
   let gallery = [];
   let activeIndex = 0;
   let lastTrigger = null;
+  const groupDescriptions = {
+    "Portfolio pages": "The collection narrative, research and development presented as complete, readable pages.",
+    "Collection development": "A focused sequence of concept, research and collection development boards.",
+    "Concept and development": "From cultural research and material experiments to the finished collection direction.",
+    "Fashion shoot": "Final looks from the collection, shown together at a comfortable viewing size.",
+    "Denims & Hypertwills": "Commercial denim and hypertwill concepts developed for a US fashion brand, from silhouettes and washes to trims, detailing and product presentation.",
+    "Modest wear": "Collection concepts developed for an affordable-luxury modest fashion label, informed by its audience, identity and seasonal trends.",
+    "Streetwear": "Contemporary streetwear concepts developed around client brand direction, trend research and original garment artwork.",
+    "Tommy Hilfiger - Sample Work": "Selected apparel CAD and technical development pages prepared for sample review.",
+    "Denim Work": "Denim product drawings and development pages, arranged together for clear comparison.",
+    "Jeans and Pants": "Technical development for jeans and trouser styles.",
+    "Appliques": "Appliqué artwork, placement and garment views grouped by style so construction and scale remain easy to compare.",
+    "Embroidery": "Flat lays, garment views and close details gathered into one embroidery gallery.",
+    "Textile Repeat Patterns": "Full-view repeat patterns with the design name visible below each image.",
+    "Surface Prints": "Print artwork and garment applications presented together by design.",
+    "Skincare Brand": "A coordinated brand system across packaging, print, campaign and digital applications.",
+    "Pure Xpressions campaign": "Campaign artwork for Pure Xpressions, presented at full view so the poster typography and image remain visible.",
+    "other Technical CADs": "Additional technical drawings and product development work.",
+    "Fiberglass Brand": "Brand communication developed for a fiberglass business."
+  };
 
-  featured.innerHTML = data.projects.map((p) => `<button class="work-card" type="button" data-project="${esc(p.id)}" aria-label="Explore ${esc(p.title)}"><span class="work-card-visual"><img src="${esc(p.cover)}" alt="${esc(p.alt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></button>`).join("");
+  const groupSlug = (value) => String(value || "work").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-  professional.innerHTML = data.professional.map((p) => {
+  featured.innerHTML = data.projects.map((p, index) => `<button class="work-card" type="button" data-project="${esc(p.id)}" data-reveal style="--reveal-index:${index}" aria-label="Explore ${esc(p.title)}"><span class="work-card-visual"><img src="${esc(p.cover)}" alt="${esc(p.alt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></button>`).join("");
+
+  professional.innerHTML = data.professional.map((p, index) => {
     const bucket = media.find((entry) => entry.id === p.id) || media.find((entry) => Array.isArray(entry.items) && entry.items[0]?.src.includes(`/work/${p.id}/`));
     const first = bucket?.items?.[0];
-    const all = bucket?.items || [];
-    return `<button class="practice-card" type="button" data-professional="${esc(p.id)}"><span class="practice-visual"><img src="${esc(first?.src || "assets/ashira-mark.svg")}" alt="${esc(p.coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></button>`;
+    const cover = p.id === "visual-communication" ? "assets/images/visual-communication/pure-xpressions-always-with-you.png" : first?.src || "assets/ashira-mark.svg";
+    const coverAlt = p.id === "visual-communication" ? "Pure Xpressions ‘Always with you, honey’ campaign poster" : p.coverAlt;
+    return `<button class="practice-card ${p.id === "visual-communication" ? "practice-card--visual-communication" : ""}" type="button" data-professional="${esc(p.id)}" data-reveal style="--reveal-index:${index}"><span class="practice-visual"><img src="${esc(cover)}" alt="${esc(coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></button>`;
   }).join("");
 
-  research.innerHTML = data.reports.map((r) => `<article class="research-item"><a class="research-cover" href="${esc(r.pdf)}" target="_blank" rel="noopener" aria-label="View ${esc(r.title)}"><img src="${esc(r.cover)}" alt="Cover of ${esc(r.title)}" loading="lazy"></a><div class="research-copy"><span class="research-type">${esc(r.category)} · ${esc(r.type)}</span><h3>${esc(r.title)}</h3><span class="research-subtitle">${esc(r.subtitle)}</span><p>${esc(r.description)}</p><div class="research-actions"><a href="${esc(r.pdf)}" target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a><a href="${esc(r.pdf)}" download>Download PDF <span aria-hidden="true">↓</span></a></div></div></article>`).join("");
+  const reportCategories = [...new Set(data.reports.map((report) => report.category))];
+  research.innerHTML = reportCategories.map((category) => {
+    const reports = data.reports.filter((report) => report.category === category);
+    return `<section class="research-category" data-reveal><header class="research-category-head"><span>${String(reportCategories.indexOf(category) + 1).padStart(2, "0")}</span><h3>${esc(category)}</h3></header><div class="research-category-grid">${reports.map((r) => `<article class="research-item"><a class="research-cover" href="${esc(r.pdf)}" target="_blank" rel="noopener" aria-label="View ${esc(r.title)}"><img src="${esc(r.cover)}" alt="Cover of ${esc(r.title)}" loading="lazy"></a><div class="research-copy"><span class="research-type">${esc(r.type)}</span><h3>${esc(r.title)}</h3><span class="research-subtitle">${esc(r.subtitle)}</span><p>${esc(r.description)}</p><div class="research-actions"><a href="${esc(r.pdf)}" target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a><a href="${esc(r.pdf)}" download>Download PDF <span aria-hidden="true">↓</span></a></div></div></article>`).join("")}</div></section>`;
+  }).join("");
+  window.initPortfolioReveals?.();
 
   function openProject(project, trigger) {
     lastTrigger = trigger;
@@ -34,17 +62,57 @@
     gallery = item.images || [];
     const linkHtml = (item.links || []).map((link) => `<a class="text-action" href="${esc(link.href)}" ${link.external ? 'target="_blank" rel="noopener"' : ""} ${link.download ? "download" : ""}>${esc(link.label)} <span aria-hidden="true">${link.download ? "↓" : "↗"}</span></a>`).join("");
     const projectInfo = project === "fragaligence" ? `<section class="project-info-card" aria-label="Project information"><h3>Project information</h3><dl><div><dt>Discipline</dt><dd>Fashion / Graphics / CAD</dd></div><div><dt>Role</dt><dd>Designer</dd></div><div><dt>Tools</dt><dd>Adobe Illustrator / Photoshop</dd></div></dl></section>` : "";
-    const researchNote = project === "fragaligence" ? `<aside class="project-research-note"><div><span class="section-kicker">FRAGALIGENCE / THE RESEARCH</span><h3>The science behind my designs</h3></div><p>Fragaligence explores emotional imperfection through Kintsugi, where brokenness is transformed into something meaningful. The accompanying dissertation, <em>The Nodes of Emotion and Fashion: Psychological Influences of Clothing Choices</em>, studies how clothing and emotional states connect, including enclothed cognition, colour, fit, style and self-perception. Together, the collection and research ask how clothes shape the way we feel, communicate and see ourselves.</p><div class="science-actions"><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div><a class="project-qr" href="https://heyzine.com/flip-book/e895ae4bf4.html" target="_blank" rel="noopener"><img src="assets/images/fragaligence/lookbook-qr.png" alt="QR code for the Fragaligence interactive lookbook"><span>Interactive lookbook</span></a></aside>` : "";
+    const researchNote = project === "fragaligence" ? `<aside class="project-research-note"><div><span class="section-kicker">FRAGALIGENCE / THE RESEARCH</span><h3>The science behind my designs</h3></div><p>Fragaligence explores the beauty found within emotional imperfection, drawing from Kintsugi, where brokenness is transformed into something meaningful. The accompanying dissertation, <em>The Nodes of Emotion and Fashion: Psychological Influences of Clothing Choices</em>, studies enclothed cognition, colour, fit, style, self-perception and emotional states. Together, the collection and research ask how clothing shapes our experience and perception of ourselves.</p><div class="science-actions"><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div><a class="project-qr" href="https://heyzine.com/flip-book/e895ae4bf4.html" target="_blank" rel="noopener"><img src="assets/images/fragaligence/lookbook-qr.png" alt="QR code for the Fragaligence interactive lookbook"><span>Interactive lookbook</span></a></aside>` : "";
     const projectFooter = `<footer class="project-footer"><a href="#contact" data-close-project-contact>Contact Ashira <span aria-hidden="true">↗</span></a><nav class="footer-social" aria-label="Social profiles"><a href="https://www.linkedin.com/in/ashirafernando/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><span class="social-monogram" aria-hidden="true">in</span></a><span class="social-profile" aria-label="Behance profile to be linked"><span class="social-monogram social-behance" aria-hidden="true">Bē</span></span><span class="social-profile" aria-label="Instagram profile to be linked"><span class="social-monogram social-instagram" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.5" cy="6.8" r=".8"/></svg></span></span></nav></footer>`;
-    projectContent.innerHTML = `<header class="dialog-project-head"><div><span class="section-kicker">${esc(item.category)}</span><h2 id="dialogTitle">${esc(item.title)}</h2></div><p>${esc(item.summary || item.description)}</p></header>${linkHtml ? `<div class="dialog-links">${linkHtml}</div>` : ""}${projectInfo}${researchNote}<div class="gallery-tools"><span>${gallery.length} images / select a frame to view</span><label class="gallery-filter">Filter by group <select aria-label="Filter images by group"><option value="all">All images</option>${[...new Set(gallery.map((image) => image.group))].map((group) => `<option value="${esc(group)}">${esc(group)}</option>`).join("")}</select></label></div><div class="project-gallery"></div>${projectFooter}`;
+    projectContent.innerHTML = `<header class="dialog-project-head"><div><span class="section-kicker">${esc(item.category)}</span><h2 id="dialogTitle">${esc(item.title)}</h2></div><p>${esc(item.summary || item.description)}</p></header>${linkHtml ? `<div class="dialog-links">${linkHtml}</div>` : ""}${projectInfo}<div class="gallery-tools"><span>${gallery.length} images / select a frame to view</span></div><div class="project-gallery project-gallery--${esc(project)}"></div>${researchNote}${projectFooter}`;
     const grid = $(".project-gallery", projectContent);
-    const filter = $(".gallery-filter select", projectContent);
-    function renderGallery(group = "all") {
-      const shown = gallery.map((image, index) => ({ ...image, index })).filter((image) => group === "all" || image.group === group);
-      grid.innerHTML = shown.map((image) => `<button type="button" class="gallery-tile" data-image-index="${image.index}" aria-label="View ${esc(image.label)}"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(image.label)}" loading="lazy"></span><span class="gallery-caption">${esc(image.label)}</span><span class="gallery-group">${esc(image.group)}</span></button>`).join("");
+    function renderGallery() {
+      const groups = [...new Set(gallery.map((image) => image.group || "Selected work"))];
+      grid.innerHTML = groups.map((group) => {
+        const items = gallery.map((image, index) => ({ ...image, index })).filter((image) => (image.group || "Selected work") === group);
+        const slug = groupSlug(group);
+        const styleSections = ["garment-design", "textile-surface"].includes(project) && ["Denims & Hypertwills", "Modest wear", "Streetwear", "Appliques", "Embroidery", "Textile Repeat Patterns"].includes(group);
+        const styleKey = (image) => {
+          const parts = String(image.label || "").split(" / ").map((part) => part.trim()).filter(Boolean);
+          if (parts[0] === group) parts.shift();
+          if (project === "textile-surface" && group === "Appliques") {
+            const path = parts.join(" / ").toLowerCase();
+            if (path.includes("jacket applique")) return "Jacket appliqué styles";
+            if (path.includes("wide leg")) return "Wide-leg heart appliqué";
+            if (path.includes("rinse wash")) return "Rinse-wash bootcut appliqués";
+            return "Dark and medium-wash heart appliqués";
+          }
+          if (parts.length < 2) return parts[0] || "Selected style";
+          return parts.length > 2 ? parts.slice(0, -1).join(" / ") : parts[0];
+        };
+        const renderTile = (image) => {
+          const label = image.label || image.src.split("/").pop().replace(/\.[^.]+$/, "");
+          const caption = ["garment-design", "technical-development", "textile-surface", "visual-communication"].includes(project) ? label.replace(`${group} / `, "") : label;
+          const modifiers = [];
+          if (project === "geometry" && image.index === 0) modifiers.push("gallery-tile--lead");
+          if (project === "geometry" && image.index === gallery.length - 1) modifiers.push("gallery-tile--final");
+          if (project === "neuromagination" && image.index < 13) modifiers.push("gallery-tile--development");
+          if (project === "neuromagination" && image.index >= 13) modifiers.push("gallery-tile--look");
+          if (project === "fragaligence" && group === "Portfolio pages") modifiers.push("gallery-tile--portfolio-page");
+          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="--reveal-index:${image.index % 12}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(label)}" loading="lazy"></span><span class="gallery-caption">${esc(caption)}</span></button>`;
+        };
+        const styles = [...new Set(items.map(styleKey))];
+        if (project === "textile-surface" && group === "Appliques") {
+          const order = ["Jacket appliqué styles", "Wide-leg heart appliqué", "Rinse-wash bootcut appliqués", "Dark and medium-wash heart appliqués"];
+          styles.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+        }
+        const tiles = styleSections
+          ? styles.map((style) => {
+              const styleItems = items.filter((image) => styleKey(image) === style);
+              return `<section class="gallery-style"><h4>${esc(style)}</h4><div class="gallery-style-grid">${styleItems.map(renderTile).join("")}</div></section>`;
+            }).join("")
+          : items.map(renderTile).join("");
+        const description = groupDescriptions[group];
+        return `<section class="gallery-section gallery-section--${slug}"><header class="gallery-section-head" data-reveal><span>${String(groups.indexOf(group) + 1).padStart(2, "0")} / ${String(groups.length).padStart(2, "0")}</span><div><h3>${esc(group)}</h3>${description ? `<p>${esc(description)}</p>` : ""}</div></header><div class="gallery-section-grid ${styleSections ? "gallery-section-grid--styles" : ""}">${tiles}</div></section>`;
+      }).join("");
     }
     renderGallery();
-    filter.addEventListener("change", () => renderGallery(filter.value));
+    window.initPortfolioReveals?.();
     projectDialog.showModal();
     document.body.classList.add("dialog-open");
   }
