@@ -117,6 +117,7 @@
     }
     renderGallery();
     projectDialog.dataset.project = project;
+    projectDialog.scrollTop = 0;
     projectDialog.showModal();
     document.body.classList.add("dialog-open");
     window.initPortfolioReveals?.();
