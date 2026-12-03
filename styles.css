@@ -644,6 +644,10 @@ img {
     transform 0.75s var(--ease),
     filter 0.4s;
 }
+.work-card--reference-cover .work-card-visual img{
+  object-fit:contain;
+  background:#f4f2ee;
+}
 
 .work-card:hover .work-card-visual img,
 .work-card:focus-visible .work-card-visual img {
@@ -2253,6 +2257,7 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 .project-gallery--textile-surface .gallery-section--appliques .gallery-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1100px}
 .project-gallery--textile-surface .gallery-section--textile-repeat-patterns .gallery-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .project-gallery--textile-surface .gallery-section--textile-repeat-patterns .gallery-image{height:clamp(260px,36vw,480px)}
+.project-gallery--textile-surface .gallery-section--textile-repeat-patterns .gallery-image img{object-fit:contain;background:#fff}
 .project-gallery--textile-surface .gallery-section--surface-prints .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .project-gallery--visual-communication .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .project-research-note{margin-top:clamp(38px,6vw,76px)}
@@ -2847,4 +2852,3 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 }
 .practice-card--technical-development .practice-visual img{object-fit:contain;background:#f8f7f4}
 .practice-card[data-professional="garment-design"] .practice-visual img{object-position:center 18%}
-

@@ -46,8 +46,8 @@
     projects: [
       {
         id: "fragaligence", title: "Fragaligence", category: "Womenswear collection / Kintsugi",
-        cover: "assets/images/fragaligence/looks/acceptance-01.jpg",
-        alt: "Black Kintsugi-inspired look from the Fragaligence photoshoot",
+        cover: "assets/images/fragaligence-home-reference.jpg",
+        alt: "Fragaligence concept board with expressive emotion studies, fashion sketches and Kintsugi-inspired imagery",
         summary: "A conceptual womenswear collection exploring emotional imperfection through Kintsugi. Vulnerability, anxiety, insecurity, resilience, healing and acceptance become experimental silhouettes, distressed surfaces and expressive fabric details.",
         images: [...fragaPages, ...fragaShoot, ...fragaSketches],
         links: [
@@ -57,8 +57,8 @@
       },
       {
         id: "geometry", title: "Geometry", category: "Concept collection / Silhouette",
-        cover: "assets/images/geometry/08-collection-lineup.jpg",
-        alt: "Geometry collection lineup of sculptural fashion silhouettes",
+        cover: "assets/images/geometry-home-reference.jpg",
+        alt: "Geometry research artwork with a blurred colour study and concentric sculptural line drawings",
         summary: "An avant-garde collection studying geometry, exaggerated silhouettes and sculptural volume. The visual research draws on Gareth Pugh’s bold forms and contrasting dark tones, then moves through illustration, watercolour, mixed media and experimental drawing.",
         images: geometrySequence
       },
