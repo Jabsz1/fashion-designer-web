@@ -205,8 +205,7 @@
     document.body.classList.remove("dialog-open");
     if (contactAfterProjectClose) {
       contactAfterProjectClose = false;
-      history.replaceState(history.state, "", `${location.pathname}${location.search}#contact`);
-      document.querySelector("#contact").scrollIntoView({ behavior: "smooth" });
+      navigatePageView("contact", true);
     } else lastTrigger?.focus();
   });
   $("[data-close-lightbox]").addEventListener("click", dismissLightbox);
@@ -217,6 +216,8 @@
   lightbox.addEventListener("click", (event) => { if (event.target === lightbox) dismissLightbox(); });
   lightbox.addEventListener("close", () => { lightboxHistoryEntry = false; });
   window.addEventListener("popstate", (event) => {
+    const restoredView = event.state?.portfolioView || viewFromHash();
+    if (restoredView !== activePageView) restorePageView(restoredView, { remember: true, restoreScroll: true });
     const overlay = event.state?.portfolioOverlay;
     if (lightbox.open && overlay !== "lightbox") {
       lightboxHistoryEntry = false;
@@ -240,24 +241,64 @@
   const menuButton = $(".menu-toggle");
   const nav = $("#siteNav");
   const navLinks = [...nav.querySelectorAll("a[href^='#']")];
-  const navSections = [
+  const pageViews = new Map([...document.querySelectorAll("[data-page-view]")].map((view) => [view.dataset.pageView, view]));
+  const viewHashes = { home: "top", academic: "work", professional: "practice", research: "research", about: "about", contact: "contact" };
+  const hashViews = Object.fromEntries(Object.entries(viewHashes).map(([view, hash]) => [hash, view]));
+  const siteFooter = $(".site-footer");
+  let activePageView = "home";
+  const viewScrollPositions = new Map();
+  const homeNavSections = [
     ["top", "#top"], ["practice", "#practice"], ["work", "#work"],
     ["research", "#work"], ["about", "#about"], ["contact", "#contact"]
-  ].map(([sectionId, href]) => ({ section: document.getElementById(sectionId), link: navLinks.find((item) => item.getAttribute("href") === href) })).filter((item) => item.section && item.link);
+  ].map(([id, href]) => ({ section: document.getElementById(id), link: navLinks.find((item) => item.getAttribute("href") === href) })).filter(({ section, link }) => section && link);
   let navFrame = 0;
+  const viewFromHash = () => hashViews[location.hash.slice(1)] || "home";
   const updateActiveNav = () => {
-    navFrame = 0;
-    const threshold = window.innerHeight * 0.4;
-    const active = navSections.filter(({ section }) => section.getBoundingClientRect().top <= threshold).at(-1)?.link || navLinks[0];
+    const activeHref = activePageView === "home" ? null : activePageView === "academic" || activePageView === "research" ? "#work" : activePageView === "professional" ? "#practice" : activePageView === "about" ? "#about" : "#contact";
+    const scrolled = activePageView === "home" ? homeNavSections.filter(({ section }) => section.getBoundingClientRect().top <= window.innerHeight * 0.4).at(-1)?.link : null;
+    const active = scrolled || navLinks.find((link) => link.getAttribute("href") === (activeHref || "#top"));
     navLinks.forEach((link) => {
       if (link === active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
   };
-  const scheduleActiveNav = () => { if (!navFrame) navFrame = requestAnimationFrame(updateActiveNav); };
+  function restorePageView(view = "home", { remember = false, restoreScroll = false } = {}) {
+    if (remember && activePageView !== view) viewScrollPositions.set(activePageView, window.scrollY);
+    activePageView = pageViews.has(view) ? view : "home";
+    pageViews.forEach((element, key) => {
+      element.hidden = activePageView === "home" ? key === "research" : key !== activePageView;
+    });
+    siteFooter.hidden = activePageView !== "home" && activePageView !== "contact";
+    document.body.dataset.pageView = activePageView;
+    updateActiveNav();
+    window.scrollTo({ top: restoreScroll ? viewScrollPositions.get(activePageView) || 0 : 0, behavior: "instant" });
+    window.initPortfolioReveals?.();
+    if (activePageView === "research") requestAnimationFrame(scheduleResearchFocus);
+  }
+  function navigatePageView(view, replace = false) {
+    if (!pageViews.has(view)) return;
+    viewScrollPositions.set(activePageView, window.scrollY);
+    const hash = viewHashes[view];
+    const state = { ...(history.state || {}), portfolioView: view };
+    const url = `${location.pathname}${location.search}#${hash}`;
+    if (replace) history.replaceState(state, "", url);
+    else history.pushState(state, "", url);
+    restorePageView(view);
+  }
+  const scheduleActiveNav = () => {
+    if (navFrame) return;
+    navFrame = requestAnimationFrame(() => { navFrame = 0; if (activePageView === "home") updateActiveNav(); });
+  };
   window.addEventListener("scroll", scheduleActiveNav, { passive: true });
-  window.addEventListener("resize", scheduleActiveNav, { passive: true });
-  scheduleActiveNav();
+  window.addEventListener("resize", scheduleActiveNav);
+  history.replaceState({ ...(history.state || {}), portfolioView: viewFromHash() }, "", location.href);
+  restorePageView(viewFromHash());
+  document.addEventListener("click", (event) => {
+    const routeLink = event.target.closest("a[data-view-target]");
+    if (!routeLink) return;
+    event.preventDefault();
+    navigatePageView(routeLink.dataset.viewTarget);
+  });
   menuButton.addEventListener("click", () => { const open = menuButton.getAttribute("aria-expanded") !== "true"; menuButton.setAttribute("aria-expanded", String(open)); menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation"); nav.classList.toggle("is-open", open); });
   nav.addEventListener("click", (event) => { if (event.target.closest("a")) { menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "Open navigation"); nav.classList.remove("is-open"); } });
   $("#contactForm").addEventListener("submit", (event) => {

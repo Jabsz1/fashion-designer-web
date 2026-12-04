@@ -2793,3 +2793,12 @@ main > section[id]{scroll-margin-top:calc(var(--header-height) + 34px)}
 @media(max-width:860px){
   .research-entry-index{grid-column:1/-1;min-width:0;width:56px;aspect-ratio:1}
 }
+
+/* Focused, same-tab portfolio views. */
+.page-view[hidden],
+.site-footer[hidden]{display:none!important}
+.page-view:not(.home-view){min-height:calc(100vh - var(--header-height));padding-top:calc(var(--header-height) + clamp(18px,3vw,38px))}
+body[data-page-view="home"] .page-view:not(.home-view){min-height:0;padding-top:0}
+.research-back{display:inline-flex;margin:0 0 20px;padding:9px 13px;border:1px solid rgba(128,117,100,.24);border-radius:999px;color:var(--body-text);font-size:12px;text-decoration:none;transition:background .25s ease,color .25s ease}
+.research-back:hover{background:rgba(255,255,255,.7);color:var(--ink)}
+@media(max-width:640px){.page-view:not(.home-view){padding-top:calc(var(--header-height) + 16px)}}
