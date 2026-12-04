@@ -2923,3 +2923,10 @@ body[data-page-view="home"] .page-view:not(.home-view){min-height:0;padding-top:
 .fraga-image-tile .gallery-image,
 .fraga-shoot-image{background:rgba(229,232,232,.24)}
 @media(max-width:760px){.fraga-switch-number{position:static;align-self:flex-start}}
+
+.fraga-journey-heading{display:block}
+.fraga-journey-heading-copy{display:grid;gap:8px}
+.fraga-journey-heading-copy p{margin:0}
+.project-info-card--fraga .project-info-skills{grid-column:1/-1}
+.project-info-card--fraga .project-info-skills dd ul{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:10px 0 0;padding:0}
+.project-info-card--fraga .project-info-skills li{padding:5px 8px;border:1px solid rgba(86,94,96,.18);border-radius:999px;background:rgba(229,232,232,.24);font-size:10px;line-height:1.4}
