@@ -22,6 +22,7 @@
   let projectHistoryEntry = false;
   let lightboxHistoryEntry = false;
   let contactAfterProjectClose = false;
+  let fragaStageObserver = null;
   const groupDescriptions = {
     "Portfolio pages": "The collection narrative, research and development presented as complete, readable pages.",
     "Collection development": "A focused sequence of concept, research and collection development boards.",
@@ -102,7 +103,7 @@
     const item = professionalItem ? { ...professionalItem, images: media.find((m) => m.id === project)?.items || media.find((m) => m.items?.[0]?.src.includes(`/work/${project}/`))?.items || [] } : data.projects.find((p) => p.id === project);
     if (!item) return;
     gallery = (item.images || []).map((image, index) => ({ ...image, index }));
-    if (project === "fragaligence") gallery.unshift({ src: "assets/images/fragaligence/website-layout-board.jpg", label: "Fragaligence complete website layout", group: "Complete layout" });
+    if (project === "fragaligence") gallery.unshift({ src: "assets/images/fragaligence/fragaligence-reference-crop.png", label: "Fragaligence visual development reference", group: "Complete layout" });
     gallery.forEach((image, index) => { image.index = index; });
     const linkHtml = (item.links || []).map((link) => `<a class="text-action" href="${esc(link.href)}" ${link.external ? 'target="_blank" rel="noopener"' : ""} ${link.download ? "download" : ""}>${esc(link.label)} <span aria-hidden="true">${link.download ? "↓" : "↗"}</span></a>`).join("");
     const projectInfo = project === "fragaligence" ? `<section class="project-info-card" aria-label="Project information"><h3>Project information</h3><dl><div><dt>Discipline</dt><dd>Fashion / Graphics / CAD</dd></div><div><dt>Role</dt><dd>Designer</dd></div><div><dt>Tools</dt><dd>Adobe Illustrator / Photoshop</dd></div></dl></section>` : "";
@@ -110,15 +111,25 @@
     const projectFooter = `<footer class="project-footer"><a href="#contact" data-close-project-contact>Contact Ashira <span aria-hidden="true">↗</span></a><nav class="footer-social" aria-label="Social profiles"><a href="https://www.linkedin.com/in/ashirafernando/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><span class="social-monogram" aria-hidden="true">in</span></a><span class="social-profile" aria-label="Behance profile to be linked"><span class="social-monogram social-behance" aria-hidden="true">Bē</span></span><span class="social-profile" aria-label="Instagram profile to be linked"><span class="social-monogram social-instagram" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.5" cy="6.8" r=".8"/></svg></span></span></nav></footer>`;
     projectContent.innerHTML = `<header class="dialog-project-head${project === "fragaligence" ? " dialog-project-head--fraga" : ""}"><div><span class="section-kicker">${esc(item.category)}</span><h2 id="dialogTitle">${esc(item.title)}</h2></div><p>${esc(item.summary || item.description)}</p>${researchNote}</header>${linkHtml ? `<div class="dialog-links">${linkHtml}</div>` : ""}${projectInfo}<div class="gallery-tools"><span>${gallery.length} images / select a frame to view</span></div><div class="project-gallery project-gallery--${esc(project)}"></div>${projectFooter}`;
     const grid = $(".project-gallery", projectContent);
+    const storyStages = [
+      ["Inspiration", "Kintsugi, imperfect emotions and the starting point of the collection."],
+      ["Concept", "Emotional research translated into an expressive visual direction."],
+      ["Emotion studies", "Vulnerability, anxiety, insecurity, resilience, healing and acceptance."],
+      ["Design development", "Research, material experiments and ideas brought into form."],
+      ["Silhouettes", "Six looks developed from the emotional themes of Fragaligence."],
+      ["Process & making", "Toiles, textiles, garment details and the finished collection."]
+    ];
     function renderGallery() {
       if (project === "fragaligence") {
         const tile = (image, className = "") => {
           const label = image.label || "Fragaligence artwork";
-          return `<button type="button" class="gallery-tile fraga-image-tile ${className}" data-reveal style="--reveal-index:${image.index % 10}" data-image-index="${image.index}" aria-label="Open ${esc(label)} in image viewer"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(label)}" loading="lazy" decoding="async"></span><span class="gallery-caption">${esc(label)}</span></button>`;
+          const caption = className.includes("fraga-shoot-tile") || className.includes("fraga-board-tile") ? "" : `<span class="gallery-caption">${esc(label)}</span>`;
+          return `<button type="button" class="gallery-tile fraga-image-tile ${className}" data-reveal style="--reveal-index:${image.index % 10}" data-image-index="${image.index}" aria-label="Open ${esc(label)} in image viewer"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(label)}" loading="lazy" decoding="async"></span>${caption}</button>`;
         };
         const board = gallery.find((image) => image.group === "Complete layout");
         const portfolioPages = gallery.filter((image) => image.group === "Portfolio pages");
-        const sketches = gallery.filter((image) => image.group === "Sketchbook");
+        const stageNav = storyStages.map(([title], index) => `<button type="button" data-fraga-stage-index="${index}" aria-pressed="${index === 0}"><span>${String(index + 1).padStart(2, "0")}</span>${esc(title)}</button>`).join("");
+        const stageMarkers = storyStages.map((_, index) => `<span class="fraga-scroll-marker" data-fraga-marker="${index}" style="--marker-position:${[5, 20, 36, 53, 70, 88][index]}%" aria-hidden="true"></span>`).join("");
         const shootGroups = [...new Set(gallery.filter((image) => image.group?.startsWith("Lookbook / ")).map((image) => image.group))];
         const shootPanels = shootGroups.map((group, index) => {
           const photos = gallery.filter((image) => image.group === group);
@@ -127,18 +138,24 @@
         }).join("");
         grid.innerHTML = `
           <section class="fraga-layout-section">
-            <header class="fraga-section-heading"><span>01 / THE COMPLETE COMPOSITION</span><div><h3>Fragaligence</h3><p>What if broken is beautiful?</p></div></header>
-            ${tile(board, "fraga-board-tile")}
-            <p class="fraga-board-note">The complete layout follows the original editorial artboard. Select it to open the full-resolution image, then zoom or move through the collection.</p>
+            <header class="fraga-section-heading"><span>01 / THE CREATIVE JOURNEY</span><div><h3>Fragaligence</h3><p>What if broken is beautiful?</p></div></header>
+            <div class="fraga-editorial-layout">
+              <div class="fraga-editorial-art">${tile(board, "fraga-board-tile")}${stageMarkers}</div>
+              <aside class="fraga-content-switch" aria-live="polite" aria-atomic="true">
+                <span class="fraga-index">A COLLECTION IN SIX CHAPTERS</span>
+                <span class="fraga-switch-number" data-fraga-switch-number>01 / 06</span>
+                <h4 data-fraga-switch-title>Inspiration</h4>
+                <p data-fraga-switch-copy>Kintsugi, imperfect emotions and the starting point of the collection.</p>
+                <div class="fraga-switch-progress" aria-hidden="true"><span data-fraga-switch-progress></span></div>
+                <nav class="fraga-switch-nav" aria-label="Fragaligence chapters">${stageNav}</nav>
+              </aside>
+            </div>
+            <p class="fraga-board-note">Scroll through the reference to follow the collection journey. Select a chapter to move directly to it.</p>
           </section>
           <details class="fraga-pages-archive">
             <summary><span><small>COLLECTION DEVELOPMENT</small><strong>Open the individual portfolio boards</strong></span><span class="fraga-archive-count">${portfolioPages.length} boards&nbsp; +</span></summary>
             <div class="fraga-page-grid">${portfolioPages.map((image) => tile(image, "fraga-page-tile")).join("")}</div>
           </details>
-          <section class="fraga-sketch-panel" aria-labelledby="fragaSketchTitle">
-            <div class="fraga-sketch-heading"><span class="fraga-index">02 / THE SKETCHBOOK</span><h3 id="fragaSketchTitle">Silhouette studies</h3><p>Hand-drawn ideas and garment explorations from the collection.</p></div>
-            <div class="fraga-sketch-grid">${sketches.map((image) => tile(image, "fraga-sketch-tile")).join("")}</div>
-          </section>
           <section class="fraga-shoot-section" aria-labelledby="fragaShootTitle">
             <header class="fraga-section-heading"><span>03 / FINAL LOOKS</span><div><h3 id="fragaShootTitle">Styled photoshoot</h3><p>Six emotional chapters, shown through the finished garments and collection styling.</p></div></header>
             <div class="fraga-shoot-grid">${shootPanels}</div>
@@ -190,12 +207,41 @@
         return `<section class="gallery-section gallery-section--${slug}"><header class="gallery-section-head" data-reveal><span>${String(groups.indexOf(group) + 1).padStart(2, "0")} / ${String(groups.length).padStart(2, "0")}</span><div><h3>${esc(group)}</h3>${description ? `<p>${esc(description)}</p>` : ""}</div></header><div class="gallery-section-grid ${styleSections ? "gallery-section-grid--styles" : ""}">${tiles}</div></section>`;
       }).join("");
     }
+    function initFragaContentSwitch() {
+      if (project !== "fragaligence") return;
+      const markers = [...grid.querySelectorAll("[data-fraga-marker]")];
+      const navButtons = [...grid.querySelectorAll("[data-fraga-stage-index]")];
+      const title = $(`[data-fraga-switch-title]`, grid);
+      const copy = $(`[data-fraga-switch-copy]`, grid);
+      const number = $(`[data-fraga-switch-number]`, grid);
+      const progress = $(`[data-fraga-switch-progress]`, grid);
+      const switchCard = $(".fraga-content-switch", grid);
+      if (!markers.length || !switchCard) return;
+      const activate = (index) => {
+        const [nextTitle, nextCopy] = storyStages[index];
+        title.textContent = nextTitle;
+        copy.textContent = nextCopy;
+        number.textContent = `${String(index + 1).padStart(2, "0")} / ${String(storyStages.length).padStart(2, "0")}`;
+        progress.style.width = `${((index + 1) / storyStages.length) * 100}%`;
+        navButtons.forEach((button, buttonIndex) => button.setAttribute("aria-pressed", String(buttonIndex === index)));
+        switchCard.classList.remove("is-updating");
+        requestAnimationFrame(() => switchCard.classList.add("is-updating"));
+      };
+      navButtons.forEach((button) => button.addEventListener("click", () => markers[Number(button.dataset.fragaStageIndex)]?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" })));
+      fragaStageObserver?.disconnect();
+      fragaStageObserver = new IntersectionObserver((entries) => {
+        const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - innerHeight / 2) - Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - innerHeight / 2))[0];
+        if (current) activate(Number(current.target.dataset.fragaMarker));
+      }, { root: projectDialog, rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+      markers.forEach((marker) => fragaStageObserver.observe(marker));
+    }
     renderGallery();
     projectDialog.dataset.project = project;
     projectDialog.scrollTop = 0;
     projectDialog.showModal();
     document.body.classList.add("dialog-open");
     window.initPortfolioReveals?.();
+    initFragaContentSwitch();
     projectHistoryEntry = true;
     if (!fromHistory) history.pushState({ ...history.state, portfolioOverlay: "project", project }, "", location.href);
   }
