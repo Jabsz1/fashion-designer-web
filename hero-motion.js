@@ -95,6 +95,6 @@
     });
   };
 
-  document.querySelectorAll(".section-heading, .quick-lead, .quick-fact, .contact-copy, .contact-form, .about-copy, .timeline-block, .lookbook-glass").forEach((node) => node.setAttribute("data-reveal", ""));
+  document.querySelectorAll(".section-heading, .quick-fact, .contact-copy, .contact-form, .about-copy, .timeline-block, .lookbook-glass").forEach((node) => node.setAttribute("data-reveal", ""));
   window.initPortfolioReveals();
 })();

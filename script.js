@@ -43,34 +43,6 @@
     "Fiberglass Brand": "Brand communication developed for a fiberglass business."
   };
 
-  const wallpaperSections = [...document.querySelectorAll(".scroll-wallpaper")];
-  if (wallpaperSections.length) {
-    const wallpaperMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let wallpaperFrame = 0;
-    const updateWallpaperPositions = () => {
-      wallpaperFrame = 0;
-      const viewportCenter = window.innerHeight / 2;
-      wallpaperSections.forEach((section) => {
-        if (wallpaperMotion.matches) {
-          section.style.setProperty("--wallpaper-shift", "0px");
-          return;
-        }
-        const bounds = section.getBoundingClientRect();
-        if (bounds.bottom < -160 || bounds.top > window.innerHeight + 160) return;
-        const distance = viewportCenter - (bounds.top + bounds.height / 2);
-        const shift = Math.max(-30, Math.min(30, distance * 0.035));
-        section.style.setProperty("--wallpaper-shift", `${shift.toFixed(1)}px`);
-      });
-    };
-    const scheduleWallpaperPositions = () => {
-      if (!wallpaperFrame) wallpaperFrame = requestAnimationFrame(updateWallpaperPositions);
-    };
-    window.addEventListener("scroll", scheduleWallpaperPositions, { passive: true });
-    window.addEventListener("resize", scheduleWallpaperPositions, { passive: true });
-    wallpaperMotion.addEventListener?.("change", scheduleWallpaperPositions);
-    scheduleWallpaperPositions();
-  }
-
   const groupSlug = (value) => String(value || "work").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   featured.innerHTML = data.projects.map((p, index) => `<button class="work-card work-card--reference-cover" type="button" data-project="${esc(p.id)}" data-reveal style="--reveal-index:${index}" aria-label="Explore ${esc(p.title)}"><span class="work-card-visual"><img src="${esc(p.cover)}" alt="${esc(p.alt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></button>`).join("");
@@ -132,9 +104,9 @@
     gallery = item.images || [];
     const linkHtml = (item.links || []).map((link) => `<a class="text-action" href="${esc(link.href)}" ${link.external ? 'target="_blank" rel="noopener"' : ""} ${link.download ? "download" : ""}>${esc(link.label)} <span aria-hidden="true">${link.download ? "↓" : "↗"}</span></a>`).join("");
     const projectInfo = project === "fragaligence" ? `<section class="project-info-card" aria-label="Project information"><h3>Project information</h3><dl><div><dt>Discipline</dt><dd>Fashion / Graphics / CAD</dd></div><div><dt>Role</dt><dd>Designer</dd></div><div><dt>Tools</dt><dd>Adobe Illustrator / Photoshop</dd></div></dl></section>` : "";
-    const researchNote = project === "fragaligence" ? `<aside class="project-research-note"><div><span class="section-kicker">FRAGALIGENCE / THE RESEARCH</span><h3>The science behind my designs</h3></div><p>Fragaligence explores the beauty found within emotional imperfection, drawing from Kintsugi, where brokenness is transformed into something meaningful. The accompanying dissertation, <em>The Nodes of Emotion and Fashion: Psychological Influences of Clothing Choices</em>, studies enclothed cognition, colour, fit, style, self-perception and emotional states. Together, the collection and research ask how clothing shapes our experience and perception of ourselves.</p><div class="science-actions"><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" target="_blank" rel="noopener">View report <span aria-hidden="true">↗</span></a><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div><a class="project-qr" href="https://heyzine.com/flip-book/e895ae4bf4.html" target="_blank" rel="noopener"><img src="assets/images/fragaligence/lookbook-qr.png" alt="QR code for the Fragaligence interactive lookbook"><span>Interactive lookbook</span></a></aside>` : "";
+    const researchNote = project === "fragaligence" ? `<aside class="project-research-note"><div><span class="section-kicker">FRAGALIGENCE / THE RESEARCH</span><h3>The science behind my designs</h3></div><p>Fragaligence explores the beauty found within emotional imperfection, drawing from the philosophy of Kintsugi, where brokenness is not concealed, but transformed into something meaningful. This concept is supported by my dissertation, <em>The Nodes of Emotion and Fashion: Psychological Influences of Clothing Choices</em>, which investigates the psychological relationship between what we wear and how we feel. Through research into enclothed cognition, colour, fit, style, self-perception and emotional states, the study examines clothing as both an expression of the self and an influence on our psychological experience. Together, the research and collection investigate a central idea: clothing is not simply worn on the body, it becomes part of how we experience, communicate and perceive ourselves.</p><div class="science-actions"><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" target="_blank" rel="noopener">Read research <span aria-hidden="true">↗</span></a><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" download>Download research PDF <span aria-hidden="true">↓</span></a><a class="text-action" href="https://heyzine.com/flip-book/e895ae4bf4.html" target="_blank" rel="noopener">Open Fragaligence lookbook <span aria-hidden="true">↗</span></a></div></aside>` : "";
     const projectFooter = `<footer class="project-footer"><a href="#contact" data-close-project-contact>Contact Ashira <span aria-hidden="true">↗</span></a><nav class="footer-social" aria-label="Social profiles"><a href="https://www.linkedin.com/in/ashirafernando/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><span class="social-monogram" aria-hidden="true">in</span></a><span class="social-profile" aria-label="Behance profile to be linked"><span class="social-monogram social-behance" aria-hidden="true">Bē</span></span><span class="social-profile" aria-label="Instagram profile to be linked"><span class="social-monogram social-instagram" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.5" cy="6.8" r=".8"/></svg></span></span></nav></footer>`;
-    projectContent.innerHTML = `<header class="dialog-project-head"><div><span class="section-kicker">${esc(item.category)}</span><h2 id="dialogTitle">${esc(item.title)}</h2></div><p>${esc(item.summary || item.description)}</p></header>${linkHtml ? `<div class="dialog-links">${linkHtml}</div>` : ""}${projectInfo}<div class="gallery-tools"><span>${gallery.length} images / select a frame to view</span></div><div class="project-gallery project-gallery--${esc(project)}"></div>${researchNote}${projectFooter}`;
+    projectContent.innerHTML = `<header class="dialog-project-head"><div><span class="section-kicker">${esc(item.category)}</span><h2 id="dialogTitle">${esc(item.title)}</h2></div><p>${esc(item.summary || item.description)}</p></header>${researchNote}${linkHtml ? `<div class="dialog-links">${linkHtml}</div>` : ""}${projectInfo}<div class="gallery-tools"><span>${gallery.length} images / select a frame to view</span></div><div class="project-gallery project-gallery--${esc(project)}"></div>${projectFooter}`;
     const grid = $(".project-gallery", projectContent);
     function renderGallery() {
       const groups = [...new Set(gallery.map((image) => image.group || "Selected work"))];
