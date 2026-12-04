@@ -20,12 +20,16 @@
     label: `Fragaligence sketch ${String(index + 1).padStart(2, "0")}`,
     group: "Sketchbook"
   }));
-  const geometrySequence = [
+  const geometrySequence = [{
+    src: "assets/images/fragaligence-home-reference.jpg",
+    label: "Expressive mixed-media collection study",
+    group: "Project overview"
+  }, ...[
     ["01-front.jpg", "Front"], ["02-concept-board.jpg", "Concept board"],
     ["03-brand-board.jpg", "Brand board"], ["04-consumer-board.jpg", "Consumer board"],
     ["05-mood-board.jpg", "Mood board"], ["06-season-board.jpg", "Season board"],
     ["07-colour-palette.jpg", "Colour palette"], ["08-collection-lineup.jpg", "Collection lineup"]
-  ].map(([file, label]) => ({ src: `assets/images/geometry/${file}`, label, group: "Collection development" }));
+  ].map(([file, label]) => ({ src: `assets/images/geometry/${file}`, label, group: "Collection development" }))];
 
   const neuroSequence = [
     ["01-concept-board.jpg", "Concept board"], ["02-makara-motif-extraction.jpg", "Makara motif extraction"],
