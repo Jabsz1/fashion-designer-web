@@ -2279,9 +2279,10 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 @media(max-width:760px){.dialog-project-head--fraga{grid-template-columns:1fr;grid-template-areas:"intro" "summary" "research"}.project-research-note--compact{max-width:none}}
 .fraga-editorial-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,300px);gap:clamp(24px,4vw,60px);align-items:start}
 .fraga-editorial-art{position:relative;min-width:0}
+.fraga-board-tile{width:100%;max-width:none}
 .fraga-board-tile{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
 .fraga-board-tile .gallery-image{background:transparent}
-.fraga-board-tile .gallery-image img{aspect-ratio:1055/1491;border-radius:0}
+.fraga-board-tile .gallery-image img{width:100%;height:auto;aspect-ratio:10112/18060;object-fit:contain;border-radius:0}
 .fraga-content-switch{position:sticky;top:96px;display:flex;flex-direction:column;gap:15px;align-self:start;margin-top:10px;padding:clamp(20px,2.2vw,30px);border:1px solid rgba(255,255,255,.84);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(246,243,236,.62));box-shadow:0 22px 58px rgba(26,28,29,.1),inset 0 1px 0 #fff;backdrop-filter:blur(18px)}
 .fraga-switch-number{align-self:flex-end;color:#8a7658;font:400 10px/1 FragaMono,monospace;letter-spacing:.1em}
 .fraga-content-switch h4{margin:0;font:600 clamp(23px,2.4vw,32px)/1 FragaLeague,Arial,sans-serif;transition:opacity .25s ease,transform .25s ease}
