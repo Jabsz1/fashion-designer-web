@@ -101,14 +101,50 @@
     const professionalItem = data.professional.find((p) => p.id === project);
     const item = professionalItem ? { ...professionalItem, images: media.find((m) => m.id === project)?.items || media.find((m) => m.items?.[0]?.src.includes(`/work/${project}/`))?.items || [] } : data.projects.find((p) => p.id === project);
     if (!item) return;
-    gallery = item.images || [];
+    gallery = (item.images || []).map((image, index) => ({ ...image, index }));
+    if (project === "fragaligence") gallery.unshift({ src: "assets/images/fragaligence/website-layout-board.jpg", label: "Fragaligence complete website layout", group: "Complete layout" });
+    gallery.forEach((image, index) => { image.index = index; });
     const linkHtml = (item.links || []).map((link) => `<a class="text-action" href="${esc(link.href)}" ${link.external ? 'target="_blank" rel="noopener"' : ""} ${link.download ? "download" : ""}>${esc(link.label)} <span aria-hidden="true">${link.download ? "↓" : "↗"}</span></a>`).join("");
     const projectInfo = project === "fragaligence" ? `<section class="project-info-card" aria-label="Project information"><h3>Project information</h3><dl><div><dt>Discipline</dt><dd>Fashion / Graphics / CAD</dd></div><div><dt>Role</dt><dd>Designer</dd></div><div><dt>Tools</dt><dd>Adobe Illustrator / Photoshop</dd></div></dl></section>` : "";
     const researchNote = project === "fragaligence" ? `<aside class="project-research-note"><div><span class="section-kicker">FRAGALIGENCE / THE RESEARCH</span><h3>The science behind my designs</h3></div><p>Fragaligence explores the beauty found within emotional imperfection, drawing from the philosophy of Kintsugi, where brokenness is not concealed, but transformed into something meaningful. This concept is supported by my dissertation, <em>The Nodes of Emotion and Fashion: Psychological Influences of Clothing Choices</em>, which investigates the psychological relationship between what we wear and how we feel. Through research into enclothed cognition, colour, fit, style, self-perception and emotional states, the study examines clothing as both an expression of the self and an influence on our psychological experience. Together, the research and collection investigate a central idea: clothing is not simply worn on the body, it becomes part of how we experience, communicate and perceive ourselves.</p><div class="science-actions"><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" target="_blank" rel="noopener">Read research <span aria-hidden="true">↗</span></a><a class="text-action" href="assets/reports/nodes-of-emotion.pdf" download>Download research PDF <span aria-hidden="true">↓</span></a><a class="text-action" href="https://heyzine.com/flip-book/e895ae4bf4.html" target="_blank" rel="noopener">Open Fragaligence lookbook <span aria-hidden="true">↗</span></a></div></aside>` : "";
     const projectFooter = `<footer class="project-footer"><a href="#contact" data-close-project-contact>Contact Ashira <span aria-hidden="true">↗</span></a><nav class="footer-social" aria-label="Social profiles"><a href="https://www.linkedin.com/in/ashirafernando/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><span class="social-monogram" aria-hidden="true">in</span></a><span class="social-profile" aria-label="Behance profile to be linked"><span class="social-monogram social-behance" aria-hidden="true">Bē</span></span><span class="social-profile" aria-label="Instagram profile to be linked"><span class="social-monogram social-instagram" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.5" cy="6.8" r=".8"/></svg></span></span></nav></footer>`;
-    projectContent.innerHTML = `<header class="dialog-project-head"><div><span class="section-kicker">${esc(item.category)}</span><h2 id="dialogTitle">${esc(item.title)}</h2></div><p>${esc(item.summary || item.description)}</p></header>${researchNote}${linkHtml ? `<div class="dialog-links">${linkHtml}</div>` : ""}${projectInfo}<div class="gallery-tools"><span>${gallery.length} images / select a frame to view</span></div><div class="project-gallery project-gallery--${esc(project)}"></div>${projectFooter}`;
+    projectContent.innerHTML = `<header class="dialog-project-head"><div><span class="section-kicker">${esc(item.category)}</span><h2 id="dialogTitle">${esc(item.title)}</h2></div><p>${esc(item.summary || item.description)}</p></header>${linkHtml ? `<div class="dialog-links">${linkHtml}</div>` : ""}${projectInfo}<div class="gallery-tools"><span>${gallery.length} images / select a frame to view</span></div><div class="project-gallery project-gallery--${esc(project)}"></div>${project === "fragaligence" ? researchNote : ""}${projectFooter}`;
     const grid = $(".project-gallery", projectContent);
     function renderGallery() {
+      if (project === "fragaligence") {
+        const tile = (image, className = "") => {
+          const label = image.label || "Fragaligence artwork";
+          return `<button type="button" class="gallery-tile fraga-image-tile ${className}" data-reveal style="--reveal-index:${image.index % 10}" data-image-index="${image.index}" aria-label="Open ${esc(label)} in image viewer"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(label)}" loading="lazy" decoding="async"></span><span class="gallery-caption">${esc(label)}</span></button>`;
+        };
+        const board = gallery.find((image) => image.group === "Complete layout");
+        const portfolioPages = gallery.filter((image) => image.group === "Portfolio pages");
+        const sketches = gallery.filter((image) => image.group === "Sketchbook");
+        const shootGroups = [...new Set(gallery.filter((image) => image.group?.startsWith("Lookbook / ")).map((image) => image.group))];
+        const shootPanels = shootGroups.map((group, index) => {
+          const photos = gallery.filter((image) => image.group === group);
+          const label = group.replace("Lookbook / ", "");
+          return `<article class="fraga-shoot-card" data-reveal><div class="fraga-shoot-image">${tile(photos[0], "fraga-shoot-tile")}</div><div class="fraga-shoot-copy"><span class="fraga-index">${String(index + 1).padStart(2, "0")} / 06</span><h4>${esc(label)}</h4><p>${photos.length} final look images</p><button type="button" class="fraga-open-sequence" data-image-index="${photos[0].index}">View this photoshoot <span aria-hidden="true">↗</span></button></div></article>`;
+        }).join("");
+        grid.innerHTML = `
+          <section class="fraga-layout-section">
+            <header class="fraga-section-heading"><span>01 / THE COMPLETE COMPOSITION</span><div><h3>Fragaligence</h3><p>What if broken is beautiful?</p></div></header>
+            ${tile(board, "fraga-board-tile")}
+            <p class="fraga-board-note">The complete layout follows the original editorial artboard. Select it to open the full-resolution image, then zoom or move through the collection.</p>
+          </section>
+          <details class="fraga-pages-archive">
+            <summary><span><small>COLLECTION DEVELOPMENT</small><strong>Open the individual portfolio boards</strong></span><span class="fraga-archive-count">${portfolioPages.length} boards&nbsp; +</span></summary>
+            <div class="fraga-page-grid">${portfolioPages.map((image) => tile(image, "fraga-page-tile")).join("")}</div>
+          </details>
+          <section class="fraga-sketch-panel" aria-labelledby="fragaSketchTitle">
+            <div class="fraga-sketch-heading"><span class="fraga-index">02 / THE SKETCHBOOK</span><h3 id="fragaSketchTitle">Silhouette studies</h3><p>Hand-drawn ideas and garment explorations from the collection.</p></div>
+            <div class="fraga-sketch-grid">${sketches.map((image) => tile(image, "fraga-sketch-tile")).join("")}</div>
+          </section>
+          <section class="fraga-shoot-section" aria-labelledby="fragaShootTitle">
+            <header class="fraga-section-heading"><span>03 / FINAL LOOKS</span><div><h3 id="fragaShootTitle">Styled photoshoot</h3><p>Six emotional chapters, shown through the finished garments and collection styling.</p></div></header>
+            <div class="fraga-shoot-grid">${shootPanels}</div>
+          </section>`;
+        return;
+      }
       const groups = [...new Set(gallery.map((image) => image.group || "Selected work"))];
       grid.innerHTML = groups.map((group) => {
         const items = gallery.map((image, index) => ({ ...image, index })).filter((image) => (image.group || "Selected work") === group);

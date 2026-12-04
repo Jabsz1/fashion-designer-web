@@ -2211,6 +2211,57 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 .project-gallery--textile-surface .gallery-section--surface-prints .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .project-gallery--visual-communication .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .project-research-note{margin-top:clamp(38px,6vw,76px)}
+
+/* Fragaligence follows the supplied tall editorial artboard. */
+@font-face{font-family:FragaLeague;src:url("assets/fonts/fragaligence/league-spartan.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:FragaMono;src:url("assets/fonts/fragaligence/consolas.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:FragaMono;src:url("assets/fonts/fragaligence/consolas-bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:FragaHand;src:url("assets/fonts/fragaligence/reenie-beanie.ttf") format("truetype");font-display:swap}
+.project-gallery--fragaligence{gap:clamp(44px,7vw,88px);font-family:FragaMono,"Courier New",monospace}
+.project-gallery--fragaligence .gallery-caption{font-family:FragaMono,"Courier New",monospace}
+.fraga-section-heading{display:grid;grid-template-columns:minmax(125px,.24fr) minmax(0,1fr);gap:20px;align-items:start;margin:0 0 clamp(18px,3vw,30px);padding-top:13px;border-top:1px solid rgba(24,25,25,.3)}
+.fraga-section-heading>span,.fraga-index{color:#746b5f;font:700 10px/1.5 FragaMono,monospace;letter-spacing:.1em;text-transform:uppercase}
+.fraga-section-heading h3,.fraga-sketch-heading h3{margin:0;font:600 clamp(28px,4vw,48px)/1 FragaLeague,Arial,sans-serif;letter-spacing:-.025em}
+.fraga-section-heading p,.fraga-sketch-heading p{margin:9px 0 0;color:#55514c;font:400 13px/1.6 FragaMono,monospace}
+.fraga-image-tile{width:100%;min-width:0;cursor:zoom-in}
+.fraga-image-tile .gallery-image{overflow:hidden;background:#f5f3ef}
+.fraga-image-tile .gallery-image img{display:block;width:100%;height:100%;object-fit:contain}
+.fraga-board-tile{padding:clamp(8px,1.5vw,18px);border:1px solid rgba(255,255,255,.78);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.48));box-shadow:0 24px 64px rgba(25,27,28,.1),inset 0 1px 0 #fff;backdrop-filter:blur(16px)}
+.fraga-board-tile .gallery-image{height:auto;overflow:visible;background:transparent}
+.fraga-board-tile .gallery-image img{height:auto;aspect-ratio:2528/3575;object-fit:contain;border-radius:14px}
+.fraga-board-note{max-width:76ch;margin:12px auto 0;color:#66615a;font:400 11px/1.65 FragaMono,monospace;text-align:center}
+.fraga-pages-archive{overflow:hidden;border:1px solid rgba(255,255,255,.74);border-radius:22px;background:rgba(255,255,255,.38);box-shadow:0 16px 46px rgba(30,32,32,.06);backdrop-filter:blur(14px)}
+.fraga-pages-archive summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,3vw,30px);list-style:none;cursor:pointer}
+.fraga-pages-archive summary::-webkit-details-marker{display:none}
+.fraga-pages-archive summary>span:first-child{display:grid;gap:8px}
+.fraga-pages-archive summary small{font:700 9px/1.4 FragaMono,monospace;letter-spacing:.12em;color:#786d60}
+.fraga-pages-archive summary strong{font:600 clamp(20px,2.8vw,30px)/1.08 FragaLeague,Arial,sans-serif;color:#242321}
+.fraga-archive-count{flex:none;padding:10px 13px;border:1px solid rgba(111,100,85,.24);border-radius:999px;color:#6d6256;font:400 10px/1 FragaMono,monospace}
+.fraga-pages-archive[open] .fraga-archive-count{background:#242321;color:#fff}
+.fraga-page-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,18px);padding:0 clamp(12px,2.5vw,26px) clamp(16px,2.6vw,28px)}
+.fraga-page-tile .gallery-image{height:clamp(150px,19vw,250px);border-radius:12px}
+.fraga-page-tile .gallery-caption{font-size:10px}
+.fraga-sketch-panel{display:grid;grid-template-columns:minmax(190px,.65fr) minmax(0,1.8fr);gap:clamp(18px,4vw,48px);align-items:start;padding:clamp(18px,3.5vw,38px);border:1px solid rgba(255,255,255,.78);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.38));box-shadow:0 22px 58px rgba(31,33,33,.08),inset 0 1px 0 #fff;backdrop-filter:blur(18px)}
+.fraga-sketch-heading h3{margin-top:11px;font-size:clamp(24px,3vw,38px)}
+.fraga-sketch-heading p{max-width:30ch}
+.fraga-sketch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fraga-sketch-tile .gallery-image{height:clamp(190px,26vw,350px);border-radius:14px;background:#f0ede6}
+.fraga-sketch-tile .gallery-image img{object-fit:cover}
+.fraga-shoot-section{padding-top:clamp(14px,2vw,24px)}
+.fraga-shoot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.fraga-shoot-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(130px,.8fr);min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.78);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,255,255,.4));box-shadow:0 18px 44px rgba(28,30,30,.08),inset 0 1px 0 #fff;backdrop-filter:blur(14px)}
+.fraga-shoot-image{min-width:0;overflow:hidden;background:#e8e4dc}
+.fraga-shoot-tile .gallery-image{height:100%;min-height:250px;background:transparent}
+.fraga-shoot-tile .gallery-image img{object-fit:cover;transition:transform .65s var(--ease)}
+.fraga-shoot-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:clamp(14px,2vw,24px)}
+.fraga-shoot-copy h4{margin:0;font:600 clamp(20px,2.3vw,30px)/1 FragaLeague,Arial,sans-serif;text-transform:capitalize}
+.fraga-shoot-copy p{margin:0;color:#69645c;font:400 10px/1.5 FragaMono,monospace}
+.fraga-open-sequence{margin-top:5px;padding:0 0 5px;border:0;border-bottom:1px solid rgba(87,77,65,.4);background:none;color:#332e27;font:700 9px/1.4 FragaMono,monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.fraga-open-sequence span{display:inline-block;margin-left:5px;transition:transform .25s ease}
+@media(hover:hover) and (pointer:fine){.fraga-shoot-card:hover .fraga-shoot-tile .gallery-image img{transform:scale(1.045)}.fraga-open-sequence:hover span{transform:translate(3px,-3px)}}
+@media(max-width:700px){.fraga-sketch-panel{grid-template-columns:1fr}.fraga-sketch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fraga-shoot-grid{grid-template-columns:1fr}.fraga-shoot-card{grid-template-columns:minmax(0,1.15fr) minmax(120px,.85fr)}.fraga-shoot-tile .gallery-image{min-height:230px}}
+@media(max-width:480px){.fraga-section-heading{grid-template-columns:1fr;gap:7px}.fraga-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fraga-sketch-panel{padding:16px;border-radius:20px}.fraga-sketch-grid{gap:9px}.fraga-sketch-tile .gallery-image{height:52vw}.fraga-shoot-card{grid-template-columns:minmax(0,1.05fr) minmax(118px,.95fr);border-radius:18px}.fraga-shoot-tile .gallery-image{min-height:190px}.fraga-shoot-copy{gap:7px;padding:12px}.fraga-shoot-copy h4{font-size:20px}.fraga-shoot-copy p{font-size:9px}.fraga-open-sequence{font-size:8px}.fraga-archive-count{font-size:9px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.fraga-shoot-tile .gallery-image img,.fraga-open-sequence span{transition:none}}
 .research-list{display:grid;grid-template-columns:1fr;gap:34px;border-top:0}
 .research-category-head{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:13px;padding-top:13px;border-top:1px solid var(--line)}
 .research-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}
