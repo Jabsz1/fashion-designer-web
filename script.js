@@ -190,6 +190,9 @@
         };
         const renderTile = (image) => {
           const label = image.label || image.src.split("/").pop().replace(/\.[^.]+$/, "");
+          const tileSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && image.src.toLowerCase().endsWith(".jpg")
+            ? image.src.replace("assets/work/technical-development/", "assets/work/technical-development/cutouts/").replace(/\.jpg$/i, ".png")
+            : image.src;
           const caption = ["garment-design", "technical-development", "textile-surface", "visual-communication"].includes(project) ? label.replace(`${group} / `, "") : label;
           const modifiers = [];
           if (project === "geometry" && image.index === 0) modifiers.push("gallery-tile--lead");
@@ -199,7 +202,7 @@
           if (project === "neuromagination" && image.index === 8) modifiers.push("gallery-tile--lineup");
           if (project === "fragaligence" && group === "Portfolio pages") modifiers.push("gallery-tile--portfolio-page");
           const loading = image.index < 4 ? "eager" : "lazy";
-          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="--reveal-index:${image.index % 12}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span><span class="gallery-caption">${esc(caption)}</span></button>`;
+          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="--reveal-index:${image.index % 12}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(tileSrc)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span><span class="gallery-caption">${esc(caption)}</span></button>`;
         };
         const styles = [...new Set(items.map(styleKey))];
         if (project === "textile-surface" && group === "Appliques") {
@@ -271,7 +274,10 @@
     if (!gallery.length) return;
     activeIndex = (index + gallery.length) % gallery.length;
     const image = gallery[activeIndex];
-    $("#lightboxImage").src = image.src;
+    const lightboxSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && image.src.toLowerCase().endsWith(".jpg")
+      ? image.src.replace("assets/work/technical-development/", "assets/work/technical-development/cutouts/").replace(/\.jpg$/i, ".png")
+      : image.src;
+    $("#lightboxImage").src = lightboxSrc;
     $("#lightboxImage").alt = image.label;
     $("#lightboxImage").classList.remove("is-zoomed");
     $("#lightboxCaption").textContent = image.label;
