@@ -55,7 +55,8 @@
     const practiceCovers = {
       "garment-design": { src: "assets/images/practice-covers/commercial-apparel.jpg", alt: "Commercial apparel design studio with garment concepts, fabric swatches and apparel development." },
       "visual-communication": { src: "assets/images/practice-covers/graphic-visual-communication.jpg", alt: "Graphic and visual communication studio with branding, typography and digital design work." },
-      "technical-development": { src: "assets/images/practice-covers/apparel-cad.jpg", alt: "Apparel CAD workspace with technical garment drawings, denim samples and development sheets." }
+      "technical-development": { src: "assets/images/practice-covers/apparel-cad.jpg", alt: "Apparel CAD workspace with technical garment drawings, denim samples and development sheets." },
+      "textile-surface": { src: "assets/images/practice-covers/surface-design.jpg", alt: "Textile and surface design studio with embroidery, print, fabric and repeat-pattern research." }
     };
     const selectedCover = practiceCovers[p.id];
     const cover = selectedCover?.src || p.cover || first?.src || "assets/ashira-mark.svg";

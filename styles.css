@@ -2200,6 +2200,9 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .project-gallery--neuromagination .gallery-section--fashion-shoot .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
 .project-gallery--neuromagination .gallery-section--fashion-shoot .gallery-image{height:clamp(220px,32vw,440px)}
+.project-gallery--geometry .gallery-section--collection-development .gallery-image img,
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-image img{mix-blend-mode:multiply}
+.project-gallery--neuromagination .gallery-section--fashion-shoot .gallery-image img{mix-blend-mode:normal}
 .project-gallery--garment-design .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .project-gallery--technical-development .gallery-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
 .project-gallery--technical-development .gallery-image{height:clamp(240px,38vw,520px)}
