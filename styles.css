@@ -2874,8 +2874,8 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 .project-gallery--technical-development .gallery-tile{grid-column:span 4;animation:cad-plate-in .8s var(--ease) both;animation-delay:calc(var(--reveal-index) * 70ms)}
 .project-gallery--technical-development .gallery-tile:nth-child(3n+2){grid-column:span 5}
 .project-gallery--technical-development .gallery-tile:nth-child(3n){grid-column:span 3;margin-top:clamp(18px,3vw,44px)}
-.project-gallery--technical-development .gallery-image{height:clamp(190px,22vw,310px);background:rgba(229,232,232,.46);border:1px solid rgba(86,94,96,.12);border-radius:14px;padding:8px}
-.project-gallery--technical-development .gallery-image img{object-fit:contain;mix-blend-mode:multiply}
+.project-gallery--technical-development .gallery-image{height:clamp(190px,22vw,310px);background:transparent;border:1px solid rgba(86,94,96,.12);border-radius:14px;padding:8px;isolation:isolate}
+.project-gallery--technical-development .gallery-image img{object-fit:contain;background:transparent;mix-blend-mode:multiply}
 .project-gallery--technical-development .gallery-tile:hover .gallery-image{border-color:rgba(138,118,88,.52);box-shadow:0 16px 34px rgba(30,32,32,.12)}
 @keyframes cad-plate-in{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @media(max-width:900px){.project-gallery--technical-development .gallery-tile,.project-gallery--technical-development .gallery-tile:nth-child(3n+2){grid-column:span 6}.project-gallery--technical-development .gallery-tile:nth-child(3n){grid-column:span 6;margin-top:18px}}
