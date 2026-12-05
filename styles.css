@@ -2320,6 +2320,15 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
   .research-category-grid{grid-template-columns:1fr}
 }
 @media(max-width:520px){
+  .page-shell{padding-inline:16px}
+  .section-heading{gap:12px;margin-bottom:22px}
+  .section-heading h2{font-size:clamp(28px,8vw,38px);line-height:1.05}
+  .section-heading p{max-width:34ch;font-size:13px;line-height:1.5}
+  .featured-grid{gap:18px}
+  .work-card-visual{height:clamp(150px,42vw,220px)}
+  .work-card h3{font-size:22px;line-height:1.08;margin-top:12px}
+  .work-card p{font-size:13px;line-height:1.45}
+  .project-dialog .dialog-frame{padding-inline:16px}
   .gallery-section-head,.research-category-head{grid-template-columns:36px minmax(0,1fr);gap:9px}
   .gallery-section-head h3,.research-category-head h3{font-size:21px}
   .gallery-section-head p{font-size:12px}
