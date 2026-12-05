@@ -48,11 +48,18 @@
 
   featured.innerHTML = data.projects.map((p, index) => `<button class="work-card work-card--reference-cover" type="button" data-project="${esc(p.id)}" data-reveal style="--reveal-index:${index}" aria-label="Explore ${esc(p.title)}"><span class="work-card-visual"><img src="${esc(p.cover)}" alt="${esc(p.alt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span><span class="work-card-meta"><span>${esc(p.category)}</span><span aria-hidden="true">↗</span></span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></button>`).join("");
 
-  professional.innerHTML = data.professional.map((p, index) => {
+  const practiceOrder = ["garment-design", "visual-communication", "technical-development", "textile-surface"];
+  professional.innerHTML = [...data.professional].sort((a, b) => practiceOrder.indexOf(a.id) - practiceOrder.indexOf(b.id)).map((p, index) => {
     const bucket = media.find((entry) => entry.id === p.id) || media.find((entry) => Array.isArray(entry.items) && entry.items[0]?.src.includes(`/work/${p.id}/`));
     const first = bucket?.items?.[0];
-    const cover = p.id === "visual-communication" ? "assets/images/visual-communication/pure-xpressions-always-with-you.png" : p.cover || first?.src || "assets/ashira-mark.svg";
-    const coverAlt = p.id === "visual-communication" ? "Pure Xpressions ‘Always with you, honey’ campaign poster" : p.coverAlt;
+    const practiceCovers = {
+      "garment-design": { src: "assets/images/practice-covers/commercial-apparel.jpg", alt: "Commercial apparel design studio with garment concepts, fabric swatches and apparel development." },
+      "visual-communication": { src: "assets/images/practice-covers/graphic-visual-communication.jpg", alt: "Graphic and visual communication studio with branding, typography and digital design work." },
+      "technical-development": { src: "assets/images/practice-covers/apparel-cad.jpg", alt: "Apparel CAD workspace with technical garment drawings, denim samples and development sheets." }
+    };
+    const selectedCover = practiceCovers[p.id];
+    const cover = selectedCover?.src || p.cover || first?.src || "assets/ashira-mark.svg";
+    const coverAlt = selectedCover?.alt || p.coverAlt;
     const visual = `<span class="practice-visual"><img src="${esc(cover)}" alt="${esc(coverAlt)}" loading="lazy"><span class="card-open" aria-hidden="true">↗</span></span>`;
     return `<button class="practice-card ${p.id === "visual-communication" ? "practice-card--visual-communication" : ""} ${p.id === "technical-development" ? "practice-card--technical-development" : ""}" type="button" data-professional="${esc(p.id)}" data-reveal style="--reveal-index:${index}">${visual}<h3>${esc(p.title)}</h3><p>${esc(p.cardDescription || p.description)}</p></button>`;
   }).join("");
