@@ -585,6 +585,7 @@ img {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 1.8vw, 24px);
+  align-items: start;
 }
 
 .work-card {
@@ -612,6 +613,7 @@ img {
     transform 0.75s var(--ease),
     filter 0.4s;
 }
+.fraga-editorial-art .gallery-tile:first-child .gallery-image img{mix-blend-mode:multiply}
 .work-card--reference-cover .work-card-visual img{
   object-fit:contain;
   background:#f4f2ee;
