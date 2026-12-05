@@ -2869,6 +2869,19 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 /* The supplied professional references are landscape images; let them fill each responsive card without letterboxing. */
 .practice-card .practice-visual img{object-fit:cover;background:transparent}
 
+/* Apparel CAD follows the supplied technical-board direction: compact side-by-side plates with a masonry rhythm. */
+.project-gallery--technical-development .gallery-section-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px);align-items:start}
+.project-gallery--technical-development .gallery-tile{grid-column:span 4;animation:cad-plate-in .8s var(--ease) both;animation-delay:calc(var(--reveal-index) * 70ms)}
+.project-gallery--technical-development .gallery-tile:nth-child(3n+2){grid-column:span 5}
+.project-gallery--technical-development .gallery-tile:nth-child(3n){grid-column:span 3;margin-top:clamp(18px,3vw,44px)}
+.project-gallery--technical-development .gallery-image{height:clamp(190px,22vw,310px);background:rgba(229,232,232,.46);border:1px solid rgba(86,94,96,.12);border-radius:14px;padding:8px}
+.project-gallery--technical-development .gallery-image img{object-fit:contain;mix-blend-mode:multiply}
+.project-gallery--technical-development .gallery-tile:hover .gallery-image{border-color:rgba(138,118,88,.52);box-shadow:0 16px 34px rgba(30,32,32,.12)}
+@keyframes cad-plate-in{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:900px){.project-gallery--technical-development .gallery-tile,.project-gallery--technical-development .gallery-tile:nth-child(3n+2){grid-column:span 6}.project-gallery--technical-development .gallery-tile:nth-child(3n){grid-column:span 6;margin-top:18px}}
+@media(max-width:560px){.project-gallery--technical-development .gallery-section-grid{grid-template-columns:1fr}.project-gallery--technical-development .gallery-tile,.project-gallery--technical-development .gallery-tile:nth-child(3n+2),.project-gallery--technical-development .gallery-tile:nth-child(3n){grid-column:1/-1;margin-top:0}.project-gallery--technical-development .gallery-image{height:min(72vw,320px)}}
+@media(prefers-reduced-motion:reduce){.project-gallery--technical-development .gallery-tile{animation:none}}
+
 /* Cleaner section surfaces and direct, visible anchor navigation. */
 main > section[id]{scroll-margin-top:calc(var(--header-height) + 34px)}
 .timeline-card-body{grid-template-columns:minmax(0,1fr)}
