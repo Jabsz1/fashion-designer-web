@@ -193,7 +193,9 @@
           const tileSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && image.src.toLowerCase().endsWith(".jpg")
             ? image.src.replace("assets/work/technical-development/", "assets/work/technical-development/cutouts/").replace(/\.jpg$/i, ".png")
             : image.src;
-          const caption = ["garment-design", "technical-development", "textile-surface", "visual-communication"].includes(project) ? label.replace(`${group} / `, "") : label;
+          const caption = project === "technical-development"
+            ? ""
+            : (["garment-design", "textile-surface", "visual-communication"].includes(project) ? label.replace(`${group} / `, "") : label);
           const modifiers = [];
           if (project === "geometry" && image.index === 0) modifiers.push("gallery-tile--lead");
           if (project === "geometry" && image.index === gallery.length - 1) modifiers.push("gallery-tile--final");
@@ -202,7 +204,7 @@
           if (project === "neuromagination" && image.index === 8) modifiers.push("gallery-tile--lineup");
           if (project === "fragaligence" && group === "Portfolio pages") modifiers.push("gallery-tile--portfolio-page");
           const loading = image.index < 4 ? "eager" : "lazy";
-          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="--reveal-index:${image.index % 12}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(tileSrc)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span><span class="gallery-caption">${esc(caption)}</span></button>`;
+          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="--reveal-index:${image.index % 12}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(tileSrc)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span>${caption ? `<span class="gallery-caption">${esc(caption)}</span>` : ""}</button>`;
         };
         const styles = [...new Set(items.map(styleKey))];
         if (project === "textile-surface" && group === "Appliques") {
