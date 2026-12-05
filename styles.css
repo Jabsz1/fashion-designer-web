@@ -2931,3 +2931,70 @@ body[data-page-view="home"] .page-view:not(.home-view){min-height:0;padding-top:
 .project-info-card--fraga .project-info-skills{grid-column:1/-1}
 .project-info-card--fraga .project-info-skills dd ul{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:10px 0 0;padding:0}
 .project-info-card--fraga .project-info-skills li{padding:5px 8px;border:1px solid rgba(86,94,96,.18);border-radius:999px;background:rgba(229,232,232,.24);font-size:10px;line-height:1.4}
+/* Editorial layouts for the conceptual collections: composed, not scattered. */
+.project-gallery--geometry .gallery-section--collection-development .gallery-section-grid,
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-section-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.project-gallery--geometry .gallery-section--collection-development .gallery-tile,
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile{min-width:0}
+.project-gallery--geometry .gallery-section--collection-development .gallery-image,
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-image{height:clamp(220px,25vw,380px);background:#e5e8e8}
+.project-gallery--geometry .gallery-section--collection-development .gallery-image img,
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-image img{object-fit:contain}
+.project-gallery--geometry .gallery-tile--lead{grid-column:span 5;grid-row:span 2}
+.project-gallery--geometry .gallery-tile--lead .gallery-image{height:clamp(460px,54vw,720px)}
+.project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(2){grid-column:span 7}
+.project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(3){grid-column:span 4}
+.project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(4){grid-column:span 3}
+.project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(5),
+.project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(6),
+.project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(7){grid-column:span 4}
+.project-gallery--geometry .gallery-tile--final{grid-column:1/-1}
+.project-gallery--geometry .gallery-tile--final .gallery-image{height:min(68svh,760px)}
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(1){grid-column:span 7}
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(1) .gallery-image{height:clamp(340px,38vw,540px)}
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(2),
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(3){grid-column:span 5}
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(4){grid-column:span 7}
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(5),
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(6),
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(7){grid-column:span 4}
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(8){grid-column:span 5}
+.project-gallery--neuromagination .gallery-tile--lineup{grid-column:1/-1}
+.project-gallery--neuromagination .gallery-tile--lineup .gallery-image{height:min(70svh,780px)}
+.project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(n+10){grid-column:span 3}
+.project-gallery--neuromagination .gallery-section--fashion-shoot .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.project-gallery--neuromagination .gallery-section--fashion-shoot .gallery-image{height:clamp(220px,32vw,440px)}
+@media(max-width:1000px){
+  .project-gallery--geometry .gallery-section--collection-development .gallery-section-grid,
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-section-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .project-gallery--geometry .gallery-tile--lead{grid-column:span 3;grid-row:span 2}
+  .project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(n+2):nth-child(-n+4){grid-column:span 3}
+  .project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(n+5):nth-child(-n+7){grid-column:span 2}
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(-n+8){grid-column:span 3}
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(n+10){grid-column:span 2}
+}
+@media(max-width:760px){
+  .project-gallery--geometry .gallery-section--collection-development .gallery-section-grid,
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .project-gallery--geometry .gallery-tile--lead{grid-column:1/-1;grid-row:auto}
+  .project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(n){grid-column:span 1}
+  .project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(n).gallery-tile--final,
+  .project-gallery--neuromagination .gallery-tile--lineup{grid-column:1/-1!important}
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(-n+8){grid-column:span 1}
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(1),
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(4){grid-column:1/-1}
+  .project-gallery--geometry .gallery-tile--lead .gallery-image,
+  .project-gallery--geometry .gallery-tile--final .gallery-image,
+  .project-gallery--neuromagination .gallery-tile--lineup .gallery-image{height:min(62svh,560px)}
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(n+10){grid-column:span 1}
+  .project-gallery--neuromagination .gallery-section--fashion-shoot .gallery-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .project-gallery--geometry .gallery-section--collection-development .gallery-section-grid,
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-section-grid{grid-template-columns:1fr}
+  .project-gallery--geometry .gallery-section--collection-development .gallery-tile:nth-child(n),
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-tile:nth-child(n){grid-column:1/-1}
+  .project-gallery--geometry .gallery-section--collection-development .gallery-image,
+  .project-gallery--neuromagination .gallery-section--concept-and-development .gallery-image{height:min(72svh,480px)}
+  .project-gallery--neuromagination .gallery-section--fashion-shoot .gallery-section-grid{grid-template-columns:1fr}
+}

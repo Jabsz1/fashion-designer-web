@@ -20,16 +20,12 @@
     label: `Fragaligence sketch ${String(index + 1).padStart(2, "0")}`,
     group: "Sketchbook"
   }));
-  const geometrySequence = [{
-    src: "assets/images/fragaligence-home-reference.jpg",
-    label: "Expressive mixed-media collection study",
-    group: "Project overview"
-  }, ...[
+  const geometrySequence = [
     ["01-front.jpg", "Front"], ["02-concept-board.jpg", "Concept board"],
     ["03-brand-board.jpg", "Brand board"], ["04-consumer-board.jpg", "Consumer board"],
     ["05-mood-board.jpg", "Mood board"], ["06-season-board.jpg", "Season board"],
     ["07-colour-palette.jpg", "Colour palette"], ["08-collection-lineup.jpg", "Collection lineup"]
-  ].map(([file, label]) => ({ src: `assets/images/geometry/${file}`, label, group: "Collection development" }))];
+  ].map(([file, label]) => ({ src: `assets/images/geometry/${file}`, label, group: "Collection development" }));
 
   const neuroSequence = [
     ["01-concept-board.jpg", "Concept board"], ["02-makara-motif-extraction.jpg", "Makara motif extraction"],
@@ -63,14 +59,14 @@
         id: "geometry", title: "Geometry", category: "Concept collection / Silhouette",
         cover: "assets/images/geometry-home-card.jpg",
         alt: "Geometry concept collage with sculptural form studies, contrasting colour rings and portrait details",
-        summary: "An avant-garde collection studying geometry, exaggerated silhouettes and sculptural volume. The visual research draws on Gareth Pugh’s bold forms and contrasting dark tones, then moves through illustration, watercolour, mixed media and experimental drawing.",
+        summary: "This project explores the relationship between geometry, exaggerated silhouettes, sculptural volumes and unconventional forms, inspired by Gareth Pugh’s avant-garde design philosophy. Drawing on bold shapes, dramatic proportions and contrasting dark tones, the conceptual collection comes to life through fashion illustration, watercolour, mixed media and experimental drawing techniques.",
         images: geometrySequence
       },
       {
         id: "neuromagination", title: "Neuromagination", category: "Concept collection / Cultural research",
         cover: "assets/images/neuromagination/01-concept-board.jpg",
         alt: "Opening concept board for Neuromagination, exploring the Makara motif and collection direction",
-        summary: "A conceptual collection reinterpreting the traditional Sri Lankan Makara motif for the avant-garde label Eclipse. Cultural heritage, contemporary luxury, batik and experimental textile manipulation shape the silhouettes and surface work.",
+        summary: "A conceptual fashion collection exploring Neuromagination through the reinterpretation of the traditional Sri Lankan Makara motif. It blends cultural heritage, contemporary luxury aesthetics, batik techniques and experimental textile manipulations to create imaginative, sculptural silhouettes for the avant-garde fashion label Eclipse.",
         images: [...neuroSequence, ...neuroPhotos]
       }
     ],
