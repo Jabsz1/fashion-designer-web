@@ -2866,6 +2866,9 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 .practice-card--technical-development .practice-visual img{object-fit:contain;background:#f8f7f4}
 .practice-card[data-professional="garment-design"] .practice-visual img{object-position:center 18%}
 
+/* The supplied professional references are landscape images; let them fill each responsive card without letterboxing. */
+.practice-card .practice-visual img{object-fit:cover;background:transparent}
+
 /* Cleaner section surfaces and direct, visible anchor navigation. */
 main > section[id]{scroll-margin-top:calc(var(--header-height) + 34px)}
 .timeline-card-body{grid-template-columns:minmax(0,1fr)}
