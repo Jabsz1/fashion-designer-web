@@ -203,7 +203,7 @@
           if (project === "neuromagination" && image.index >= 13) modifiers.push("gallery-tile--look");
           if (project === "neuromagination" && image.index === 8) modifiers.push("gallery-tile--lineup");
           if (project === "fragaligence" && group === "Portfolio pages") modifiers.push("gallery-tile--portfolio-page");
-          const loading = image.index < 4 ? "eager" : "lazy";
+          const loading = image.index === 0 ? "eager" : "lazy";
           return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="--reveal-index:${image.index % 12}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(tileSrc)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span>${caption ? `<span class="gallery-caption">${esc(caption)}</span>` : ""}</button>`;
         };
         const styles = [...new Set(items.map(styleKey))];

@@ -2186,6 +2186,7 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 .gallery-style h4{margin:0 0 13px;font:500 clamp(17px,1.9vw,23px)/1.15 var(--display)}
 .gallery-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
 .gallery-tile{min-width:0;padding:0;border:0;background:transparent;text-align:left;cursor:zoom-in}
+.project-gallery .gallery-tile{content-visibility:auto;contain-intrinsic-size:320px 260px}
 .gallery-image{height:clamp(190px,25vw,340px);background:rgba(255,255,255,.55)}
 .gallery-caption{margin-top:9px;font-size:11px;line-height:1.45}
 .gallery-section--portfolio-pages .gallery-section-grid{grid-template-columns:1fr;gap:18px}
