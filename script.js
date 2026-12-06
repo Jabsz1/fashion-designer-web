@@ -197,7 +197,7 @@
           if (parts.length < 2) return parts[0] || "Selected style";
           return parts.length > 2 ? parts.slice(0, -1).join(" / ") : parts[0];
         };
-        const masonryRotations = [-1.4, 0.8, -0.7, 1.1, -1, 0.6];
+        const masonryRotations = [0];
         const renderTile = (image, localIndex = 0) => {
           const label = image.label || image.src.split("/").pop().replace(/\.[^.]+$/, "");
           const tileSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && !image.src.includes("source-pdf-pages/") && image.src.toLowerCase().endsWith(".jpg")
@@ -288,7 +288,8 @@
   }
   function showImage(index, fromHistory = false) {
     if (!gallery.length) return;
-    activeIndex = (index + gallery.length) % gallery.length;
+    const requestedIndex = Number.isFinite(Number(index)) ? Number(index) : 0;
+    activeIndex = (requestedIndex + gallery.length) % gallery.length;
     const image = gallery[activeIndex];
     const lightboxSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && !image.src.includes("source-pdf-pages/") && image.src.toLowerCase().endsWith(".jpg")
       ? image.src.replace("assets/work/technical-development/", "assets/work/technical-development/cutouts/").replace(/\.jpg$/i, ".png")
@@ -305,7 +306,13 @@
     $("#lightboxCaption").textContent = image.label;
     $("#lightboxCount").textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}`;
     if (!lightbox.open) {
-      lightbox.showModal();
+      try {
+        lightbox.showModal();
+      } catch (error) {
+        // A stale top-layer dialog state should never make an image appear
+        // unclickable; the open attribute is a safe visual fallback.
+        lightbox.setAttribute("open", "");
+      }
       lightboxHistoryEntry = true;
       if (!fromHistory) history.pushState({ ...history.state, portfolioOverlay: "lightbox", project: projectDialog.open ? projectDialog.dataset.project : undefined, imageIndex: activeIndex }, "", location.href);
     } else if (lightboxHistoryEntry && history.state?.portfolioOverlay === "lightbox") {
@@ -315,11 +322,11 @@
   featured.addEventListener("click", (event) => { const card = event.target.closest("[data-project]"); if (card) openProject(card.dataset.project, card); });
   professional.addEventListener("click", (event) => { const card = event.target.closest("[data-professional]"); if (card) openProject(card.dataset.professional, card); });
   projectContent.addEventListener("click", (event) => {
-    const tile = event.target.closest("button[data-image-index]");
+    const tile = event.target instanceof Element ? event.target.closest("button[data-image-index]") : null;
     if (!tile || !projectContent.contains(tile)) return;
     event.preventDefault();
     showImage(Number(tile.dataset.imageIndex));
-  });
+  }, true);
   projectContent.addEventListener("click", (event) => { if (event.target.closest("[data-close-project-contact]")) { event.preventDefault(); contactAfterProjectClose = true; dismissProject(); } });
   $("[data-close-project]").addEventListener("click", dismissProject);
   projectDialog.addEventListener("cancel", (event) => { event.preventDefault(); dismissProject(); });
@@ -336,7 +343,10 @@
   lightbox.addEventListener("cancel", (event) => { event.preventDefault(); dismissLightbox(); });
   $(".lightbox-prev").addEventListener("click", () => showImage(activeIndex - 1));
   $(".lightbox-next").addEventListener("click", () => showImage(activeIndex + 1));
-  $("#lightboxImage").addEventListener("click", (event) => event.currentTarget.classList.toggle("is-zoomed"));
+  $("#lightboxImage").addEventListener("click", (event) => {
+    event.preventDefault();
+    event.currentTarget.classList.toggle("is-zoomed");
+  });
   let lightboxTouchX = null;
   lightbox.addEventListener("touchstart", (event) => { lightboxTouchX = event.touches[0]?.clientX ?? null; }, { passive: true });
   lightbox.addEventListener("touchend", (event) => {
