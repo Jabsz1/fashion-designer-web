@@ -2883,35 +2883,34 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 /* The supplied professional references are landscape images; let them fill each responsive card without letterboxing. */
 .practice-card .practice-visual img{object-fit:cover;background:transparent}
 
-/* Apparel CAD uses a balanced editorial masonry composition: the source photographs are the design, not cards. */
+/* Apparel CAD uses a clean editorial masonry composition: ordered, centered and image-led. */
 .project-gallery--technical-development .gallery-section-grid{
   display:block;
+  width:min(100%,1180px);
+  margin-inline:auto;
   column-count:4;
-  column-gap:clamp(20px,3vw,46px);
+  column-gap:clamp(18px,2.5vw,34px);
   column-fill:balance;
   min-height:0!important;
-  margin:clamp(22px,4vw,48px) 0 clamp(46px,7vw,86px);
+  margin-top:clamp(22px,4vw,42px);
+  margin-bottom:clamp(42px,6vw,72px);
   overflow:visible;
 }
 .project-gallery--technical-development .gallery-tile{
   position:relative;
-  z-index:var(--collage-z,1);
+  z-index:1;
   display:inline-block;
   width:100%!important;
-  margin:0 0 clamp(24px,3.5vw,54px);
+  margin:0 0 clamp(20px,2.4vw,32px);
   padding:0;
   border:0;
   background:transparent;
   vertical-align:top;
   break-inside:avoid;
-  transform:rotate(calc(var(--collage-r) * 1deg));
+  transform:rotate(var(--masonry-rotate,0deg));
   transform-origin:center center;
   transition:opacity .6s var(--ease),transform .55s var(--ease),filter .55s var(--ease);
 }
-.project-gallery--technical-development .gallery-tile:nth-child(4n+1){width:92%!important;margin-left:4%}
-.project-gallery--technical-development .gallery-tile:nth-child(4n+3){width:86%!important;margin-left:8%}
-.project-gallery--technical-development .gallery-tile:nth-child(5n+3){margin-top:-18px}
-.project-gallery--technical-development .gallery-tile:nth-child(7n+5){margin-bottom:clamp(10px,2vw,28px)}
 .project-gallery--technical-development .gallery-image{
   width:100%;
   height:auto;
@@ -2945,28 +2944,83 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 .project-gallery--technical-development .gallery-tile:hover,
 .project-gallery--technical-development .gallery-tile:focus-visible{z-index:20}
 .project-gallery--technical-development .gallery-section-head{position:relative;z-index:5}
-.reveal-ready .project-gallery--technical-development .gallery-tile[data-reveal]:not(.is-visible){opacity:0;transform:translateY(26px) rotate(calc(var(--collage-r) * 1deg));filter:blur(7px)}
-.reveal-ready .project-gallery--technical-development .gallery-tile[data-reveal].is-visible{opacity:1;transform:rotate(calc(var(--collage-r) * 1deg));filter:none}
-@keyframes editorial-photo-in{from{opacity:0;transform:translateY(26px) rotate(calc(var(--collage-r) * 1deg)) scale(.96);filter:blur(7px)}to{opacity:1;transform:rotate(calc(var(--collage-r) * 1deg)) scale(1);filter:none}}
+.reveal-ready .project-gallery--technical-development .gallery-tile[data-reveal]:not(.is-visible){opacity:0;transform:translateY(26px) rotate(var(--masonry-rotate,0deg));filter:blur(7px)}
+.reveal-ready .project-gallery--technical-development .gallery-tile[data-reveal].is-visible{opacity:1;transform:rotate(var(--masonry-rotate,0deg));filter:none}
+@keyframes editorial-photo-in{from{opacity:0;transform:translateY(26px) rotate(var(--masonry-rotate,0deg)) scale(.96);filter:blur(7px)}to{opacity:1;transform:rotate(var(--masonry-rotate,0deg)) scale(1);filter:none}}
 @media(max-width:900px){
-  .project-gallery--technical-development .gallery-section-grid{column-count:3;column-gap:24px}
+  .project-gallery--technical-development .gallery-section-grid{column-count:3;column-gap:22px}
 }
 @media(max-width:700px){
-  .project-gallery--technical-development .gallery-section-grid{column-count:2;column-gap:18px;margin-top:24px;margin-bottom:58px}
-  .project-gallery--technical-development .gallery-tile{margin-bottom:32px}
+  .project-gallery--technical-development .gallery-section-grid{column-count:2;column-gap:16px;margin-top:24px;margin-bottom:54px}
+  .project-gallery--technical-development .gallery-tile{margin-bottom:24px}
 }
 @media(max-width:520px){
   .project-gallery--technical-development .gallery-section-grid{column-count:1;column-gap:0}
-  .project-gallery--technical-development .gallery-tile,
-  .project-gallery--technical-development .gallery-tile:nth-child(4n+1),
-  .project-gallery--technical-development .gallery-tile:nth-child(4n+3){width:min(92%,420px)!important;margin-left:auto;margin-right:auto}
-  .project-gallery--technical-development .gallery-tile:nth-child(5n+3){margin-top:-10px}
+  .project-gallery--technical-development .gallery-tile{width:min(94%,520px)!important;margin-left:auto;margin-right:auto;margin-bottom:28px}
   .project-gallery--technical-development .gallery-image img{filter:drop-shadow(0 10px 13px rgba(28,30,30,.14))}
 }
-.project-gallery--technical-development .gallery-section--cycling-jersey .gallery-section-grid{column-count:2}
+.project-gallery--technical-development .gallery-section--cycling-jersey .gallery-section-grid{column-count:3}
+@media(max-width:700px){.project-gallery--technical-development .gallery-section--cycling-jersey .gallery-section-grid{column-count:2}}
+@media(max-width:520px){.project-gallery--technical-development .gallery-section--cycling-jersey .gallery-section-grid{column-count:1}}
 @media(prefers-reduced-motion:reduce){
   .project-gallery--technical-development .gallery-tile,
   .project-gallery--technical-development .gallery-image img{transition:none;animation:none}
+}
+
+/* The viewer is deliberately separate from the page layout: it only appears
+   after an image is clicked and always has a generous, centered viewing area. */
+dialog.lightbox[open]{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:rgba(14,15,15,.96);
+  color:var(--white);
+  z-index:1000;
+}
+dialog.lightbox[open]::backdrop{background:rgba(8,9,9,.84)}
+dialog.lightbox .lightbox-figure{
+  width:min(92vw,1220px);
+  height:min(84vh,900px);
+  height:min(84dvh,900px);
+  max-width:none;
+  display:grid;
+  place-items:center;
+  align-content:center;
+  gap:12px;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+dialog.lightbox .lightbox-figure img{
+  display:block;
+  max-width:100%;
+  max-height:calc(100% - 30px);
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  background:transparent;
+  transition:opacity .2s var(--ease),transform .5s var(--ease);
+}
+dialog.lightbox .lightbox-figure img.is-changing{opacity:.18;transform:scale(.985)}
+dialog.lightbox .lightbox-figure img.is-zoomed{max-width:none;max-height:none}
+dialog.lightbox .lightbox-toolbar{z-index:3}
+dialog.lightbox .lightbox-step{z-index:3}
+@media(max-width:600px){
+  dialog.lightbox .lightbox-figure{width:88vw;height:78dvh}
+  dialog.lightbox .lightbox-figure img{max-height:calc(100% - 26px)}
+  dialog.lightbox .lightbox-step{width:38px;height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog.lightbox .lightbox-figure img{transition:none}
 }
 
 /* Cleaner section surfaces and direct, visible anchor navigation. */

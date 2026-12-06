@@ -113,6 +113,12 @@
     const item = professionalItem ? { ...professionalItem, images: media.find((m) => m.id === project)?.items || media.find((m) => m.items?.[0]?.src.includes(`/work/${project}/`))?.items || [] } : data.projects.find((p) => p.id === project);
     if (!item) return;
     gallery = (item.images || []).map((image, index) => ({ ...image, index }));
+    if (project === "technical-development") {
+      const groupOrder = [...new Set(gallery.map((image) => image.group || "Selected work"))];
+      gallery = groupOrder.flatMap((group) => gallery
+        .filter((image) => (image.group || "Selected work") === group)
+        .sort((a, b) => String(a.label).localeCompare(String(b.label), undefined, { numeric: true, sensitivity: "base" })));
+    }
     if (project === "fragaligence") gallery.unshift({ src: "assets/images/fragaligence/fragaligence-reference-cutout-small.png?v=3", label: "Fragaligence visual development reference", group: "Complete layout" });
     gallery.forEach((image, index) => { image.index = index; });
     const linkHtml = (item.links || []).map((link) => `<a class="text-action" href="${esc(link.href)}" ${link.external ? 'target="_blank" rel="noopener"' : ""} ${link.download ? "download" : ""}>${esc(link.label)} <span aria-hidden="true">${link.download ? "↓" : "↗"}</span></a>`).join("");
@@ -191,36 +197,7 @@
           if (parts.length < 2) return parts[0] || "Selected style";
           return parts.length > 2 ? parts.slice(0, -1).join(" / ") : parts[0];
         };
-        const editorialPlacement = (index, count, group) => {
-          const seed = String(group).length % 7;
-          const rotations = [-4, 2, -2, 3, -1, 4, -3, 1, -2, 3, -1, 2];
-          const yJitter = [0, 22, -14, 12, -8, 18, -18, 8, -5, 16, -12, 10];
-          const widthJitter = [3, -2, 2, 0, -3, 2, -1, 3, -2, 1, -3, 2];
-          if (count <= 2) {
-            const desktop = index === 0 ? { x: 5, y: 8, w: 45, r: -2, z: 2 } : { x: 51, y: 28, w: 44, r: 2, z: 1 };
-            const mobile = index === 0 ? { x: 4, y: 8, w: 84 } : { x: 14, y: 205, w: 72 };
-            return { ...desktop, mobileX: mobile.x, mobileY: mobile.y, mobileW: mobile.w, height: 520, mobileHeight: 470 };
-          }
-          const columns = count > 15 ? 4 : 3;
-          const row = Math.floor(index / columns);
-          const col = index % columns;
-          const xBase = columns === 4 ? [1, 24, 49, 72] : [2, 31, 62];
-          const wBase = columns === 4 ? [29, 30, 29, 27] : [35, 35, 34];
-          const rowStep = columns === 4 ? 165 : 205;
-          const offset = (seed + index) % rotations.length;
-          const width = Math.max(20, Math.min(34, wBase[col] + widthJitter[offset]));
-          const x = Math.max(0, Math.min(100 - width, xBase[col] + (yJitter[offset] / 10)));
-          const y = row * rowStep + yJitter[offset] + ((seed % 3) * 4);
-          const mobileRow = Math.floor(index / 2);
-          const mobileCol = index % 2;
-          const mobileXBase = [4, 47];
-          const mobileWBase = [51, 48];
-          const mobileX = Math.max(0, Math.min(100 - mobileWBase[mobileCol], mobileXBase[mobileCol] + (yJitter[(offset + 3) % yJitter.length] / 12)));
-          const mobileY = mobileRow * 205 + yJitter[(offset + 5) % yJitter.length] + ((seed % 2) * 5);
-          const height = (Math.ceil(count / columns) * rowStep) + 360;
-          const mobileHeight = (Math.ceil(count / 2) * 205) + 310;
-          return { x, y, w: width, r: rotations[offset], z: 1 + ((index + seed) % 5), mobileX, mobileY, mobileW: mobileWBase[mobileCol], height, mobileHeight };
-        };
+        const masonryRotations = [-1.4, 0.8, -0.7, 1.1, -1, 0.6];
         const renderTile = (image, localIndex = 0) => {
           const label = image.label || image.src.split("/").pop().replace(/\.[^.]+$/, "");
           const tileSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && !image.src.includes("source-pdf-pages/") && image.src.toLowerCase().endsWith(".jpg")
@@ -238,11 +215,10 @@
           if (project === "fragaligence" && group === "Portfolio pages") modifiers.push("gallery-tile--portfolio-page");
           if (project === "technical-development" && image.src.includes("source-pdf-pages/")) modifiers.push("gallery-tile--source-pdf");
           const loading = image.index === 0 ? "eager" : "lazy";
-          const collage = project === "technical-development" ? editorialPlacement(localIndex, items.length, group) : null;
-          const inlineStyle = collage
-            ? `--reveal-index:${localIndex % 18};--collage-x:${collage.x};--collage-y:${collage.y};--collage-w:${collage.w};--collage-r:${collage.r};--collage-z:${collage.z};--collage-mobile-x:${collage.mobileX};--collage-mobile-y:${collage.mobileY};--collage-mobile-w:${collage.mobileW};--collage-height:${collage.height}px;--collage-mobile-height:${collage.mobileHeight}px`
+          const inlineStyle = project === "technical-development"
+            ? `--reveal-index:${localIndex % 18};--masonry-rotate:${masonryRotations[localIndex % masonryRotations.length]}deg`
             : `--reveal-index:${image.index % 12}`;
-          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="${inlineStyle}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(tileSrc)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span>${caption ? `<span class="gallery-caption">${esc(caption)}</span>` : ""}</button>`;
+          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="${inlineStyle}" data-image-index="${image.index}" aria-haspopup="dialog" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(tileSrc)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span>${caption ? `<span class="gallery-caption">${esc(caption)}</span>` : ""}</button>`;
         };
         const styles = [...new Set(items.map(styleKey))];
         if (project === "textile-surface" && group === "Appliques") {
@@ -256,8 +232,7 @@
             }).join("")
           : items.map(renderTile).join("");
         const description = groupDescriptions[group];
-        const collageStyle = project === "technical-development" ? ` style="--collage-height:${editorialPlacement(0, items.length, group).height}px;--collage-mobile-height:${editorialPlacement(0, items.length, group).mobileHeight}px"` : "";
-        return `<section class="gallery-section gallery-section--${slug}"><header class="gallery-section-head" data-reveal><span>${String(groups.indexOf(group) + 1).padStart(2, "0")} / ${String(groups.length).padStart(2, "0")}</span><div><h3>${esc(group)}</h3>${description ? `<p>${esc(description)}</p>` : ""}</div></header><div class="gallery-section-grid ${styleSections ? "gallery-section-grid--styles" : ""}"${collageStyle}>${tiles}</div></section>`;
+        return `<section class="gallery-section gallery-section--${slug}"><header class="gallery-section-head" data-reveal><span>${String(groups.indexOf(group) + 1).padStart(2, "0")} / ${String(groups.length).padStart(2, "0")}</span><div><h3>${esc(group)}</h3>${description ? `<p>${esc(description)}</p>` : ""}</div></header><div class="gallery-section-grid ${styleSections ? "gallery-section-grid--styles" : ""}">${tiles}</div></section>`;
       }).join("");
     }
     function initFragaContentSwitch() {
@@ -318,10 +293,15 @@
     const lightboxSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && !image.src.includes("source-pdf-pages/") && image.src.toLowerCase().endsWith(".jpg")
       ? image.src.replace("assets/work/technical-development/", "assets/work/technical-development/cutouts/").replace(/\.jpg$/i, ".png")
       : image.src;
-    $("#lightboxImage").src = lightboxSrc;
-    $("#lightboxImage").alt = image.label;
-    $("#lightboxImage").classList.toggle("lightbox-image--technical", project === "technical-development" && image.src.includes("source-pdf-pages/"));
-    $("#lightboxImage").classList.remove("is-zoomed");
+    const lightboxImage = $("#lightboxImage");
+    lightboxImage.classList.remove("is-zoomed", "is-changing");
+    lightboxImage.alt = image.label;
+    lightboxImage.classList.toggle("lightbox-image--technical", project === "technical-development" && image.src.includes("source-pdf-pages/"));
+    lightboxImage.src = lightboxSrc;
+    requestAnimationFrame(() => {
+      lightboxImage.classList.add("is-changing");
+      window.setTimeout(() => lightboxImage.classList.remove("is-changing"), 190);
+    });
     $("#lightboxCaption").textContent = image.label;
     $("#lightboxCount").textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}`;
     if (!lightbox.open) {
@@ -334,7 +314,12 @@
   }
   featured.addEventListener("click", (event) => { const card = event.target.closest("[data-project]"); if (card) openProject(card.dataset.project, card); });
   professional.addEventListener("click", (event) => { const card = event.target.closest("[data-professional]"); if (card) openProject(card.dataset.professional, card); });
-  projectContent.addEventListener("click", (event) => { const tile = event.target.closest("[data-image-index]"); if (tile) showImage(Number(tile.dataset.imageIndex)); });
+  projectContent.addEventListener("click", (event) => {
+    const tile = event.target.closest("button[data-image-index]");
+    if (!tile || !projectContent.contains(tile)) return;
+    event.preventDefault();
+    showImage(Number(tile.dataset.imageIndex));
+  });
   projectContent.addEventListener("click", (event) => { if (event.target.closest("[data-close-project-contact]")) { event.preventDefault(); contactAfterProjectClose = true; dismissProject(); } });
   $("[data-close-project]").addEventListener("click", dismissProject);
   projectDialog.addEventListener("cancel", (event) => { event.preventDefault(); dismissProject(); });
