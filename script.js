@@ -206,6 +206,7 @@
           if (project === "neuromagination" && image.index >= 13) modifiers.push("gallery-tile--look");
           if (project === "neuromagination" && image.index === 8) modifiers.push("gallery-tile--lineup");
           if (project === "fragaligence" && group === "Portfolio pages") modifiers.push("gallery-tile--portfolio-page");
+          if (project === "technical-development" && image.src.includes("source-pdf-pages/")) modifiers.push("gallery-tile--source-pdf");
           const loading = image.index === 0 ? "eager" : "lazy";
           return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="--reveal-index:${image.index % 12}" data-image-index="${image.index}" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(tileSrc)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span>${caption ? `<span class="gallery-caption">${esc(caption)}</span>` : ""}</button>`;
         };
@@ -284,6 +285,7 @@
       : image.src;
     $("#lightboxImage").src = lightboxSrc;
     $("#lightboxImage").alt = image.label;
+    $("#lightboxImage").classList.toggle("lightbox-image--technical", project === "technical-development" && image.src.includes("source-pdf-pages/"));
     $("#lightboxImage").classList.remove("is-zoomed");
     $("#lightboxCaption").textContent = image.label;
     $("#lightboxCount").textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}`;
@@ -315,6 +317,15 @@
   $(".lightbox-prev").addEventListener("click", () => showImage(activeIndex - 1));
   $(".lightbox-next").addEventListener("click", () => showImage(activeIndex + 1));
   $("#lightboxImage").addEventListener("click", (event) => event.currentTarget.classList.toggle("is-zoomed"));
+  let lightboxTouchX = null;
+  lightbox.addEventListener("touchstart", (event) => { lightboxTouchX = event.touches[0]?.clientX ?? null; }, { passive: true });
+  lightbox.addEventListener("touchend", (event) => {
+    if (lightboxTouchX === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? lightboxTouchX;
+    const delta = endX - lightboxTouchX;
+    lightboxTouchX = null;
+    if (Math.abs(delta) > 48) showImage(activeIndex + (delta < 0 ? 1 : -1));
+  }, { passive: true });
   lightbox.addEventListener("click", (event) => { if (event.target === lightbox) dismissLightbox(); });
   lightbox.addEventListener("close", () => { lightboxHistoryEntry = false; });
   window.addEventListener("popstate", (event) => {

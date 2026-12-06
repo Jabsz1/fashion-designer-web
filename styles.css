@@ -1765,6 +1765,7 @@ dialog:not([open]) {
   cursor: zoom-in;
   transition: transform 0.5s var(--ease);
 }
+.lightbox-figure img.lightbox-image--technical{mix-blend-mode:multiply;background:var(--paper)}
 
 .lightbox-figure img.is-zoomed {
   transform: scale(1.5);
@@ -2887,6 +2888,10 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 .project-gallery--technical-development .gallery-tile,.project-gallery--technical-development .gallery-tile:nth-child(3n+2),.project-gallery--technical-development .gallery-tile:nth-child(3n){grid-column:span 1;margin-top:0;animation:cad-plate-in .8s var(--ease) both;animation-delay:calc(var(--reveal-index) * 45ms)}
 .project-gallery--technical-development .gallery-image{height:clamp(170px,19vw,270px);background:transparent;border:0;border-radius:0;padding:0;isolation:isolate}
 .project-gallery--technical-development .gallery-image img{object-fit:contain;background:transparent;mix-blend-mode:normal}
+.project-gallery--technical-development .gallery-tile--source-pdf .gallery-image img{mix-blend-mode:multiply}
+.project-gallery--technical-development .gallery-image img{pointer-events:none}
+.project-gallery--technical-development .gallery-section--cycling-jersey .gallery-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-gallery--technical-development .gallery-section--cycling-jersey .gallery-image{height:clamp(250px,30vw,420px)}
 .project-gallery--technical-development .gallery-tile:hover .gallery-image{border-color:rgba(138,118,88,.52);box-shadow:0 16px 34px rgba(30,32,32,.12)}
 @keyframes cad-plate-in{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @media(max-width:900px){.project-gallery--technical-development .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}}
