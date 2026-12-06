@@ -2883,21 +2883,76 @@ main section[id]:not(#top):not(.is-in-view) :is(h2, h3) { opacity: 0.82; }
 /* The supplied professional references are landscape images; let them fill each responsive card without letterboxing. */
 .practice-card .practice-visual img{object-fit:cover;background:transparent}
 
-/* Apparel CAD follows the supplied technical-board direction: compact side-by-side plates with a masonry rhythm. */
-.project-gallery--technical-development .gallery-section-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(8px,1vw,14px);align-items:start}
-.project-gallery--technical-development .gallery-section-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.project-gallery--technical-development .gallery-tile,.project-gallery--technical-development .gallery-tile:nth-child(3n+2),.project-gallery--technical-development .gallery-tile:nth-child(3n){grid-column:span 1;margin-top:0;animation:cad-plate-in .8s var(--ease) both;animation-delay:calc(var(--reveal-index) * 45ms)}
-.project-gallery--technical-development .gallery-image{height:clamp(170px,19vw,270px);background:transparent;border:0;border-radius:0;padding:0;isolation:isolate}
-.project-gallery--technical-development .gallery-image img{object-fit:contain;background:transparent;mix-blend-mode:normal}
-.project-gallery--technical-development .gallery-tile--source-pdf .gallery-image img{mix-blend-mode:normal}
-.project-gallery--technical-development .gallery-image img{pointer-events:none}
-.project-gallery--technical-development .gallery-section--cycling-jersey .gallery-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.project-gallery--technical-development .gallery-section--cycling-jersey .gallery-image{height:clamp(250px,30vw,420px)}
-.project-gallery--technical-development .gallery-tile:hover .gallery-image{border-color:rgba(138,118,88,.52);box-shadow:0 16px 34px rgba(30,32,32,.12)}
-@keyframes cad-plate-in{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@media(max-width:900px){.project-gallery--technical-development .gallery-section-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}}
-@media(max-width:560px){.project-gallery--technical-development .gallery-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project-gallery--technical-development .gallery-image{height:min(44vw,220px)}}
-@media(prefers-reduced-motion:reduce){.project-gallery--technical-development .gallery-tile{animation:none}}
+/* Apparel CAD uses an editorial scrapbook composition: the source photographs are the design, not cards. */
+.project-gallery--technical-development .gallery-section-grid{
+  position:relative;
+  display:block;
+  min-height:var(--collage-height,720px);
+  margin:clamp(22px,4vw,48px) 0 clamp(46px,7vw,86px);
+  overflow:visible;
+}
+.project-gallery--technical-development .gallery-tile{
+  position:absolute;
+  left:calc(var(--collage-x) * 1%);
+  top:calc(var(--collage-y) * 1px);
+  z-index:var(--collage-z,1);
+  display:block;
+  width:calc(var(--collage-w) * 1%);
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  transform:rotate(calc(var(--collage-r) * 1deg));
+  transform-origin:center center;
+  transition:opacity .6s var(--ease),transform .55s var(--ease),filter .55s var(--ease);
+}
+.project-gallery--technical-development .gallery-image{
+  width:100%;
+  height:auto;
+  min-height:0;
+  overflow:visible;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  isolation:isolate;
+}
+.project-gallery--technical-development .gallery-image img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  background:transparent;
+  mix-blend-mode:normal;
+  pointer-events:none;
+  filter:drop-shadow(0 14px 16px rgba(28,30,30,.14));
+  transition:transform .6s var(--ease),filter .6s var(--ease);
+}
+.project-gallery--technical-development .gallery-tile:hover .gallery-image img,
+.project-gallery--technical-development .gallery-tile:focus-visible .gallery-image img{
+  transform:scale(1.045);
+  filter:drop-shadow(0 20px 22px rgba(28,30,30,.2));
+}
+.project-gallery--technical-development .gallery-tile:focus-visible{
+  outline:1px solid rgba(118,105,88,.72);
+  outline-offset:9px;
+}
+.project-gallery--technical-development .gallery-section-head{position:relative;z-index:5}
+.reveal-ready .project-gallery--technical-development .gallery-tile[data-reveal]:not(.is-visible){opacity:0;transform:translateY(26px) rotate(calc(var(--collage-r) * 1deg));filter:blur(7px)}
+.reveal-ready .project-gallery--technical-development .gallery-tile[data-reveal].is-visible{opacity:1;transform:rotate(calc(var(--collage-r) * 1deg));filter:none}
+@keyframes editorial-photo-in{from{opacity:0;transform:translateY(26px) rotate(calc(var(--collage-r) * 1deg)) scale(.96);filter:blur(7px)}to{opacity:1;transform:rotate(calc(var(--collage-r) * 1deg)) scale(1);filter:none}}
+@media(max-width:900px){
+  .project-gallery--technical-development .gallery-section-grid{min-height:var(--collage-height,820px)}
+  .project-gallery--technical-development .gallery-tile{width:calc(var(--collage-w) * 1%)}
+}
+@media(max-width:560px){
+  .project-gallery--technical-development .gallery-section-grid{min-height:var(--collage-mobile-height,640px);margin-top:24px;margin-bottom:58px}
+  .project-gallery--technical-development .gallery-tile{left:calc(var(--collage-mobile-x) * 1%);top:calc(var(--collage-mobile-y) * 1px);width:calc(var(--collage-mobile-w) * 1%)}
+  .project-gallery--technical-development .gallery-image img{filter:drop-shadow(0 10px 13px rgba(28,30,30,.14))}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-gallery--technical-development .gallery-tile,
+  .project-gallery--technical-development .gallery-image img{transition:none;animation:none}
+}
 
 /* Cleaner section surfaces and direct, visible anchor navigation. */
 main > section[id]{scroll-margin-top:calc(var(--header-height) + 34px)}
