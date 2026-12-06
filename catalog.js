@@ -79,7 +79,7 @@
         coverAlt: "Selected commercial apparel design from Ashira’s client work"
       },
       {
-        id: "technical-development", title: "Apparel CAD & technical development", category: "Technical drawings / Tech packs",
+        id: "technical-development", title: "Apparel CAD & Technical Development", category: "Technical drawings / Tech packs",
         description: "Technical garment drawings, colourways and product-development pages prepared for review and production. The archive includes denim, sportswear, casualwear, cycling and sample work.",
         cardDescription: "Apparel drawings, colourways and technical packs for product development.",
         cover: "assets/images/apparel-cad-range-plan.png",
