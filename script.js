@@ -175,6 +175,7 @@
       const groups = [...new Set(gallery.map((image) => image.group || "Selected work"))];
       grid.innerHTML = groups.map((group) => {
         const items = gallery.map((image, index) => ({ ...image, index })).filter((image) => (image.group || "Selected work") === group);
+        if (project === "technical-development") items.sort((a, b) => String(a.label).localeCompare(String(b.label), undefined, { numeric: true, sensitivity: "base" }));
         const slug = groupSlug(group);
         const styleSections = ["garment-design", "textile-surface"].includes(project) && ["Denims & Hypertwills", "Modest wear", "Streetwear", "Appliques", "Embroidery", "Textile Repeat Patterns"].includes(group);
         const styleKey = (image) => {
@@ -192,7 +193,7 @@
         };
         const renderTile = (image) => {
           const label = image.label || image.src.split("/").pop().replace(/\.[^.]+$/, "");
-          const tileSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && image.src.toLowerCase().endsWith(".jpg")
+          const tileSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && !image.src.includes("source-pdf-pages/") && image.src.toLowerCase().endsWith(".jpg")
             ? image.src.replace("assets/work/technical-development/", "assets/work/technical-development/cutouts/").replace(/\.jpg$/i, ".png")
             : image.src;
           const caption = project === "technical-development"
@@ -278,7 +279,7 @@
     if (!gallery.length) return;
     activeIndex = (index + gallery.length) % gallery.length;
     const image = gallery[activeIndex];
-    const lightboxSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && image.src.toLowerCase().endsWith(".jpg")
+    const lightboxSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && !image.src.includes("source-pdf-pages/") && image.src.toLowerCase().endsWith(".jpg")
       ? image.src.replace("assets/work/technical-development/", "assets/work/technical-development/cutouts/").replace(/\.jpg$/i, ".png")
       : image.src;
     $("#lightboxImage").src = lightboxSrc;
