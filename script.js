@@ -23,6 +23,33 @@
   let lightboxHistoryEntry = false;
   let contactAfterProjectClose = false;
   let fragaStageObserver = null;
+  let stopTextileMotion = () => {};
+  const textileModelViews = new Set([
+    "appliques-denims-plus-dark-wash-heart-applique-bootcut-dark-wash.jpg",
+    "appliques-denims-plus-medium-wash-heart-applique-bootcut-bootcut-applique.jpg",
+    "appliques-denims-plus-rinse-wash-butterfly-applique-bootcut-image.jpg",
+    "appliques-denims-plus-rinse-wash-flower-applique-bootcut-image.jpg",
+    "appliques-denims-plus-rinse-wash-heart-applique-bootcut-image.jpg",
+    "appliques-denims-wide-leg-medium-wash-heart-applique-heart-applique-on-wide-leg-same-colour.jpg",
+    "embroidery-bohemian-image.jpg",
+    "embroidery-bow-and-heart-combo-embroidery-artwork-2.jpg",
+    "embroidery-chain-embroidery-1.jpg",
+    "embroidery-chain-embroidery-2.jpg",
+    "embroidery-chain-embroidery-3.jpg",
+    "embroidery-flower-and-stem-image.jpg",
+    "embroidery-oak-leaf-back3d.jpg",
+    "embroidery-oak-leaf-front-3d.jpg",
+    "embroidery-pocket-embroideries-back-plus.jpg",
+    "surface-prints-ash-shirt-urban-street-style-portrait.jpg",
+    "surface-prints-black-tee-urban-wild-side-fashion-portrait.jpg",
+    "surface-prints-brown-tee-nightlife-rebel-in-not-your-type.jpg",
+    "surface-prints-white-and-pink-lace-tee-mockup-on-model.jpg",
+    "surface-prints-white-shirt-with-lace-hem-urban-muse-in-warm-sunlight.jpg",
+    "surface-prints-white-tee-sunlit-urban-street-style-portrait.jpg"
+]);
+  const textileModelView = (image) => textileModelViews.has(image.src.split("/").at(-1));
+  const campaignLandscape = "assets/images/visual-communication/pure-xpressions-always-with-you-landscape.png";
+  const campaignMedia = "(min-width: 760px) and (orientation: landscape)";
   const groupDescriptions = {
     "Portfolio pages": "The collection narrative, research and development presented as complete, readable pages.",
     "Collection development": "A focused sequence of concept, research and collection development boards.",
@@ -80,7 +107,8 @@
     if (sectionBounds.top > center || sectionBounds.bottom < center) return;
     let closestItem = null;
     let closestDistance = Infinity;
-    researchItems.forEach((item) => {
+    const visibleItems = researchItems.filter((item) => !item.hidden);
+    visibleItems.forEach((item) => {
       const imageBounds = $(".research-cover", item).getBoundingClientRect();
       const distance = Math.abs((imageBounds.top + imageBounds.bottom) / 2 - center);
       if (distance < closestDistance) {
@@ -94,7 +122,7 @@
     researchCurrentCategory.textContent = closestItem.dataset.researchCategory;
     researchCurrentTitle.textContent = closestItem.dataset.researchTitle;
     researchCurrentSubtitle.textContent = closestItem.dataset.researchSubtitle;
-    researchCurrentNumber.textContent = String(Number(closestItem.dataset.researchIndex) + 1).padStart(2, "0");
+    researchCurrentNumber.textContent = String(visibleItems.indexOf(closestItem) + 1).padStart(2, "0");
     researchItems.forEach((item) => item.classList.toggle("is-active", item === activeResearch));
     void researchCurrentTitle.offsetWidth;
     researchCurrentTitle.classList.add("is-changing");
@@ -120,6 +148,17 @@
         .sort((a, b) => String(a.label).localeCompare(String(b.label), undefined, { numeric: true, sensitivity: "base" })));
     }
     if (project === "fragaligence") gallery.unshift({ src: "assets/images/fragaligence/fragaligence-reference-cutout-small.png?v=3", label: "Fragaligence visual development reference", group: "Complete layout" });
+    if (project === "textile-surface") {
+      const products = new Map();
+      gallery.forEach((image) => {
+        const key = image.label.split(" / ").slice(0, -1).join(" / ");
+        if (!products.has(key)) products.set(key, []);
+        products.get(key).push(image);
+      });
+      gallery = [...products.values()].flatMap((images) =>
+        images.sort((a, b) => Number(textileModelView(a)) - Number(textileModelView(b)))
+      );
+    }
     gallery.forEach((image, index) => { image.index = index; });
     const linkHtml = (item.links || []).map((link) => `<a class="text-action" href="${esc(link.href)}" ${link.external ? 'target="_blank" rel="noopener"' : ""} ${link.download ? "download" : ""}>${esc(link.label)} <span aria-hidden="true">${link.download ? "↓" : "↗"}</span></a>`).join("");
     const projectInfo = project === "fragaligence" ? `<section class="project-info-card project-info-card--fraga" aria-label="Project information"><h3>Project information</h3><dl><div><dt>Discipline</dt><dd>Fashion Design</dd></div><div><dt>Designer</dt><dd>Ashira Fernando</dd></div><div><dt>Tools</dt><dd>Adobe Illustrator / Photoshop / InDesign</dd></div><div class="project-info-skills"><dt>Skills</dt><dd><ul><li>Commercial Awareness and Working with Industry</li><li>Communication</li><li>Creative Problem Solving and Agility</li><li>Curiosity and Risk Taking</li><li>Drive and Motivation</li><li>Emotional Intelligence</li></ul></dd></div></dl></section>` : "";
@@ -140,12 +179,12 @@
         const tile = (image, className = "") => {
           const label = image.label || "Fragaligence artwork";
           const caption = className.includes("fraga-shoot-tile") || className.includes("fraga-board-tile") ? "" : `<span class="gallery-caption">${esc(label)}</span>`;
-          return `<button type="button" class="gallery-tile fraga-image-tile ${className}" data-reveal style="--reveal-index:${image.index % 10}" data-image-index="${image.index}" aria-label="Open ${esc(label)} in image viewer"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(label)}" loading="lazy" decoding="async"></span>${caption}</button>`;
+          return `<button type="button" class="gallery-tile fraga-image-tile ${className}" ${className === "fraga-board-tile" ? "" : "data-reveal"} style="--reveal-index:${image.index % 10}" data-image-index="${image.index}" aria-label="Open ${esc(label)} in image viewer"><span class="gallery-image"><img src="${className === "fraga-board-tile" ? "assets/images/fragaligence/development-board-preview.webp" : esc(image.src)}" alt="${esc(label)}" loading="${className === "fraga-board-tile" ? "eager" : "lazy"}" decoding="async"></span>${caption}</button>`;
         };
         const board = gallery.find((image) => image.group === "Complete layout");
         const portfolioPages = gallery.filter((image) => image.group === "Portfolio pages");
         const stageNav = storyStages.map(([title], index) => `<button type="button" data-fraga-stage-index="${index}" aria-pressed="${index === 0}"><span>${String(index + 1).padStart(2, "0")}</span>${esc(title)}</button>`).join("");
-        const stageMarkers = storyStages.map((_, index) => `<span class="fraga-scroll-marker" data-fraga-marker="${index}" style="--marker-position:${[5, 20, 36, 53, 70, 88][index]}%" aria-hidden="true"></span>`).join("");
+        const stageMarkers = storyStages.map((_, index) => `<span class="fraga-scroll-marker" data-fraga-marker="${index}" style="--marker-position:${[2, 21, 44, 68, 87, 97][index]}%" aria-hidden="true"></span>`).join("");
         const shootGroups = [...new Set(gallery.filter((image) => image.group?.startsWith("Lookbook / ")).map((image) => image.group))];
         const shootPanels = shootGroups.map((group, index) => {
           const photos = gallery.filter((image) => image.group === group);
@@ -179,11 +218,13 @@
         return;
       }
       const groups = [...new Set(gallery.map((image) => image.group || "Selected work"))];
+      const textile = project === "textile-surface";
+      const graphics = project === "visual-communication";
       grid.innerHTML = groups.map((group) => {
         const items = gallery.map((image, index) => ({ ...image, index })).filter((image) => (image.group || "Selected work") === group);
         if (project === "technical-development") items.sort((a, b) => String(a.label).localeCompare(String(b.label), undefined, { numeric: true, sensitivity: "base" }));
         const slug = groupSlug(group);
-        const styleSections = ["garment-design", "textile-surface"].includes(project) && ["Denims & Hypertwills", "Modest wear", "Streetwear", "Appliques", "Embroidery", "Textile Repeat Patterns"].includes(group);
+        const styleSections = ["garment-design", "textile-surface"].includes(project) && ["Denims & Hypertwills", "Modest wear", "Streetwear", "Appliques", "Embroidery", "Textile Repeat Patterns", "Surface Prints"].includes(group);
         const styleKey = (image) => {
           const parts = String(image.label || "").split(" / ").map((part) => part.trim()).filter(Boolean);
           if (parts[0] === group) parts.shift();
@@ -203,7 +244,7 @@
           const tileSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && !image.src.includes("source-pdf-pages/") && image.src.toLowerCase().endsWith(".jpg")
             ? image.src.replace("assets/work/technical-development/", "assets/work/technical-development/cutouts/").replace(/\.jpg$/i, ".png")
             : image.src;
-          const caption = project === "technical-development"
+          const caption = project === "garment-design" ? label.split(" / ").at(-1) : project === "technical-development"
             ? ""
             : (["garment-design", "textile-surface", "visual-communication"].includes(project) ? label.replace(`${group} / `, "") : label);
           const modifiers = [];
@@ -214,11 +255,29 @@
           if (project === "neuromagination" && image.index === 8) modifiers.push("gallery-tile--lineup");
           if (project === "fragaligence" && group === "Portfolio pages") modifiers.push("gallery-tile--portfolio-page");
           if (project === "technical-development" && image.src.includes("source-pdf-pages/")) modifiers.push("gallery-tile--source-pdf");
+          if (project === "garment-design") modifiers.push("apparel-product-tile");
+          const neutralBackdrop = textile || project === "technical-development" || (graphics && group === "other Technical CADs");
+          const imageClasses = [
+            window.APPAREL_WHITE_BACKDROPS?.has(image.src) ? "apparel-white-backdrop" : "",
+            neutralBackdrop ? "neutral-backdrop-candidate" : ""
+          ].filter(Boolean).join(" ");
+          const imageClass = imageClasses ? ` class="${imageClasses}"` : "";
           const loading = image.index === 0 ? "eager" : "lazy";
           const inlineStyle = project === "technical-development"
             ? `--reveal-index:${localIndex % 18};--masonry-rotate:${masonryRotations[localIndex % masonryRotations.length]}deg`
             : `--reveal-index:${image.index % 12}`;
-          return `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="${inlineStyle}" data-image-index="${image.index}" aria-haspopup="dialog" aria-label="View ${esc(label)}"><span class="gallery-image"><img src="${esc(tileSrc)}" alt="${esc(label)}" loading="${loading}" decoding="async"></span>${caption ? `<span class="gallery-caption">${esc(caption)}</span>` : ""}</button>`;
+          const aspectAttribute = image.aspectRatio ? ` data-aspect-ratio="${Number(image.aspectRatio)}"` : "";
+          const photo = `<img${imageClass} src="${esc(tileSrc)}" alt="${esc(label)}"${aspectAttribute} loading="${loading}" decoding="async">`;
+          const art = group === "Pure Xpressions campaign"
+            ? `<picture><source media="${campaignMedia}" srcset="${campaignLandscape}">${photo}</picture>`
+            : photo;
+          const tile = `<button type="button" class="gallery-tile ${modifiers.join(" ")}" data-reveal style="${inlineStyle}" data-image-index="${image.index}" aria-haspopup="dialog" aria-label="View ${esc(label)}"><span class="gallery-image">${art}</span>${caption && !graphics ? `<span class="gallery-caption">${esc(caption)}</span>` : ""}</button>`;
+          if (!graphics) return tile;
+          const parts = label.split(" / ").filter(Boolean);
+          const title = parts.at(-1) || group;
+          const context = parts.slice(1, -1).join(" · ");
+          const topic = groupDescriptions[group] ? `${group} · ${groupDescriptions[group]}` : group;
+          return `<article class="graphic-stack-card"><div class="graphic-stack-topic">${esc(group)}</div><div class="graphic-stack-caption"><h4>${esc(title)}</h4><p>${esc(context ? `${context} · ${topic}` : topic)}</p></div>${tile}</article>`;
         };
         const styles = [...new Set(items.map(styleKey))];
         if (project === "textile-surface" && group === "Appliques") {
@@ -228,11 +287,14 @@
         const tiles = styleSections
           ? styles.map((style) => {
               const styleItems = items.filter((image) => styleKey(image) === style);
-              return `<section class="gallery-style"><h4>${esc(style)}</h4><div class="gallery-style-grid">${styleItems.map(renderTile).join("")}</div></section>`;
+              const note = project === "garment-design" ? window.APPAREL_STYLE_NOTES?.[groupSlug(`${group} / ${style}`)] : null;
+              const title = note?.title || style;
+              return `<section class="gallery-style" data-style="${esc(groupSlug(style))}"${project === "garment-design" ? " data-reveal" : ""}><h4>${esc(title)}</h4>${note ? `<p class="apparel-style-note">${esc(note.features)}</p>` : ""}<div class="gallery-style-grid">${styleItems.map(renderTile).join("")}</div></section>`;
             }).join("")
           : items.map(renderTile).join("");
         const description = groupDescriptions[group];
-        return `<section class="gallery-section gallery-section--${slug}"><header class="gallery-section-head" data-reveal><span>${String(groups.indexOf(group) + 1).padStart(2, "0")} / ${String(groups.length).padStart(2, "0")}</span><div><h3>${esc(group)}</h3>${description ? `<p>${esc(description)}</p>` : ""}</div></header><div class="gallery-section-grid ${styleSections ? "gallery-section-grid--styles" : ""}">${tiles}</div></section>`;
+        const heading = project === "technical-development" && group === "Pants" ? "Jeans and Pants CAD Drawings" : group;
+        return `<section class="gallery-section gallery-section--${slug}"><header class="gallery-section-head" data-reveal><span>${String(groups.indexOf(group) + 1).padStart(2, "0")} / ${String(groups.length).padStart(2, "0")}</span><div><h3>${esc(heading)}</h3>${description ? `<p>${esc(description)}</p>` : ""}</div></header>${textile ? '<div class="textile-rail-window">' : ""}<div class="gallery-section-grid ${styleSections ? "gallery-section-grid--styles" : ""}${textile ? " textile-rail" : ""}">${tiles}</div>${textile ? "</div>" : ""}</section>`;
       }).join("");
     }
     function initFragaContentSwitch() {
@@ -264,14 +326,230 @@
       markers.forEach((marker) => fragaStageObserver.observe(marker));
     }
     renderGallery();
+    if (project === "visual-communication") {
+      const stack = document.createElement("div");
+      stack.className = "graphic-card-stack";
+      grid.querySelectorAll(".gallery-section").forEach(section => {
+        const cards = section.querySelectorAll(".graphic-stack-card");
+        cards[0]?.prepend(section.querySelector(".gallery-section-head"));
+        cards.forEach(card => stack.append(card));
+      });
+      grid.replaceChildren(stack);
+    }
     projectDialog.dataset.project = project;
+    const closeProject = $("[data-close-project]", projectDialog);
+    const returnLabel = data.professional.some((item) => item.id === project) ? "Back to professional work" : "Back to academic works";
+    closeProject.setAttribute("aria-label", returnLabel);
+    closeProject.lastChild.textContent = " " + returnLabel;
     projectDialog.scrollTop = 0;
     projectDialog.showModal();
     document.body.classList.add("dialog-open");
     window.initPortfolioReveals?.();
     initFragaContentSwitch();
+    if (project === "textile-surface") stopTextileMotion = initTextileMotion();
     projectHistoryEntry = true;
     if (!fromHistory) history.pushState({ ...history.state, portfolioOverlay: "project", project }, "", location.href);
+  }
+  function initTextileMotion() {
+    const gallery = projectContent.querySelector(".project-gallery");
+    const sections = [...gallery.querySelectorAll(".gallery-section")];
+    const slides = [];
+    for (const section of sections) {
+      const heading = section.querySelector("h3").textContent;
+      const description = section.querySelector(".gallery-section-head p")?.textContent || "";
+      for (const tile of section.querySelectorAll(".gallery-tile")) slides.push({tile, heading, description, ratio:Number(tile.querySelector("img")?.dataset.aspectRatio) || 1});
+    }
+    if (!slides.length) return () => {};
+    gallery.innerHTML = `<div class="textile-story"><div class="textile-stage">
+      <header><h3></h3><p></p></header><div class="textile-window"><div class="textile-track"></div></div>
+      <div class="textile-controls"><button type="button" aria-label="Previous textile image">‹</button><span></span><button type="button" aria-label="Next textile image">›</button></div>
+      </div></div>`;
+    const story = gallery.firstElementChild;
+    const stage = story.firstElementChild;
+    const track = stage.querySelector(".textile-track");
+    const [previous, next] = stage.querySelectorAll(".textile-controls button");
+    slides.forEach(({tile}) => {tile.removeAttribute("data-reveal");track.append(tile);});
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const windowEl = stage.querySelector(".textile-window");
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    if (!gsap || !ScrollTrigger) {
+      story.classList.add("textile-story--fallback");
+      let active = -1;
+      let frame = 0;
+      let travel = 0;
+      let slideOffsets = [];
+      let resizeTimer = 0;
+      const layout = () => {
+        const viewportWidth = windowEl.clientWidth;
+        const imageHeight = Math.max(150, windowEl.clientHeight - 36);
+        const gap = Math.max(12, Math.min(24, viewportWidth * .018));
+        let cursor = 0;
+        slideOffsets = [];
+        track.style.gap = `${gap}px`;
+        slides.forEach(({tile, ratio}) => {
+          const slideWidth = Math.max(190, Math.min(ratio * imageHeight, viewportWidth * .84, 940));
+          slideOffsets.push(cursor);
+          tile.style.flex = `0 0 ${slideWidth}px`;
+          tile.style.width = `${slideWidth}px`;
+          cursor += slideWidth + gap;
+        });
+        travel = slideOffsets.at(-1) || 0;
+        track.style.width = `${travel + viewportWidth}px`;
+        story.style.height = `${stage.offsetHeight + travel}px`;
+      };
+      const setActive = (index) => {
+        if (index === active) return;
+        active = index;
+        stage.querySelector("h3").textContent = slides[index].heading;
+        stage.querySelector("header p").textContent = slides[index].description;
+        stage.querySelector(".textile-controls span").textContent = `${index + 1} / ${slides.length}`;
+        slides.forEach(({tile}, i) => { tile.inert = i !== index; });
+        previous.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+      };
+      const paint = () => {
+        frame = 0;
+        const storyTop = projectDialog.scrollTop + story.getBoundingClientRect().top - projectDialog.getBoundingClientRect().top;
+        const start = storyTop - 64;
+        const distance = Math.max(0, Math.min(travel, projectDialog.scrollTop - start));
+        track.style.transform = `translate3d(${-distance}px,0,0)`;
+        let index = 0;
+        for (let i = 1; i < slideOffsets.length; i++) {
+          if (distance < slideOffsets[i]) break;
+          index = i;
+        }
+        setActive(index);
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+      const resize = () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => { layout(); schedule(); }, 180);
+      };
+      const go = (index) => {
+        const target = Math.max(0, Math.min(slides.length - 1, index));
+        const storyTop = projectDialog.scrollTop + story.getBoundingClientRect().top - projectDialog.getBoundingClientRect().top;
+        projectDialog.scrollTo({top: storyTop - 64 + slideOffsets[target], behavior: reduced.matches ? "instant" : "smooth"});
+      };
+      previous.onclick = () => go(active - 1);
+      next.onclick = () => go(active + 1);
+      layout();
+      setActive(0);
+      projectDialog.addEventListener("scroll", schedule, {passive:true});
+      reduced.addEventListener("change", schedule);
+      window.addEventListener("resize", resize, {passive:true});
+      window.visualViewport?.addEventListener("resize", resize, {passive:true});
+      return () => {
+        clearTimeout(resizeTimer);
+        cancelAnimationFrame(frame);
+        projectDialog.removeEventListener("scroll", schedule);
+        reduced.removeEventListener("change", schedule);
+        window.removeEventListener("resize", resize);
+        window.visualViewport?.removeEventListener("resize", resize);
+      };
+    }
+    gsap.registerPlugin(ScrollTrigger);
+    let active = -1;
+    let trigger;
+    let currentIndex = 0;
+    let isNavigating = false;
+    let travel = 0;
+    let slideOffsets = [];
+    const paint = (distance) => {
+      const clamped = gsap.utils.clamp(0, travel, distance);
+      gsap.set(track, {x: -clamped, force3D: true});
+      let index = 0;
+      for (let i = 1; i < slideOffsets.length; i++) {
+        if (clamped < slideOffsets[i]) break;
+        index = i;
+      }
+      currentIndex = index;
+      if (index === active) return;
+      active = index;
+      const heading = stage.querySelector("h3");
+      const description = stage.querySelector("header p");
+      heading.textContent = slides[index].heading;
+      description.textContent = slides[index].description;
+      if (!reduced.matches) {
+        gsap.fromTo([heading, description], {opacity: .35, y: 6}, {opacity: 1, y: 0, duration: .28, stagger: .04, overwrite: true});
+      }
+      stage.querySelector(".textile-controls span").textContent = `${index + 1} / ${slides.length}`;
+      slides.forEach(({tile}, i) => { tile.inert = i !== index; });
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    };
+    paint(0);
+    const layoutSlides = () => {
+      const viewportWidth = windowEl.clientWidth;
+      const imageHeight = Math.max(150, windowEl.clientHeight - 36);
+      const gap = Math.max(12, Math.min(24, viewportWidth * .018));
+      let cursor = 0;
+      slideOffsets = [];
+      track.style.gap = `${gap}px`;
+      slides.forEach(({tile, ratio}) => {
+        const slideWidth = Math.max(190, Math.min(ratio * imageHeight, viewportWidth * .84, 940));
+        slideOffsets.push(cursor);
+        tile.style.flex = `0 0 ${slideWidth}px`;
+        tile.style.width = `${slideWidth}px`;
+        cursor += slideWidth + gap;
+      });
+      travel = Math.max(0, (slideOffsets.at(-1) || 0));
+      track.style.width = `${travel + viewportWidth}px`;
+    };
+    const makeTrigger = (preserveIndex = false) => {
+      const keepIndex = preserveIndex ? currentIndex : 0;
+      trigger?.kill();
+      layoutSlides();
+      story.style.height = `${stage.offsetHeight}px`;
+      gsap.set(track, {x: 0, force3D: true});
+      if (!travel) { paint(0); return; }
+      trigger = ScrollTrigger.create({
+        trigger: story,
+        scroller: projectDialog,
+        pin: stage,
+        start: "top top+=64",
+        end: () => `+=${travel}`,
+        scrub: reduced.matches ? true : .45,
+        invalidateOnRefresh: true,
+        onUpdate: self => paint(self.progress * travel),
+        onRefresh: self => paint(self.progress * travel)
+      });
+      if (keepIndex > 0) projectDialog.scrollTop = trigger.start + slideOffsets[keepIndex];
+      else { projectDialog.scrollTop = 0; paint(0); }
+    };
+    const navigate = (index) => {
+      const target = gsap.utils.clamp(0, slides.length - 1, index);
+      if (!trigger || isNavigating) return;
+      isNavigating = true;
+      const destination = trigger.start + slideOffsets[target];
+      projectDialog.scrollTo({top: destination, behavior: reduced.matches ? "instant" : "smooth"});
+      if (!reduced.matches) gsap.delayedCall(.9, () => { isNavigating = false; });
+      else isNavigating = false;
+    };
+    previous.onclick = () => navigate(currentIndex - 1);
+    next.onclick = () => navigate(currentIndex + 1);
+    let resizeTimer = 0;
+    const resize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => makeTrigger(true), 180);
+    };
+    window.addEventListener("resize", resize, {passive:true});
+    window.visualViewport?.addEventListener("resize", resize, {passive:true});
+    reduced.addEventListener("change", resize);
+    makeTrigger();
+    return () => {
+      clearTimeout(resizeTimer);
+      trigger?.kill();
+      window.removeEventListener("resize", resize);
+      window.visualViewport?.removeEventListener("resize", resize);
+      reduced.removeEventListener("change", resize);
+    };
+    return () => {
+      resizeObserver?.disconnect();
+      reduced.removeEventListener("change", makeTrigger);
+      trigger?.kill();
+      gsap.killTweensOf([track, stage]);
+    };
   }
   function closeDialog(dialog) {
     if (dialog.open) dialog.close();
@@ -286,18 +564,121 @@
     if (lightboxHistoryEntry) history.back();
     else closeDialog(lightbox);
   }
+  const apparelCutouts = new Map();
+
+  function createApparelCutout(image, knownWhiteBackdrop) {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.min(96, image.naturalWidth);
+    canvas.height = Math.min(96, image.naturalHeight);
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) return null;
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    let { width, height } = canvas;
+    let pixels = context.getImageData(0, 0, width, height).data;
+    const isWhite = (offset, minimum) => {
+      const low = Math.min(pixels[offset], pixels[offset + 1], pixels[offset + 2]);
+      const high = Math.max(pixels[offset], pixels[offset + 1], pixels[offset + 2]);
+      return pixels[offset + 3] === 255 && low >= minimum && high - low <= 14;
+    };
+    const neutralBorder = [];
+    let white = 0;
+    for (let step = 0; step < 32; step++) {
+        const x = Math.round(step * (width - 1) / 31);
+        const y = Math.round(step * (height - 1) / 31);
+        for (const index of [x, (height - 1) * width + x, y * width, y * width + width - 1]) {
+          const offset = index * 4;
+          if (isWhite(offset, 241)) white++;
+          if (isWhite(offset, 225)) neutralBorder.push(Math.min(pixels[offset], pixels[offset + 1], pixels[offset + 2]));
+        }
+      }
+    if (!knownWhiteBackdrop && white < 116) return null;
+    neutralBorder.sort((a, b) => a - b);
+    const median = neutralBorder[Math.floor(neutralBorder.length / 2)] ?? 250;
+    const backgroundFloor = Math.max(225, Math.min(242, median - 12));
+
+    canvas.width = width = image.naturalWidth;
+    canvas.height = height = image.naturalHeight;
+    context.drawImage(image, 0, 0);
+    const frame = context.getImageData(0, 0, width, height);
+    pixels = frame.data;
+    // Flood from the perimeter so highlights enclosed by the garment stay intact.
+    const pending = new Uint32Array(width * height);
+    let read = 0;
+    let write = 0;
+    function visit(index) {
+      if (!isWhite(index * 4, backgroundFloor)) return;
+      pixels[index * 4 + 3] = 0;
+      pending[write++] = index;
+    }
+    for (let x = 0; x < width; x++) {
+      visit(x);
+      visit((height - 1) * width + x);
+    }
+    for (let y = 0; y < height; y++) {
+      visit(y * width);
+      visit(y * width + width - 1);
+    }
+    while (read < write) {
+      const index = pending[read++];
+      const x = index % width;
+      if (x > 0) visit(index - 1);
+      if (x < width - 1) visit(index + 1);
+      if (index >= width) visit(index - width);
+      if (index < width * (height - 1)) visit(index + width);
+    }
+    if (!write) return null;
+    context.putImageData(frame, 0, 0);
+    return new Promise((resolve) => {
+      canvas.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), "image/webp", .94);
+    });
+  }
+
+  async function prepareApparelImage(image) {
+    if (!image.naturalWidth || image.src.startsWith("blob:")) return;
+    const source = image.src;
+    try {
+      if (!apparelCutouts.has(source)) {
+        const pocketSample = /textile-surface\/embroidery-pocket-embroideries-closeup-sample\.jpg$/.test(source);
+        apparelCutouts.set(source, createApparelCutout(image, pocketSample || image.classList.contains("apparel-white-backdrop")));
+      }
+      const cutout = await apparelCutouts.get(source);
+      if (cutout && image.src === source && image.isConnected) {
+        image.classList.remove("apparel-white-backdrop");
+        image.src = cutout;
+      }
+    } catch {
+      // File previews may restrict canvas access. Use the original image and CSS fallback.
+    }
+  }
+  projectContent.addEventListener("load", (event) => {
+    if (event.target.matches?.(".apparel-product-tile img, img.neutral-backdrop-candidate")) prepareApparelImage(event.target);
+  }, true);
+
   function showImage(index, fromHistory = false) {
     if (!gallery.length) return;
     const requestedIndex = Number.isFinite(Number(index)) ? Number(index) : 0;
     activeIndex = (requestedIndex + gallery.length) % gallery.length;
     const image = gallery[activeIndex];
-    const lightboxSrc = project === "technical-development" && image.src.includes("assets/work/technical-development/") && !image.src.includes("source-pdf-pages/") && image.src.toLowerCase().endsWith(".jpg")
+    const project = projectDialog.dataset.project;
+    lightbox.dataset.project = project;
+    const lightboxSrc = image.group === "Pure Xpressions campaign" && matchMedia(campaignMedia).matches
+      ? campaignLandscape
+      : project === "technical-development" && image.src.includes("assets/work/technical-development/") && !image.src.includes("source-pdf-pages/") && image.src.toLowerCase().endsWith(".jpg")
       ? image.src.replace("assets/work/technical-development/", "assets/work/technical-development/cutouts/").replace(/\.jpg$/i, ".png")
       : image.src;
     const lightboxImage = $("#lightboxImage");
-    lightboxImage.classList.remove("is-zoomed", "is-changing");
+    setImageZoom(false);
+    lightboxImage.classList.remove("is-changing");
     lightboxImage.alt = image.label;
     lightboxImage.classList.toggle("lightbox-image--technical", project === "technical-development" && image.src.includes("source-pdf-pages/"));
+    lightboxImage.onerror = lightboxSrc !== image.src ? () => {
+      lightboxImage.onerror = null;
+      lightboxImage.src = image.src;
+    } : null;
+    lightboxImage.classList.toggle("apparel-white-backdrop", Boolean(window.APPAREL_WHITE_BACKDROPS?.has(image.src)));
+    const neutralBackdrop = project === "textile-surface" || (project === "visual-communication" && image.group === "other Technical CADs");
+    lightbox.classList.toggle("lightbox--neutral-art", neutralBackdrop);
+    lightboxImage.onload = project === "garment-design" || project === "technical-development" || neutralBackdrop ? () => prepareApparelImage(lightboxImage) : null;
     lightboxImage.src = lightboxSrc;
     requestAnimationFrame(() => {
       lightboxImage.classList.add("is-changing");
@@ -332,6 +713,8 @@
   projectDialog.addEventListener("cancel", (event) => { event.preventDefault(); dismissProject(); });
   projectDialog.addEventListener("click", (event) => { if (event.target === projectDialog) dismissProject(); });
   projectDialog.addEventListener("close", () => {
+    stopTextileMotion();
+    stopTextileMotion = () => {};
     projectHistoryEntry = false;
     document.body.classList.remove("dialog-open");
     if (contactAfterProjectClose) {
@@ -343,10 +726,22 @@
   lightbox.addEventListener("cancel", (event) => { event.preventDefault(); dismissLightbox(); });
   $(".lightbox-prev").addEventListener("click", () => showImage(activeIndex - 1));
   $(".lightbox-next").addEventListener("click", () => showImage(activeIndex + 1));
-  $("#lightboxImage").addEventListener("click", (event) => {
-    event.preventDefault();
-    event.currentTarget.classList.toggle("is-zoomed");
-  });
+  function setImageZoom(zoomed) {
+    const image = $("#lightboxImage");
+    const control = $("#lightboxZoom");
+    if (zoomed) {
+      const width = Math.max(image.clientWidth * 1.5, Math.min(1800, image.naturalWidth));
+      image.style.setProperty("--lightbox-zoom-width", `${width}px`);
+    }
+    image.classList.toggle("is-zoomed", zoomed);
+    control.setAttribute("aria-pressed", String(zoomed));
+    image.parentElement.scrollTo(0, 0);
+  }
+  function toggleImageZoom() {
+    setImageZoom(!$("#lightboxImage").classList.contains("is-zoomed"));
+  }
+  $("#lightboxZoom").addEventListener("click", toggleImageZoom);
+  $("#lightboxImage").addEventListener("click", toggleImageZoom);
   let lightboxTouchX = null;
   lightbox.addEventListener("touchstart", (event) => { lightboxTouchX = event.touches[0]?.clientX ?? null; }, { passive: true });
   lightbox.addEventListener("touchend", (event) => {
@@ -354,13 +749,19 @@
     const endX = event.changedTouches[0]?.clientX ?? lightboxTouchX;
     const delta = endX - lightboxTouchX;
     lightboxTouchX = null;
-    if (Math.abs(delta) > 48) showImage(activeIndex + (delta < 0 ? 1 : -1));
+    if (Math.abs(delta) > 48 && !$("#lightboxImage").classList.contains("is-zoomed")) showImage(activeIndex + (delta < 0 ? 1 : -1));
   }, { passive: true });
   lightbox.addEventListener("click", (event) => { if (event.target === lightbox) dismissLightbox(); });
   lightbox.addEventListener("close", () => { lightboxHistoryEntry = false; });
   window.addEventListener("popstate", (event) => {
     const restoredView = event.state?.portfolioView || viewFromHash();
     if (restoredView !== activePageView) restorePageView(restoredView, { remember: true, restoreScroll: true });
+    else if (!event.state?.portfolioOverlay && !projectDialog.open) {
+      updateWorkFilters(location.hash.slice(1));
+      window.initPortfolioReveals?.();
+      if (activePageView === "research") scheduleResearchFocus();
+      initWorksSprings();
+    }
     const overlay = event.state?.portfolioOverlay;
     if (lightbox.open && overlay !== "lightbox") {
       lightboxHistoryEntry = false;
@@ -371,7 +772,7 @@
       closeDialog(projectDialog);
       return;
     }
-    if (!projectDialog.open && overlay === "project") {
+    if (!projectDialog.open && (overlay === "project" || overlay === "lightbox")) {
       const trigger = document.querySelector(`[data-project="${CSS.escape(event.state.project)}"], [data-professional="${CSS.escape(event.state.project)}"]`);
       if (trigger) openProject(event.state.project, trigger, true);
     }
@@ -386,6 +787,82 @@
   const navLinks = [...nav.querySelectorAll("a[href^='#']")];
   const pageViews = new Map([...document.querySelectorAll("[data-page-view]")].map((view) => [view.dataset.pageView, view]));
   const viewHashes = { home: "top", academic: "work", professional: "practice", research: "research", about: "about", contact: "contact" };
+  const academicFilters = [
+    ["work", "All"], ["work-creative", "Creative and Design Projects"], ["work-studies", "Research and Academic Studies"]
+  ];
+  const researchCategories = [
+    { hash: "research-art", label: "Art and Visual Culture Research", category: "Art & visual culture" },
+    { hash: "research-branding", label: "Branding and Marketing Research", category: "Branding & marketing research" },
+    { hash: "research-fashion", label: "Fashion and Design Research", category: "Fashion & design research" }
+  ];
+  const professionalFilters = [
+    ["practice", "All"],
+    ["practice-technical-development", "Apparel CAD and Technical Development"],
+    ["practice-garment-design", "Apparel Design"],
+    ["practice-visual-communication", "Graphic Design and Visual Communication"],
+    ["practice-textile-surface", "Textile and Surface Design"]
+  ];
+  const researchFilters = [["research", "All"], ...researchCategories.map(({ hash, label }) => [hash, label])];
+  const workFilterGroups = [
+    [$("#academicFilters"), academicFilters, "academic"],
+    [$("#professionalFilters"), professionalFilters, "professional"],
+    [$("#researchFilters"), researchFilters, "research"]
+  ];
+  const filterRoutes = new Map();
+  workFilterGroups.forEach(([container, filters, view]) => {
+    container.innerHTML = filters.map(([hash, label]) => {
+      filterRoutes.set(hash, view);
+      return `<a href="#${hash}" data-view-target="${view}">${esc(label)}</a>`;
+    }).join("");
+  });
+  $("#researchCategoryCards").innerHTML = researchCategories.map(({ hash, label, category }) => {
+    const reports = data.reports.filter((report) => report.category === category);
+    return `<a class="work-card work-card--reference-cover" href="#${hash}" data-view-target="research" data-reveal>
+      <span class="work-card-visual"><img src="${esc(reports[0].cover)}" alt="" loading="lazy"></span>
+      <h4>${esc(label)}</h4><p>${reports.length} ${reports.length === 1 ? "report" : "reports"}</p>
+    </a>`;
+  }).join("");
+
+  const lookbook = document.createElement("a");
+  lookbook.className = "work-card work-card--reference-cover research-lookbook-card";
+  lookbook.href = "https://heyzine.com/flip-book/e895ae4bf4.html";
+  lookbook.target = "_blank";
+  lookbook.rel = "noopener";
+  lookbook.setAttribute("data-reveal", "");
+  lookbook.innerHTML = '<span class="work-card-visual"><img src="assets/images/fragaligence/looks/acceptance-02.jpg" alt="" loading="lazy"></span><h4>Fragaligence Lookbook</h4>';
+  function updateWorkFilters(hash) {
+    workFilterGroups.forEach(([container, filters]) => {
+      const selected = filters.some(([key]) => key === hash) ? hash : filters[0][0];
+      container.querySelectorAll("a").forEach((link) => {
+        if (link.hash === `#${selected}`) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+    });
+    $("#creativeProjects").hidden = hash === "work-studies";
+    $("#academicResearchCategories").hidden = hash === "work-creative";
+    const lookbookHost = filterRoutes.get(hash) === "research" ? $("#researchLookbook") : $("#researchCategoryCards");
+    if (lookbook.parentElement !== lookbookHost) lookbookHost.append(lookbook);
+    const professionalId = hash.startsWith("practice-") ? hash.slice("practice-".length) : "";
+    professional.querySelectorAll("[data-professional]").forEach((card) => {
+      card.hidden = Boolean(professionalId && card.dataset.professional !== professionalId);
+    });
+    const category = researchCategories.find((entry) => entry.hash === hash);
+    researchItems.forEach((item) => {
+      item.hidden = Boolean(category && item.dataset.researchCategory !== category.category);
+    });
+    researchTotal.textContent = String(researchItems.filter((item) => !item.hidden).length).padStart(2, "0");
+    activeResearch = null;
+    document.querySelectorAll(".work-index").forEach((index) => {
+      const cards = [...index.querySelectorAll(".work-card, .practice-card")]
+        .filter((card) => !card.closest("[hidden]"));
+      index.querySelector(".work-filters").style.setProperty("--index-rows", String(Math.max(1, Math.ceil(cards.length / 2))));
+      cards.forEach((card, position) => {
+        card.toggleAttribute("data-index-offset", position % 2 === 1);
+        card.style.setProperty("--card-column", position % 2 ? "3" : "1");
+        card.style.setProperty("--card-row", String(Math.floor(position / 2) + 1));
+      });
+    });
+  }
   const hashViews = Object.fromEntries(Object.entries(viewHashes).map(([view, hash]) => [hash, view]));
   const siteFooter = $(".site-footer");
   let activePageView = "home";
@@ -395,7 +872,7 @@
     ["research", "#work"], ["about", "#about"], ["contact", "#contact"]
   ].map(([id, href]) => ({ section: document.getElementById(id), link: navLinks.find((item) => item.getAttribute("href") === href) })).filter(({ section, link }) => section && link);
   let navFrame = 0;
-  const viewFromHash = () => hashViews[location.hash.slice(1)] || "home";
+  const viewFromHash = () => filterRoutes.get(location.hash.slice(1)) || hashViews[location.hash.slice(1)] || "home";
   const updateActiveNav = () => {
     const activeHref = activePageView === "home" ? null : activePageView === "academic" || activePageView === "research" ? "#work" : activePageView === "professional" ? "#practice" : activePageView === "about" ? "#about" : "#contact";
     const scrolled = activePageView === "home" ? homeNavSections.filter(({ section }) => section.getBoundingClientRect().top <= window.innerHeight * 0.4).at(-1)?.link : null;
@@ -414,19 +891,137 @@
     siteFooter.hidden = activePageView !== "home" && activePageView !== "contact";
     document.body.dataset.pageView = activePageView;
     updateActiveNav();
+    updateWorkFilters(location.hash.slice(1));
     window.scrollTo({ top: restoreScroll ? viewScrollPositions.get(activePageView) || 0 : 0, behavior: "instant" });
     window.initPortfolioReveals?.();
     if (activePageView === "research") requestAnimationFrame(scheduleResearchFocus);
+    initWorksSprings();
   }
-  function navigatePageView(view, replace = false) {
+  const navigationMotion = {
+    academic: [".work-index", 12, 0],
+    professional: [".work-index", 12, 0],
+    research: [".research-heading", 10, 0],
+    about: [".about-copy", 0, -16],
+    contact: [".contact-inner", 20, 0]
+  };
+  const navigationSpringControls = new WeakMap();
+  function animateNavigation(view, filterChange) {
+    if (view === "home") return;
+    const root = pageViews.get(view);
+    const [selector, y, x] = navigationMotion[view] || [".work-index", 12, 0];
+    const targets = filterChange
+      ? [root.querySelector('.work-filters a[aria-current="page"]')].filter(Boolean)
+      : [$(selector, root)].filter(Boolean);
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.Motion;
+    targets.forEach((target, index) => {
+      navigationSpringControls.get(target)?.stop();
+      if (!reduced && motion?.animate) {
+        const offsetY = filterChange ? 8 : y;
+        const properties = {opacity:[.001,1], y:[offsetY,0], ...(x ? {x:[x,0]} : {}), ...(view === "contact" ? {scale:[.99,1]} : {})};
+        navigationSpringControls.set(target, motion.animate(target, properties, {type:"spring", stiffness:150, damping:30, delay:Math.min(index*.045,.18)}));
+      } else {
+        const fade = target.animate([{opacity:.35},{opacity:1}], {duration:220, delay:Math.min(index*20,80), easing:"ease-out", fill:"both"});
+        fade.id = "portfolio-navigation";
+      }
+    });
+  }
+  const worksMotionSetup = new WeakSet();
+  const worksMotionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+  const worksHoverQuery = matchMedia("(hover: hover) and (pointer: fine)");
+
+  function initWorksSprings() {
+    const motion = window.Motion;
+    if (!motion?.animate || !motion.inView) return;
+    const viewport = { amount: "some", margin: "0px 0px -80px 0px" };
+    const spring = (stiffness, damping, delay = 0) => ({ type: "spring", stiffness, damping, delay });
+    const enter = (element, y, transition) => motion.animate(element, { opacity: [.001, 1], y: [y, 0] }, transition);
+    const animateTabs = (element) => {
+      element.classList.add("works-motion-tabs");
+      const fade = () => element.animate([{opacity:.2},{opacity:1}], {duration:220, fill:"both", easing:"ease-out"});
+      if (worksMotionQuery.matches) { if (worksMotionSetup.has(element)) fade(); else worksMotionSetup.add(element); return; }
+      if (!element.getClientRects().length) {
+        if (!worksMotionSetup.has(element)) {
+          worksMotionSetup.add(element);
+          const stop = motion.inView(element, () => { enter(element, 40, spring(150, 30, .1)); stop(); });
+        }
+        return;
+      }
+      enter(element, 40, spring(150, 30, .1));
+    };
+    document.querySelectorAll("#siteNav, .work-filters").forEach((tabs) => {
+      if (!tabs.closest("[hidden]")) animateTabs(tabs);
+    });
+    document.querySelectorAll(".work-index :is(.work-card, .practice-card)").forEach((card) => {
+      if (!card.getClientRects().length || card.closest("[hidden]")) return;
+      card.removeAttribute("data-reveal");
+      card.classList.add("works-motion-card");
+      const frame = card.querySelector(".work-card-visual, .practice-visual");
+      const image = frame?.querySelector("img");
+      const title = card.querySelector("h3, h4");
+      const meta = card.querySelector(".work-card-meta");
+      if (!frame || !image) return;
+      if (worksMotionQuery.matches) {
+        card.animate([{opacity:.25},{opacity:1}], {duration:240, fill:"both", easing:"ease-out"});
+        return;
+      }
+      const firstSetup = !worksMotionSetup.has(card);
+      if (firstSetup) worksMotionSetup.add(card);
+
+      const words = [];
+      if (title && firstSetup) {
+        const text = title.textContent;
+        title.replaceChildren(...text.split(/(\s+)/).map((part) => {
+          if (!part.trim()) return document.createTextNode(part);
+          const word = document.createElement("span");
+          word.className = "works-motion-word";
+          word.textContent = part;
+          words.push(word);
+          return word;
+        }));
+      }
+      enter(card, 80, spring(150, 30));
+      frame.style.clipPath = "inset(0% 0% 100% 0%)";
+      words.forEach((word) => { word.style.opacity = ".001"; });
+      if (meta) meta.style.opacity = ".001";
+      const reveal = () => {
+        if (worksMotionQuery.matches) {
+          frame.style.clipPath = "";
+          words.forEach((word) => { word.style.opacity = ""; });
+          if (meta) meta.style.opacity = "";
+        } else {
+          motion.animate(frame, { clipPath: ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"] }, spring(300, 60, .1));
+          words.forEach((word, index) => enter(word, 20, spring(150, 40, .1 + index * .05)));
+          if (meta) enter(meta, 20, spring(150, 30, .2));
+        }
+      };
+      if (firstSetup) {
+        const stop = motion.inView(card, () => { reveal(); stop(); }, viewport);
+      } else reveal();
+      let hoverAnimation;
+      const setHover = (active) => {
+        hoverAnimation?.stop();
+        hoverAnimation = motion.animate(image, { scale: active ? 1.3 : 1, filter: active ? "grayscale(1)" : "grayscale(0)" }, spring(300, 60));
+      };
+      if (firstSetup) {
+        card.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch" && worksHoverQuery.matches && !worksMotionQuery.matches) setHover(true);
+        });
+        card.addEventListener("pointerleave", () => { if (hoverAnimation) setHover(false); });
+      }
+    });
+  }
+
+  function navigatePageView(view, replace = false, hash = viewHashes[view]) {
     if (!pageViews.has(view)) return;
     viewScrollPositions.set(activePageView, window.scrollY);
-    const hash = viewHashes[view];
+    const filterChange = activePageView === view && location.hash !== `#${hash}`;
     const state = { ...(history.state || {}), portfolioView: view };
     const url = `${location.pathname}${location.search}#${hash}`;
     if (replace) history.replaceState(state, "", url);
     else history.pushState(state, "", url);
     restorePageView(view);
+    animateNavigation(view, filterChange);
   }
   const scheduleActiveNav = () => {
     if (navFrame) return;
@@ -438,9 +1033,9 @@
   restorePageView(viewFromHash());
   document.addEventListener("click", (event) => {
     const routeLink = event.target.closest("a[data-view-target]");
-    if (!routeLink) return;
+    if (!routeLink || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    navigatePageView(routeLink.dataset.viewTarget);
+    navigatePageView(routeLink.dataset.viewTarget, false, routeLink.hash.slice(1));
   });
   menuButton.addEventListener("click", () => { const open = menuButton.getAttribute("aria-expanded") !== "true"; menuButton.setAttribute("aria-expanded", String(open)); menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation"); nav.classList.toggle("is-open", open); });
   nav.addEventListener("click", (event) => { if (event.target.closest("a")) { menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "Open navigation"); nav.classList.remove("is-open"); } });

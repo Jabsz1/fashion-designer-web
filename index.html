@@ -13,11 +13,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Manrope:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=ordered-masonry-cad-20261206-r6">
-  <script src="hero-motion.js?v=hero-cleanup-v2" defer></script>
-  <script src="work-media.js?v=masonry-cad-20261206-r2" defer></script>
-  <script src="catalog.js?v=masonry-cad-20261206-r2" defer></script>
-  <script src="script.js?v=ordered-masonry-cad-20261206-r6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=gallery-motion-r4">
+  <script src="hero-motion.js?v=hero-cleanup-v3" defer></script>
+  <script src="work-media.js?v=textile-aspect-r1" defer></script>
+  <script src="catalog.js?v=work-index-r1" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/framer-motion-dom.js" defer></script>
+  <script src="script.js?v=section-motion-r5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,7 +75,10 @@
         <div><span class="section-kicker">PROFESSIONAL / COMMERCIAL</span><h2 id="practiceTitle">Design in practice</h2></div>
         <p>From garment concepts and production-ready artwork to textile surfaces and brand communication.</p>
       </div>
+      <div class="work-index">
+      <nav class="work-filters" id="professionalFilters" aria-label="Professional work filters"></nav>
       <div class="practice-grid" id="professionalProjects" aria-live="polite"></div>
+      </div>
     </section>
     </div>
 
@@ -82,12 +88,17 @@
         <div><span class="section-kicker">ACADEMIC / CONCEPTUAL</span><h2 id="workTitle">Academic works</h2></div>
         <p>Collections built through research, material experiments and image-making. Open a project to explore its pages and final looks.</p>
       </div>
-      <div class="featured-grid" id="featuredProjects" aria-live="polite"></div>
-      <a class="lookbook-glass" href="https://heyzine.com/flip-book/e895ae4bf4.html" target="_blank" rel="noopener">
-        <span class="lookbook-cover"><img src="assets/images/fragaligence/looks/acceptance-02.jpg" alt=""><span class="lookbook-spine" aria-hidden="true"></span></span>
-        <span class="lookbook-copy"><span class="section-kicker">A CLOSER LOOK / INTERACTIVE EDITION</span><h3 class="letter-heading">Fragaligence Lookbook</h3><span class="lookbook-description">Step inside the collection through its silhouettes, materials, emotions and final looks.</span><span class="lookbook-action">Open the interactive book <span aria-hidden="true">↗</span></span></span>
-        <span class="lookbook-qr"><img src="assets/images/fragaligence/lookbook-qr.png" alt="QR code to open the Fragaligence interactive lookbook"><span>Scan to explore</span></span>
-      </a>
+      <div class="work-index">
+      <nav class="work-filters" id="academicFilters" aria-label="Academic work filters"></nav>
+      <div id="creativeProjects">
+        <h3 class="work-group-title">Creative and Design Projects</h3>
+        <div class="featured-grid" id="featuredProjects" aria-live="polite"></div>
+      </div>
+      <div id="academicResearchCategories" class="academic-research-categories">
+        <h3 class="work-group-title">Research and Academic Studies</h3>
+        <div id="researchCategoryCards"></div>
+      </div>
+      </div>
       <a class="lookbook-glass research-entry" href="#research" data-view-target="research" aria-label="Explore the academic research archive">
         <span class="lookbook-cover"><img src="assets/reports/covers/nodes-of-emotion.jpg" alt="Cover of The Nodes of Emotion and Fashion research" loading="lazy"><span class="lookbook-spine" aria-hidden="true"></span></span>
         <span class="lookbook-copy"><span class="section-kicker">ACADEMIC / WRITTEN WORK</span><h3 class="letter-heading">Research, made visible</h3><span class="lookbook-description">Explore fashion psychology, textile practice, art history, brand identity and digital marketing research.</span><span class="lookbook-action">Explore the research archive <span aria-hidden="true">↘</span></span></span>
@@ -105,6 +116,8 @@
           <h2 id="researchTitle">Research, made visible</h2>
           <p>Studies in fashion psychology, textile practice, art history, brand identity and digital marketing.</p>
         </header>
+        <div id="researchLookbook"></div>
+        <nav class="work-filters" id="researchFilters" aria-label="Research category filters"></nav>
         <div class="research-layout">
           <aside class="research-focus-panel">
             <div class="research-current" aria-live="polite" aria-atomic="true">
@@ -121,27 +134,38 @@
     </div>
 
     <div class="page-view" id="view-about" data-page-view="about" hidden>
-    <section class="section about-section" id="about" aria-labelledby="aboutTitle">
-      <div class="about-copy">
-        <span class="section-kicker">DESIGNER / RESEARCHER</span>
-        <h2 id="aboutTitle">A practice that keeps expanding.</h2>
-        <p class="about-lead">I am Ashira Fernando, a multidisciplinary designer with a foundation in fashion design and a growing practice across apparel, graphics, textiles and digital visual communication.</p>
-        <p>My work moves between concept and production: translating briefs into collections, garment artwork, technical drawings, textile ideas and visual stories. Research into fashion psychology, consumer behaviour and marketing informs the way I think about design and the people it reaches.</p>
+    <section class="section about-section about-cv" id="about" aria-labelledby="aboutTitle">
+      <div class="cv-intro">
+        <div class="about-copy">
+          <span class="section-kicker">Multidisciplinary designer</span>
+          <h2 id="aboutTitle">Ashira Omashee Fernando</h2>
+          <p class="about-lead">Fashion Designer / Apparel CAD Artist / Graphic &amp; Textile Designer</p>
+          <p>I develop concepts, garments, technical drawings and production-ready artwork for international clients. My practice spans fashion, textiles, graphic design and digital visual communication.</p>
+          <p>My research interests in fashion psychology, consumer behaviour and marketing inform how I approach design and the people it serves.</p>
+          <p class="cv-availability"><span class="availability-dot" aria-hidden="true"></span> Open to opportunities · Remote · International · Relocation</p>
+        </div>
+        <div class="cv-portrait" aria-hidden="true" data-reveal></div>
       </div>
-      <div class="timeline">
-        <div class="timeline-block">
-          <div class="timeline-card-top"><span class="timeline-date">AUG 2025 — PRESENT</span><span class="timeline-arrow" aria-hidden="true">↗</span></div>
-          <div class="timeline-card-body"><div><h3>Apparel CAD Artist</h3><p>Private Icon Inc. · California, United States · Remote</p><small>Apparel concepts, technical drawings, tech packs, colourways, artwork and AI-assisted garment visualisation.</small></div></div>
+      <section class="cv-section" aria-labelledby="experienceTitle">
+        <h3 id="experienceTitle" data-reveal>Professional experience</h3>
+        <div class="cv-entries">
+          <article data-reveal><p class="cv-date">August 2025 – Present · Remote</p><h4>Apparel CAD Artist</h4><p>Private Icon Inc. · California, United States</p><ul><li>Develop apparel concepts, garment artwork, colourways and embellishments.</li><li>Create technical drawings, tech packs and AI-assisted garment visualisations.</li><li>Coordinate vendor revisions and maintain production documentation.</li></ul></article>
+          <article data-reveal><p class="cv-date">October 2024 – Present · Freelance / Remote</p><h4>Freelance Fashion, Technical &amp; Graphic Designer</h4><p>PeoplePerHour</p><ul><li>Design collections, garment graphics and prints for emerging brands.</li><li>Produce apparel CADs and technical packs.</li><li>Use trend and consumer research to translate client briefs into design outcomes.</li></ul></article>
         </div>
-        <div class="timeline-block">
-          <div class="timeline-card-top"><span class="timeline-date">OCT 2024 — PRESENT</span><span class="timeline-arrow" aria-hidden="true">↗</span></div>
-          <div class="timeline-card-body"><div><h3>Freelance Fashion, Technical &amp; Graphic Designer</h3><p>PeoplePerHour · Remote</p><small>Collection concepts, garment graphics, apparel CAD, technical packs and trend research.</small></div></div>
+      </section>
+      <section class="cv-section" aria-labelledby="educationTitle">
+        <h3 id="educationTitle" data-reveal>Education &amp; qualifications</h3>
+        <div class="cv-entries">
+          <article data-reveal><p class="cv-date">January 2023 – September 2025</p><h4>BA (Hons) Fashion Design</h4><p>Falmouth University via AMDT School of Creativity</p></article>
+          <article data-reveal><p class="cv-date">January 2021 – December 2023</p><h4>Advanced Diploma in Fashion Design (BTEC HND)</h4><p>AMDT School of Creativity · Pearson UK</p></article>
+          <article data-reveal><p class="cv-date">February – July 2025</p><h4>CIM Level 7 Postgraduate Diploma in Professional Marketing</h4><p>Sri Lanka Institute of Marketing</p></article>
         </div>
-        <div class="timeline-block education-block">
-          <div class="timeline-card-top"><span class="timeline-date">EDUCATION</span><span class="timeline-arrow" aria-hidden="true">↗</span></div>
-          <div class="timeline-card-body"><div><h3>Fashion, design and marketing</h3><p>BA (Hons) Fashion Design · Falmouth University via AMDT, 2023–2025</p><small>Advanced Diploma in Fashion Design (BTEC HND), AMDT / Pearson UK, 2021–2023<br>CIM Level 7 Postgraduate Diploma in Professional Marketing, SLIM, 2025</small></div></div>
-        </div>
-      </div>
+      </section>
+      <section class="cv-section" aria-labelledby="cvSkillsTitle">
+        <h3 id="cvSkillsTitle" data-reveal>What I do</h3>
+        <ul class="cv-skills" data-reveal><li>Fashion design &amp; collection development</li><li>Apparel CAD &amp; product development</li><li>Textile &amp; surface design</li><li>Graphic design &amp; visual communication</li><li>E-commerce &amp; digital content</li><li>AI-assisted creative development</li></ul>
+      </section>
+      <a class="cv-contact" href="#contact" data-view-target="contact" data-reveal>Get in touch <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="tools-section" id="tools" aria-label="Software and platforms">
@@ -239,7 +263,7 @@
     </div>
   </dialog>
   <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
-    <div class="lightbox-toolbar"><span id="lightboxCount"></span><button type="button" class="dialog-close" data-close-lightbox>Close <span aria-hidden="true">×</span></button></div>
+    <div class="lightbox-toolbar"><span id="lightboxCount"></span><button type="button" id="lightboxZoom" class="dialog-close" aria-pressed="false">Zoom</button><button type="button" class="dialog-close" data-close-lightbox>Close <span aria-hidden="true">×</span></button></div>
     <button class="lightbox-step lightbox-prev" type="button" aria-label="Previous image">←</button>
     <figure class="lightbox-figure"><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
     <button class="lightbox-step lightbox-next" type="button" aria-label="Next image">→</button>
